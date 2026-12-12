@@ -1,0 +1,13 @@
+{
+ "proj": "/workspace/pb/methods/dlc/runs/projK8",
+ "shuffle": 9,
+ "snapshot": "/workspace/pb/methods/dlc/runs/projK8/dlc-models-pytorch/iteration-0/armsNov18-trainset89shuffle9/train/snapshot-048.pt",
+ "scale": 1.25,
+ "pthr": 0.02,
+ "min_kpts": 4,
+ "dedupe_px": 0.0,
+ "smooth": 2,
+ "arm_thr": 0.4,
+ "extend_base": true,
+ "ring_px": 8.0
+}

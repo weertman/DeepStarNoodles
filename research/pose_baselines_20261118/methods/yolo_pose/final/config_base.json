@@ -1,0 +1,19 @@
+{
+ "weights": "weights_base/e012_best.pt",
+ "imgsz": 640,
+ "iou": 0.7,
+ "end2end": false,
+ "half": true,
+ "min_raw": 0.01,
+ "pad": 64,
+ "tta": 1,
+ "merge_px": 6.0,
+ "kp": "mean",
+ "conf": 0.4,
+ "dedup_px": 7.0,
+ "smooth": 0,
+ "max_det": 60,
+ "rel_k": 3,
+ "rel_b": 0.0,
+ "chunk": 32
+}

@@ -1,0 +1,38 @@
+{
+ "model_params_total": 122216179,
+ "params_by_part": {
+  "backbone.body (ResNeXt-101 32x8d)": 86539456,
+  "backbone.fpn": 3344384,
+  "rpn.head": 596505,
+  "roi_heads.box_head": 13895680,
+  "roi_heads.box_predictor": 10250,
+  "roi_heads.keypoint_head": 17698816,
+  "roi_heads.keypoint_predictor": 131088
+ },
+ "sum_parts": 122216179,
+ "min_size": [
+  512
+ ],
+ "max_size": 512,
+ "rpn_post_nms_test": 1000,
+ "detections_per_img": 100,
+ "roi_score_thresh": 0.3,
+ "K": 16,
+ "flops_per_crop_G_by_module": {
+  "KeypointRCNN.backbone": 201.184,
+  "KeypointRCNN.backbone.body": 171.488,
+  "KeypointRCNN": 929.05,
+  "Global": 929.05,
+  "KeypointRCNN.backbone.fpn": 29.696,
+  "KeypointRCNN.rpn.head": 26.024,
+  "KeypointRCNN.rpn": 26.024,
+  "KeypointRCNN.roi_heads": 701.842,
+  "KeypointRCNN.roi_heads.box_head": 27.787,
+  "KeypointRCNN.roi_heads.box_predictor": 0.02,
+  "KeypointRCNN.roi_heads.keypoint_head": 669.078,
+  "KeypointRCNN.roi_heads.keypoint_predictor": 4.956
+ },
+ "kp_rois_per_crop_mean": 96.46,
+ "kp_rois_per_crop_max": 100,
+ "global_G_per_crop": 929.05
+}

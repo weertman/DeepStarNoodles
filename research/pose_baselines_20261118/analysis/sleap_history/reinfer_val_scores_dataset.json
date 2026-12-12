@@ -1,0 +1,115 @@
+{
+ "dataset": {
+  "august_decoding_centroid0.2_node0.2_visible_node_polyline": {
+   "tp": 1569,
+   "fp": 1457,
+   "fn": 3232,
+   "precision": 0.5185,
+   "recall": 0.3268,
+   "f1": 0.4009,
+   "chamfer_median_px": 3.978
+  },
+  "node0.05_centroid0.05_no_filter": {
+   "tp": 1840,
+   "fp": 1856,
+   "fn": 2961,
+   "precision": 0.4978,
+   "recall": 0.3833,
+   "f1": 0.4331,
+   "chamfer_median_px": 4.467
+  },
+  "best_campaign_style_postproc_on_val": {
+   "thr": 0.1,
+   "min_nodes": 3,
+   "min_score": 0.1,
+   "dedup_px": 6,
+   "tp": 1584,
+   "fp": 629,
+   "fn": 3217,
+   "precision": 0.7158,
+   "recall": 0.3299,
+   "f1": 0.4517,
+   "chamfer_median_px": 4.07
+  },
+  "best_at_thr0.2": {
+   "thr": 0.2,
+   "min_nodes": 6,
+   "min_score": 0.1,
+   "dedup_px": 6,
+   "tp": 1509,
+   "fp": 882,
+   "fn": 3292,
+   "precision": 0.6311,
+   "recall": 0.3143,
+   "f1": 0.4196,
+   "chamfer_median_px": 3.931
+  },
+  "top5": [
+   {
+    "thr": 0.1,
+    "min_nodes": 3,
+    "min_score": 0.1,
+    "dedup_px": 6,
+    "tp": 1584,
+    "fp": 629,
+    "fn": 3217,
+    "precision": 0.7158,
+    "recall": 0.3299,
+    "f1": 0.4517,
+    "chamfer_median_px": 4.07
+   },
+   {
+    "thr": 0.1,
+    "min_nodes": 6,
+    "min_score": 0.1,
+    "dedup_px": 6,
+    "tp": 1584,
+    "fp": 629,
+    "fn": 3217,
+    "precision": 0.7158,
+    "recall": 0.3299,
+    "f1": 0.4517,
+    "chamfer_median_px": 4.07
+   },
+   {
+    "thr": 0.1,
+    "min_nodes": 3,
+    "min_score": 0.1,
+    "dedup_px": 0,
+    "tp": 1587,
+    "fp": 649,
+    "fn": 3214,
+    "precision": 0.7097,
+    "recall": 0.3306,
+    "f1": 0.451,
+    "chamfer_median_px": 4.074
+   },
+   {
+    "thr": 0.1,
+    "min_nodes": 6,
+    "min_score": 0.1,
+    "dedup_px": 0,
+    "tp": 1587,
+    "fp": 649,
+    "fn": 3214,
+    "precision": 0.7097,
+    "recall": 0.3306,
+    "f1": 0.451,
+    "chamfer_median_px": 4.074
+   },
+   {
+    "thr": 0.05,
+    "min_nodes": 3,
+    "min_score": 0.1,
+    "dedup_px": 6,
+    "tp": 1554,
+    "fp": 551,
+    "fn": 3247,
+    "precision": 0.7382,
+    "recall": 0.3237,
+    "f1": 0.45,
+    "chamfer_median_px": 4.028
+   }
+  ]
+ }
+}

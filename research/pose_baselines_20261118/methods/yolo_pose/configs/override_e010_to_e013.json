@@ -1,0 +1,1 @@
+{"exp": "e013", "model": "/workspace/pb/methods/yolo_pose/runs/e002/weights/best.pt", "data": "datasets/k12_gi_T_s20/data.yaml", "kw": {"epochs": 30, "imgsz": 640, "batch": 8, "workers": 6, "cache": "disk", "optimizer": "AdamW", "lr0": 0.001, "warmup_epochs": 0.5, "close_mosaic": 10, "pose": 24}}

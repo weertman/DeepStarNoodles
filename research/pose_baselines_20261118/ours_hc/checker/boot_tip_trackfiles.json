@@ -1,0 +1,272 @@
+[
+ {
+  "name": "tip_T2_focal_vs_ctrl",
+  "control": "tiphead/runs_arm/ftC_ctrl_e3/val_preds.json",
+  "candidate": "tiphead/runs_arm/ftF_focal_e3/val_preds.json",
+  "groups": 180,
+  "draws": 2000,
+  "tol4": {
+   "control": 0.606,
+   "candidate": 0.6087,
+   "delta": 0.0028,
+   "ci95": [
+    -0.0017,
+    0.0078
+   ],
+   "p_le0": 0.1075
+  },
+  "tol8": {
+   "control": 0.8177,
+   "candidate": 0.82,
+   "delta": 0.0022,
+   "ci95": [
+    -0.0012,
+    0.0061
+   ],
+   "p_le0": 0.1015
+  }
+ },
+ {
+  "name": "tip_T2_focal_vs_published_chain",
+  "control": "stage2/runs/published_refit/val_preds.json",
+  "candidate": "tiphead/runs_arm/ftF_focal_e3/val_preds.json",
+  "groups": 180,
+  "draws": 2000,
+  "tol4": {
+   "control": 0.6091,
+   "candidate": 0.6087,
+   "delta": -0.0004,
+   "ci95": [
+    -0.0053,
+    0.0045
+   ],
+   "p_le0": 0.57
+  },
+  "tol8": {
+   "control": 0.8203,
+   "candidate": 0.82,
+   "delta": -0.0003,
+   "ci95": [
+    -0.0041,
+    0.0036
+   ],
+   "p_le0": 0.581
+  }
+ },
+ {
+  "name": "tip_T2_focal_vs_plumb",
+  "control": "tiphead/runs_arm/plumb_published_replace/val_preds.json",
+  "candidate": "tiphead/runs_arm/ftF_focal_e3/val_preds.json",
+  "groups": 180,
+  "draws": 2000,
+  "tol4": {
+   "control": 0.6092,
+   "candidate": 0.6087,
+   "delta": -0.0005,
+   "ci95": [
+    -0.0054,
+    0.0049
+   ],
+   "p_le0": 0.5785
+  },
+  "tol8": {
+   "control": 0.8202,
+   "candidate": 0.82,
+   "delta": -0.0002,
+   "ci95": [
+    -0.0039,
+    0.0038
+   ],
+   "p_le0": 0.533
+  }
+ },
+ {
+  "name": "tip_T2_focaleq_vs_ctrl",
+  "control": "tiphead/runs_arm/ftC_ctrl_e3/val_preds.json",
+  "candidate": "tiphead/runs_arm/ftF_focal_e3_eq/val_preds.json",
+  "groups": 180,
+  "draws": 2000,
+  "tol4": {
+   "control": 0.606,
+   "candidate": 0.6084,
+   "delta": 0.0024,
+   "ci95": [
+    -0.0022,
+    0.0071
+   ],
+   "p_le0": 0.151
+  },
+  "tol8": {
+   "control": 0.8177,
+   "candidate": 0.817,
+   "delta": -0.0007,
+   "ci95": [
+    -0.0042,
+    0.0026
+   ],
+   "p_le0": 0.6715
+  }
+ },
+ {
+  "name": "tip_T2_plain_focal_vs_ctrl",
+  "control": "tiphead/runs_arm/ftC_ctrl_e3/val_preds_plain.json",
+  "candidate": "tiphead/runs_arm/ftF_focal_e3/val_preds_plain.json",
+  "groups": 180,
+  "draws": 2000,
+  "tol4": {
+   "control": 0.5895,
+   "candidate": 0.6004,
+   "delta": 0.011,
+   "ci95": [
+    0.0061,
+    0.0151
+   ],
+   "p_le0": 0.0
+  },
+  "tol8": {
+   "control": 0.8021,
+   "candidate": 0.8005,
+   "delta": -0.0016,
+   "ci95": [
+    -0.0073,
+    0.0034
+   ],
+   "p_le0": 0.7535
+  }
+ },
+ {
+  "name": "tip_T2_plaineq_vs_ctrl",
+  "control": "tiphead/runs_arm/ftC_ctrl_e3/val_preds_plain.json",
+  "candidate": "tiphead/runs_arm/ftF_focal_e3_eq/val_preds_plain.json",
+  "groups": 180,
+  "draws": 2000,
+  "tol4": {
+   "control": 0.5895,
+   "candidate": 0.5879,
+   "delta": -0.0015,
+   "ci95": [
+    -0.0047,
+    0.0019
+   ],
+   "p_le0": 0.819
+  },
+  "tol8": {
+   "control": 0.8021,
+   "candidate": 0.8035,
+   "delta": 0.0014,
+   "ci95": [
+    -0.0014,
+    0.0045
+   ],
+   "p_le0": 0.182
+  }
+ },
+ {
+  "name": "tip_T1_focal_vs_ctrl",
+  "control": "tiphead/runs_arm/tiplog_ctrl_e03/val_preds.json",
+  "candidate": "tiphead/runs_arm/tiplog_focal_e03/val_preds.json",
+  "groups": 180,
+  "draws": 2000,
+  "tol4": {
+   "control": 0.608,
+   "candidate": 0.6039,
+   "delta": -0.0041,
+   "ci95": [
+    -0.0086,
+    0.0004
+   ],
+   "p_le0": 0.9585
+  },
+  "tol8": {
+   "control": 0.8182,
+   "candidate": 0.8177,
+   "delta": -0.0005,
+   "ci95": [
+    -0.0043,
+    0.003
+   ],
+   "p_le0": 0.6175
+  }
+ },
+ {
+  "name": "tip_T1_plain_focal_vs_ctrl",
+  "control": "tiphead/runs_arm/tiplog_ctrl_e03/val_preds_plain.json",
+  "candidate": "tiphead/runs_arm/tiplog_focal_e03/val_preds_plain.json",
+  "groups": 180,
+  "draws": 2000,
+  "tol4": {
+   "control": 0.5855,
+   "candidate": 0.5964,
+   "delta": 0.0109,
+   "ci95": [
+    0.0068,
+    0.0148
+   ],
+   "p_le0": 0.0
+  },
+  "tol8": {
+   "control": 0.8021,
+   "candidate": 0.8052,
+   "delta": 0.0031,
+   "ci95": [
+    -0.001,
+    0.0067
+   ],
+   "p_le0": 0.0685
+  }
+ },
+ {
+  "name": "tip_T1_union_vs_plumb",
+  "control": "tiphead/runs_arm/plumb_published_replace/val_preds.json",
+  "candidate": "tiphead/runs_arm/union_focal_e03/val_preds.json",
+  "groups": 180,
+  "draws": 2000,
+  "tol4": {
+   "control": 0.6092,
+   "candidate": 0.6066,
+   "delta": -0.0026,
+   "ci95": [
+    -0.0061,
+    0.0009
+   ],
+   "p_le0": 0.9355
+  },
+  "tol8": {
+   "control": 0.8202,
+   "candidate": 0.8192,
+   "delta": -0.001,
+   "ci95": [
+    -0.0035,
+    0.0014
+   ],
+   "p_le0": 0.7775
+  }
+ },
+ {
+  "name": "tip_ctrl_vs_published_chain",
+  "control": "stage2/runs/published_refit/val_preds.json",
+  "candidate": "tiphead/runs_arm/ftC_ctrl_e3/val_preds.json",
+  "groups": 180,
+  "draws": 2000,
+  "tol4": {
+   "control": 0.6091,
+   "candidate": 0.606,
+   "delta": -0.0032,
+   "ci95": [
+    -0.0076,
+    0.001
+   ],
+   "p_le0": 0.936
+  },
+  "tol8": {
+   "control": 0.8203,
+   "candidate": 0.8177,
+   "delta": -0.0025,
+   "ci95": [
+    -0.0055,
+    0.0002
+   ],
+   "p_le0": 0.965
+  }
+ }
+]

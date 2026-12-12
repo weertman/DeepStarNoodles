@@ -1,0 +1,4 @@
+val crops outside fold-A groups: 303 of 478
+raw F1@8 0.8065 F1@4 0.6153
+chosen F1@8 0.8121 F1@4 0.6241
+specgrid F1@8 0.8080 F1@4 0.6192

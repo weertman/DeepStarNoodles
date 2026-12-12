@@ -1,0 +1,5 @@
+{
+  "best_checkpoint": "$CAMPAIGN/ours_hc/stage2/D_hydra/tracer_runs/trtta_g32_1x2000/best.pt",
+  "best_smoothed_group_macro_f1": 0.7466184398471304,
+  "last_checkpoint": "$CAMPAIGN/ours_hc/stage2/D_hydra/tracer_runs/trtta_g32_1x2000/last.pt"
+}

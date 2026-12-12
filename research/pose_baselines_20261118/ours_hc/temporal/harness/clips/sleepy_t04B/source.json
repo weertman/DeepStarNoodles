@@ -1,0 +1,11 @@
+{
+ "video": "$MEDIA/FastStorage/sleepy_stars/Basler Loop Recordings/B/recording_start-20260626T151742643/trial_04__camera-B_start-20260628T034005418_duration-600.975s_fps-1_frames-601_size-2600x2128/trial_04__camera-B_start-20260628T034005418_duration-600.975s_fps-1_frames-601_size-2600x2128.mp4",
+ "frames": [
+  0,
+  600
+ ],
+ "fps": 1.0,
+ "animal": "Sleepy Stars trial 04 camera/tank B, night segment 2026-06-28 03:40 (same night as sleepy_t04A)",
+ "health": "NOT confirmed - internal evaluation only, never show",
+ "made_by": "ours_hc/temporal/harness/extract_clips.py (2026-11-26)"
+}

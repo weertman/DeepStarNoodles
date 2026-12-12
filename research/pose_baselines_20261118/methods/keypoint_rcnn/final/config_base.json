@@ -1,0 +1,20 @@
+{
+ "ckpt": "/workspace/pb/methods/keypoint_rcnn/final/weights_base/e15_last.pt",
+ "score_thr": 0.875,
+ "box_nms": 1.0,
+ "poly_nms": 8.0,
+ "smooth": 0,
+ "tta_views": 1,
+ "fuse_dist": 6.0,
+ "kp_beta": 3.0,
+ "kp_M": 6,
+ "roi_score_thresh": 0.3,
+ "mem_frac": null,
+ "outward": false,
+ "base_rel": 0.0,
+ "vote": 9.0,
+ "vote_floor": 0.6,
+ "vote_pw": 1.0,
+ "max_chunk": 8,
+ "amp": true
+}

@@ -1,0 +1,4 @@
+{"models": "/workspace/pb/ours_models", "invalid_seed_threshold": 0.6, "crop_batch_size": 1,
+ "hydra_fp16_weights": true, "hydra_compile": true, "hydra_graph": true,
+ "gru_execution": "graph", "gru_check_interval": 1, "gru_compile": true, "gru_graph_first_step": true,
+ "gpu_preprocess": true, "cuda_blocking_sync": false, "prewarm_walkers": 80}

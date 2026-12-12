@@ -1,0 +1,2 @@
+NVIDIA A40, 23637 MiB, 100 %
+ 06:08:25 up 1 day, 12:18,  0 users,  load average: 9.38, 9.99, 9.94

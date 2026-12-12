@@ -1,0 +1,11 @@
+{
+ "ckpt": "$CAMPAIGN/ours_hc/fused/ssl/best/h9_b_hydra640_ft16_ep016.pt",
+ "tau": 0.25,
+ "nms": 6.0,
+ "npts": 100,
+ "amp": "bf16",
+ "channels_last": true,
+ "ktip": 16,
+ "cuda_graph": true,
+ "graph_max_batch": 4
+}

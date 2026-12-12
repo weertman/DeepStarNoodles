@@ -1,0 +1,20 @@
+{
+ "module": "examples/identity.py",
+ "name": "_selftest_identity",
+ "base": "h9",
+ "sets": "pseudo,clips",
+ "internals": false,
+ "nproc": 16,
+ "clips": "flip_i2,sleepy_t04A",
+ "kwargs": "{}",
+ "no_eval": false,
+ "ref": "h9",
+ "pseudo_dir": "pseudo",
+ "timing": {
+  "pseudo_s": 0.0048525333404541016,
+  "pseudo_frames": 5120,
+  "flip_i2_s": 0.00026679039001464844,
+  "sleepy_t04A_s": 0.0012640953063964844
+ },
+ "wall_s": 99.3
+}

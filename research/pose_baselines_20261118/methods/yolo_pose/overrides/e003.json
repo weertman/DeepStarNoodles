@@ -1,0 +1,5 @@
+{"exp": "e008",
+ "model": "yolo26s-pose.pt",
+ "data": "/workspace/pb/methods/yolo_pose/datasets/k12_gi_T_d60/data.yaml",
+ "kw": {"epochs": 40, "imgsz": 640, "batch": 16, "workers": 6, "cache": "disk"},
+ "why": "round 3: distal boxes (d40) beat full boxes clearly at epoch 9, so the grey-out ablation on full boxes (e003) is replaced by the next point on the box axis: boxes around the distal 40% of each arm (box_from 0.6), e001/e006 recipe, 40 epochs"}

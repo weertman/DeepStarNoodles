@@ -1,0 +1,33 @@
+{
+ "crops": 120,
+ "load_s": 3.66,
+ "by_batch": {
+  "1": {
+   "crops_per_s": 0.13,
+   "latency_ms_p50": 7281.65,
+   "latency_ms_p90": 8363.47
+  },
+  "4": {
+   "crops_per_s": 0.18
+  },
+  "8": {
+   "crops_per_s": 0.31
+  },
+  "16": {
+   "crops_per_s": 0.27
+  },
+  "32": {
+   "crops_per_s": 0.27
+  }
+ },
+ "gpu": "cpu",
+ "wall_s": 2999.1,
+ "config_name": "classical_base",
+ "repeat": 2,
+ "config_path": "/workspace/pb/bench/cfg/classical__base.json",
+ "predictor": "/workspace/pb/bench/classical/final/predictor.py",
+ "exit_code": 0,
+ "smi_peak_mem_used_mib": 213.0,
+ "smi_samples": 14936,
+ "gpu_before": "== 2026-11-19T22:28:48+00:00 classical_base__r2\nThu Nov 19 22:28:48 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 595.112.07             Driver Version: 595.112.07     CUDA Version: 13.2     |\n+-----------------------------------------+------------------------+----------------------+\n| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  NVIDIA RTX A5000               On  |   00000000:D1:00.0 Off |                  Off |\n| 30%   45C    P2             88W /  230W |       1MiB /  24564MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n\n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|  No running processes found                                                             |\n+-----------------------------------------------------------------------------------------+\n-- compute apps:\n-- other python/bench processes:\n  79859  0.0       01:19 tmux new -d -s basebenchB bash /workspace/pb/bench/runlist.sh /workspace/pb/bench/list_baseB.txt > /workspace/pb/bench/out/list_baseB.log 2>&1\n  79860  0.0       01:19 bash -c bash /workspace/pb/bench/runlist.sh /workspace/pb/bench/list_baseB.txt > /workspace/pb/bench/out/list_baseB.log 2>&1\n  79862  0.0       01:19 bash /workspace/pb/bench/runlist.sh /workspace/pb/bench/list_baseB.txt\n-- loadavg: 14.23 14.40 14.72 10/4459 80102\n"
+}

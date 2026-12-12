@@ -1,0 +1,14 @@
+{
+ "procs": 4,
+ "passes": 3,
+ "crops": 1434,
+ "seconds": 16.493,
+ "crops_per_s": 86.94,
+ "start_skew_ms": 0.1,
+ "peak_alloc_mb_per_proc": [
+  349.4,
+  349.4,
+  349.4,
+  349.4
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "crops": 478,
+ "load_s": 4.04,
+ "by_batch": {
+  "1": {
+   "crops_per_s": 5.0,
+   "latency_ms_p50": 195.46,
+   "latency_ms_p90": 220.03
+  },
+  "8": {
+   "crops_per_s": 6.21
+  },
+  "32": {
+   "crops_per_s": 6.26
+  }
+ },
+ "gpu": "NVIDIA RTX A5000"
+}

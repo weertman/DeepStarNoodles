@@ -1,0 +1,12 @@
+{
+ "predictor": "harness/ours_predictor.py",
+ "config": "harness/ours_cpu.json",
+ "torch_modules_found": 2,
+ "params_total": 91078065,
+ "params_trainable_flag": 3501113,
+ "params_frozen_flag": 87576952,
+ "weights_mb": 729.65,
+ "gflops_per_crop": 259.33,
+ "crops_counted": 50,
+ "note": "FLOPs count PyTorch ops only; numpy/OpenCV/CPU post-processing not included"
+}

@@ -1,0 +1,82 @@
+{
+ "identity@8": 0.8217,
+ "chosen@8": 0.8288,
+ "chosen_h9geom@8": 0.8267,
+ "h9_theta_only@8": 0.8245,
+ "h9_avg_only@8": 0.8232,
+ "cache_h9@8": 0.8217,
+ "cache_d4@8": 0.8105,
+ "chosen-identity@8": [
+  0.0071,
+  [
+   0.0022,
+   0.0123
+  ]
+ ],
+ "chosen_h9geom-identity@8": [
+  0.0051,
+  [
+   0.0013,
+   0.0095
+  ]
+ ],
+ "h9_theta_only-identity@8": [
+  0.0028,
+  [
+   -0.0005,
+   0.007
+  ]
+ ],
+ "h9_avg_only-identity@8": [
+  0.0016,
+  [
+   -0.0008,
+   0.0042
+  ]
+ ],
+ "identity@4": 0.6373,
+ "chosen@4": 0.6433,
+ "chosen_h9geom@4": 0.6388,
+ "h9_theta_only@4": 0.6336,
+ "h9_avg_only@4": 0.6414,
+ "cache_h9@4": 0.6375,
+ "cache_d4@4": 0.6218,
+ "chosen-identity@4": [
+  0.006,
+  [
+   -0.0003,
+   0.0124
+  ]
+ ],
+ "chosen_h9geom-identity@4": [
+  0.0015,
+  [
+   -0.0019,
+   0.005
+  ]
+ ],
+ "h9_theta_only-identity@4": [
+  -0.0037,
+  [
+   -0.0059,
+   -0.0011
+  ]
+ ],
+ "h9_avg_only-identity@4": [
+  0.0041,
+  [
+   -0.0026,
+   0.0094
+  ]
+ ],
+ "arms_per_crop": {
+  "identity": 8.431,
+  "chosen": 8.55,
+  "chosen_h9geom": 8.55,
+  "h9_theta_only": 8.764,
+  "h9_avg_only": 8.431,
+  "cache_h9": 8.431,
+  "cache_d4": 8.912
+ },
+ "gt_arms_per_crop": 10.044
+}

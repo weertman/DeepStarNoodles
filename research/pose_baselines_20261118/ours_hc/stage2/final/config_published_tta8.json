@@ -1,0 +1,19 @@
+{
+ "hydras": [
+  "$CAMPAIGN/ours_hc/stage2/final/hydras/seed0_published.pt"
+ ],
+ "tracer": "$CAMPAIGN/ours_hc/stage2/final/tracer.pt",
+ "models": "$CAMPAIGN/ours_hc/stage2/final/models_published_tta8.pkl",
+ "core": "$CAMPAIGN/core_snapshot",
+ "amp": true,
+ "scales": [
+  1.0
+ ],
+ "transforms": "d4",
+ "thr": 0.65,
+ "dup": 0.4,
+ "use_rescore": true,
+ "use_endfix": true,
+ "wide": true,
+ "qual_heads": null
+}

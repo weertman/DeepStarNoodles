@@ -1,0 +1,29 @@
+{
+ "module": "$CAMPAIGN/ours_hc/temporal/verify_combo/cheap_fixes/combo_fix.py",
+ "name": "lo20_emit31",
+ "base": "h9",
+ "sets": "pseudo,clips",
+ "internals": true,
+ "nproc": 24,
+ "clips": null,
+ "kwargs": "{\"tau_lo\": 0.20, \"emit_hi\": 0.31}",
+ "no_eval": false,
+ "ref": "h9",
+ "timing": {
+  "pseudo_s": 638.2727842330933,
+  "pseudo_frames": 5120,
+  "flip_i2_s": 9.35950231552124,
+  "flip_i2_frames": 159,
+  "sleepy_t04A_s": 69.93236112594604,
+  "sleepy_t04A_frames": 600,
+  "flip_i3_R1W1_s": 7.492879152297974,
+  "flip_i3_R1W1_frames": 160,
+  "flip_i9_R3W1_s": 11.843761205673218,
+  "flip_i9_R3W1_frames": 160,
+  "sleepy_t04B_s": 58.870036363601685,
+  "sleepy_t04B_frames": 600,
+  "sleepy_t06C_s": 41.814810037612915,
+  "sleepy_t06C_frames": 599
+ },
+ "wall_s": 158.9
+}

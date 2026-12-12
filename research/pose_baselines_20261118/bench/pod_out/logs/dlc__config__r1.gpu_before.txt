@@ -1,0 +1,27 @@
+== 2026-11-19T15:53:21+00:00 dlc__config__r1
+Thu Nov 19 15:53:21 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 595.112.07             Driver Version: 595.112.07     CUDA Version: 13.2     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA RTX A5000               On  |   00000000:D1:00.0 Off |                  Off |
+| 30%   33C    P8             24W /  230W |       1MiB /  24564MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+-- compute apps:
+-- other python/bench processes:
+  43616  0.0       00:00 tmux new -d -s bench2 bash /workspace/pb/bench/runlist.sh /workspace/pb/bench/list_dlc.txt > /workspace/pb/bench/out/list_dlc.log 2>&1
+  43617  0.0       00:00 bash -c bash /workspace/pb/bench/runlist.sh /workspace/pb/bench/list_dlc.txt > /workspace/pb/bench/out/list_dlc.log 2>&1
+  43619  0.0       00:00 bash /workspace/pb/bench/runlist.sh /workspace/pb/bench/list_dlc.txt
+-- loadavg: 19.33 18.93 18.53 27/5447 43632

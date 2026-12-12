@@ -1,0 +1,27 @@
+{
+ "weights_dir": "weights",
+ "model": "px29/model_cls.pkl",
+ "dist_model": "px29/model_dist.pkl",
+ "sep_model": "px29/model_sep.pkl",
+ "dmax": 12.0,
+ "comb": "g3",
+ "secondary": [
+  "gmean"
+ ],
+ "threads": "auto",
+ "stride": 2,
+ "workers": "auto",
+ "method": "unionclf_multi",
+ "trace_clf": "../weights_base/r6/trace_clf_tbc_m4.pkl",
+ "clf_thr": 0.35,
+ "nms_frac": 0.2,
+ "nms_r": 3,
+ "tb_feats": true,
+ "stage1_extra": {
+  "aux_models": {
+   "tip": "px33/model_tip.pkl",
+   "base": "px33/model_base.pkl"
+  }
+ },
+ "max_cpus": 16
+}

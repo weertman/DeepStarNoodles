@@ -1,0 +1,43 @@
+{
+ "n_matched8": 3643,
+ "n_chamfer_gt4": 813,
+ "profile_gt_to_pred_px_by_arc_decile(start->end of GT polyline)": [
+  2.827,
+  2.226,
+  2.186,
+  2.158,
+  2.074,
+  1.987,
+  1.891,
+  1.772,
+  1.718,
+  1.736
+ ],
+ "profile_mean": [
+  4.104,
+  3.078,
+  2.876,
+  2.778,
+  2.665,
+  2.542,
+  2.422,
+  2.375,
+  2.455,
+  2.833
+ ],
+ "end0_err_median": 6.04,
+ "end1_err_median": 3.11,
+ "mid_offset_median": 2.19,
+ "among_chamfer_gt4": {
+  "end0_gt6": 0.748,
+  "end1_gt6": 0.48,
+  "either_end_gt6": 0.886,
+  "mid_offset_gt3": 0.851,
+  "mid_offset_median": 4.73,
+  "len_median": 109.0
+ },
+ "among_chamfer_le4": {
+  "mid_offset_median": 1.81,
+  "len_median": 110.0
+ }
+}

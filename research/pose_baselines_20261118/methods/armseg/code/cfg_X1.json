@@ -1,0 +1,103 @@
+{
+ "weights": "/workspace/pb/methods/armseg/runs/e007/weights/final16.pt",
+ "imgsz": 768,
+ "conf": 0.175,
+ "mask_nms": 0.3,
+ "nms_mode": "iou",
+ "extend": 0.0,
+ "iou": 0.9,
+ "retina": true,
+ "tta": 0,
+ "far_ratio": 3.0,
+ "far_abs": 10.0,
+ "cl_nms": 0.0,
+ "mask_thr": 0.5,
+ "box_pad": 0.0,
+ "max_det": 300,
+ "members": [
+  {
+   "weights": "/workspace/pb/methods/armseg/runs/e007/weights/final16.pt",
+   "imgsz": 768,
+   "flip": "none"
+  },
+  {
+   "weights": "/workspace/pb/methods/armseg/runs/e007/weights/final16.pt",
+   "imgsz": 768,
+   "flip": "h"
+  },
+  {
+   "weights": "/workspace/pb/methods/armseg/runs/e007/weights/final16.pt",
+   "imgsz": 768,
+   "flip": "v"
+  },
+  {
+   "weights": "/workspace/pb/methods/armseg/runs/e007/weights/final16.pt",
+   "imgsz": 768,
+   "flip": "hv"
+  },
+  {
+   "weights": "/workspace/pb/methods/armseg/runs/e010/weights/final14.pt",
+   "imgsz": 512,
+   "flip": "none"
+  },
+  {
+   "weights": "/workspace/pb/methods/armseg/runs/e010/weights/final14.pt",
+   "imgsz": 512,
+   "flip": "h"
+  },
+  {
+   "weights": "/workspace/pb/methods/armseg/runs/e010/weights/final14.pt",
+   "imgsz": 512,
+   "flip": "v"
+  },
+  {
+   "weights": "/workspace/pb/methods/armseg/runs/e010/weights/final14.pt",
+   "imgsz": 512,
+   "flip": "hv"
+  },
+  {
+   "weights": "/workspace/pb/methods/armseg/runs/e007/weights/final16.pt",
+   "imgsz": 640,
+   "flip": "none"
+  },
+  {
+   "weights": "/workspace/pb/methods/armseg/runs/e007/weights/final16.pt",
+   "imgsz": 640,
+   "flip": "h"
+  },
+  {
+   "weights": "/workspace/pb/methods/armseg/runs/e007/weights/final16.pt",
+   "imgsz": 640,
+   "flip": "v"
+  },
+  {
+   "weights": "/workspace/pb/methods/armseg/runs/e007/weights/final16.pt",
+   "imgsz": 640,
+   "flip": "hv"
+  },
+  {
+   "weights": "/workspace/pb/methods/armseg/runs/e010/weights/final14.pt",
+   "imgsz": 640,
+   "flip": "none"
+  },
+  {
+   "weights": "/workspace/pb/methods/armseg/runs/e010/weights/final14.pt",
+   "imgsz": 640,
+   "flip": "h"
+  },
+  {
+   "weights": "/workspace/pb/methods/armseg/runs/e010/weights/final14.pt",
+   "imgsz": 640,
+   "flip": "v"
+  },
+  {
+   "weights": "/workspace/pb/methods/armseg/runs/e010/weights/final14.pt",
+   "imgsz": 640,
+   "flip": "hv"
+  }
+ ],
+ "fuse": "vote",
+ "fmask": "avg",
+ "mconf": 0.12,
+ "fuse_cpu": true
+}

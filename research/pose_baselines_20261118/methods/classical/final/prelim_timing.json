@@ -1,0 +1,18 @@
+{
+ "crops": 64,
+ "load_s": 1.99,
+ "by_batch": {
+  "1": {
+   "crops_per_s": 0.11,
+   "latency_ms_p50": 8616.87,
+   "latency_ms_p90": 10160.6
+  },
+  "8": {
+   "crops_per_s": 0.12
+  },
+  "32": {
+   "crops_per_s": 0.14
+  }
+ },
+ "gpu": "cpu"
+}

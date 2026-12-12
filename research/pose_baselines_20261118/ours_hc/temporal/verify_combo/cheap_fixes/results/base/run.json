@@ -1,0 +1,29 @@
+{
+ "module": "$CAMPAIGN/ours_hc/temporal/verify_combo/cheap_fixes/combo_fix.py",
+ "name": "base",
+ "base": "h9",
+ "sets": "pseudo,clips",
+ "internals": true,
+ "nproc": 24,
+ "clips": null,
+ "kwargs": "{}",
+ "no_eval": false,
+ "ref": "h9",
+ "timing": {
+  "pseudo_s": 367.1697974205017,
+  "pseudo_frames": 5120,
+  "flip_i2_s": 7.728116273880005,
+  "flip_i2_frames": 159,
+  "sleepy_t04A_s": 54.51782774925232,
+  "sleepy_t04A_frames": 600,
+  "flip_i3_R1W1_s": 7.007039546966553,
+  "flip_i3_R1W1_frames": 160,
+  "flip_i9_R3W1_s": 10.03870940208435,
+  "flip_i9_R3W1_frames": 160,
+  "sleepy_t04B_s": 47.94425702095032,
+  "sleepy_t04B_frames": 600,
+  "sleepy_t06C_s": 34.302069425582886,
+  "sleepy_t06C_frames": 599
+ },
+ "wall_s": 111.1
+}

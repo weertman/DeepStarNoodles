@@ -1,0 +1,18 @@
+{
+ "crops": 478,
+ "load_s": 7.46,
+ "by_batch": {
+  "1": {
+   "crops_per_s": 10.42,
+   "latency_ms_p50": 99.12,
+   "latency_ms_p90": 112.59
+  },
+  "8": {
+   "crops_per_s": 38.25
+  },
+  "32": {
+   "crops_per_s": 41.78
+  }
+ },
+ "gpu": "NVIDIA A40"
+}

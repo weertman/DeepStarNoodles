@@ -1,0 +1,106 @@
+{
+  "baseline": {
+    "decoder": "deepstarnoodles.decode_embed.decode_image_embed",
+    "match_tolerance_px": 8.0,
+    "parameters": "EmbedDecodeParams defaults"
+  },
+  "cohort": "all",
+  "contract_id": "97e3e591afdc39958bae3c861f3c386271048a57e1e5e7703c9467263fb8fa2d",
+  "created_at": "2026-11-20T16:18:56-0800",
+  "dense_output_contract": {
+    "aligned_rgb": {
+      "channels": 3,
+      "range": [
+        0.0,
+        1.0
+      ],
+      "storage_dtype": "uint8"
+    },
+    "cache_schema": 2,
+    "channels": [
+      "arm_support_logit",
+      "arm_centerline_logit",
+      "arm_dx_raw",
+      "arm_dy_raw",
+      "arm_progress_logit",
+      "mouth_logit",
+      "madreporite_logit",
+      "butthole_logit",
+      "arm_base_logit",
+      "arm_tip_logit",
+      "arm_embedding_0",
+      "arm_embedding_1",
+      "arm_embedding_2",
+      "arm_embedding_3",
+      "arm_embedding_4",
+      "arm_embedding_5",
+      "arm_embedding_6",
+      "arm_embedding_7"
+    ],
+    "embedding_normalized": false,
+    "embedding_slice": [
+      10,
+      18
+    ],
+    "geometry_representation": "legacy10_raw_logits",
+    "geometry_slice": [
+      0,
+      10
+    ],
+    "image_size": 512
+  },
+  "experiment": "recurrent_local_tracer_all18",
+  "frozen_checkpoint": "$DSN_REPO/MODELS/hydra.pt",
+  "frozen_checkpoint_sha256": "aa056f933c1a0994fb299203aa20423c5208637d2eb4ede7e942abcc3aa91d7c",
+  "invariants": {
+    "dense_checkpoint_frozen": true,
+    "split_group_id_disjoint": true,
+    "test_excluded_from_training_and_selection": true,
+    "test_single_use_after_configuration_lock": true
+  },
+  "primary_model": {
+    "dense_input_channels": 18,
+    "image_input_channels": 3,
+    "input_representation": "aligned raw dense output plus RGB",
+    "patch_size": 33,
+    "policy": "multimodal CNN-GRU",
+    "step_size_px": 1.0
+  },
+  "schema_version": 1,
+  "splits": {
+    "train": {
+      "annotated_arm_polylines": 46569,
+      "images": 4062,
+      "materialized": "$CAMPAIGN/ours_hc/stage2/refresh_study/indexes/all_train.csv",
+      "materialized_sha256": "cd8c6f9e5f57fef43cd85c1ab380739d4baa64c4d2567e1c8883d048cce4243c",
+      "records": 4062,
+      "source": "$CAMPAIGN/ours_hc/stage2/splits/train_index.csv",
+      "source_families": {
+        "arm_pit": 394,
+        "axis_detector": 27,
+        "sleepy_stars": 403,
+        "stardome": 70,
+        "starseg": 2366,
+        "starseg_lab": 732,
+        "startrack_usb2": 70
+      },
+      "source_sha256": "cd8c6f9e5f57fef43cd85c1ab380739d4baa64c4d2567e1c8883d048cce4243c"
+    },
+    "validation": {
+      "annotated_arm_polylines": 4801,
+      "images": 478,
+      "materialized": "$CAMPAIGN/ours_hc/stage2/refresh_study/indexes/all_validation.csv",
+      "materialized_sha256": "3d8a7ee5c7206bcc5dd34cc06b5673308810fb735103361af9ecdcee0ce97a32",
+      "records": 478,
+      "source": "$CAMPAIGN/ours_hc/stage2/splits/validation_index.csv",
+      "source_families": {
+        "arm_pit": 51,
+        "sleepy_stars": 34,
+        "starseg": 255,
+        "starseg_lab": 138
+      },
+      "source_sha256": "3d8a7ee5c7206bcc5dd34cc06b5673308810fb735103361af9ecdcee0ce97a32"
+    }
+  },
+  "versioned_split_contract_sha256": null
+}

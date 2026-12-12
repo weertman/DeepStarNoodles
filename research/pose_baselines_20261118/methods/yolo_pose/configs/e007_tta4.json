@@ -1,0 +1,14 @@
+{
+ "weights": "/workspace/pb/methods/yolo_pose/runs/e007/weights/best.pt",
+ "imgsz": 640,
+ "iou": 0.7,
+ "end2end": false,
+ "min_raw": 0.01,
+ "tta": 4,
+ "merge_px": 4.0,
+ "kp": "mean",
+ "conf": 0.08,
+ "dedup_px": 8.0,
+ "smooth": 0,
+ "max_det": 60
+}

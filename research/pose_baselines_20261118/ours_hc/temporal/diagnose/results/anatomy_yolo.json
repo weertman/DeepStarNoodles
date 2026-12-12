@@ -1,0 +1,97 @@
+{
+ "flip_i2": {
+  "stats": {
+   "count_mean": 6.962264150943396,
+   "count_absdiff": 0.4140127388535032,
+   "count_change_frac": 0.29936305732484075,
+   "unlinked_per100": 12.55153458543289,
+   "appear_per100": 1.923957856161246,
+   "vanish_per100": 1.923957856161246,
+   "split_per100": 1.3742556115437472,
+   "merge_per100": 1.282638570774164,
+   "jump_per100": 11.268896014658727,
+   "events_total": 194,
+   "tip_median_srcpx": 3.6772502298252774
+  },
+  "event_counts": {
+   "appear": 21,
+   "vanish": 21,
+   "split": 15,
+   "merge": 14,
+   "jump": 123
+  },
+  "latent_by_kind": {
+   "appear": {
+    "below_conf": 7,
+    "none": 14
+   },
+   "vanish": {
+    "none": 16,
+    "below_conf": 5
+   },
+   "split": {
+    "below_conf": 6,
+    "none": 9
+   },
+   "merge": {
+    "below_conf": 9,
+    "none": 5
+   }
+  },
+  "hover_share_of_below_conf": 0.111,
+  "event_arm_score_median": 0.627,
+  "split_merge_contain_crop_median": 11.67,
+  "jumps_along_arm": "25/123",
+  "raw_detections_per_frame_within_0.1_of_conf": 0.384,
+  "kept_per_frame": 6.962,
+  "dedup_suppressed_per_frame": 0.038
+ },
+ "sleepy_t04A": {
+  "stats": {
+   "count_mean": 11.915,
+   "count_absdiff": 0.4991652754590985,
+   "count_change_frac": 0.4307178631051753,
+   "unlinked_per100": 4.7488968270645096,
+   "appear_per100": 0.518316172865448,
+   "vanish_per100": 0.518316172865448,
+   "split_per100": 1.7370596063598795,
+   "merge_per100": 1.7790852419976186,
+   "jump_per100": 0.3221965398893325,
+   "events_total": 348,
+   "tip_median_srcpx": 1.3012499471695873
+  },
+  "event_counts": {
+   "appear": 37,
+   "vanish": 37,
+   "split": 124,
+   "merge": 127,
+   "jump": 23
+  },
+  "latent_by_kind": {
+   "appear": {
+    "below_conf": 37
+   },
+   "vanish": {
+    "below_conf": 36,
+    "none": 1
+   },
+   "split": {
+    "below_conf": 91,
+    "none": 18,
+    "dedup_suppressed": 15
+   },
+   "merge": {
+    "below_conf": 101,
+    "none": 10,
+    "dedup_suppressed": 16
+   }
+  },
+  "hover_share_of_below_conf": 0.611,
+  "event_arm_score_median": 0.459,
+  "split_merge_contain_crop_median": 10.25,
+  "jumps_along_arm": "12/23",
+  "raw_detections_per_frame_within_0.1_of_conf": 2.89,
+  "kept_per_frame": 11.915,
+  "dedup_suppressed_per_frame": 0.648
+ }
+}

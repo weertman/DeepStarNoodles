@@ -1,0 +1,70 @@
+# Top-down stage 1: centroid = TIP node n7 (well-defined local feature), scale 0.5, sigma 1.5 (6 px original), UNet32.
+data_config:
+  train_labels_path: [/workspace/pb/methods/sleap/data/train_k8.slp]
+  val_labels_path: [/workspace/pb/methods/sleap/data/val_k8.slp]
+  provider: LabelsReader
+  user_instances_only: true
+  data_pipeline_fw: torch_dataset_cache_img_memory
+  preprocessing:
+    ensure_rgb: true
+    ensure_grayscale: false
+    max_height: 512
+    max_width: 512
+    scale: 0.5
+    crop_size: null
+  use_augmentations_train: true
+  augmentation_config:
+    intensity:
+      contrast_min: 0.7
+      contrast_max: 1.3
+      contrast_p: 0.5
+      brightness_min: 0.7
+      brightness_max: 1.3
+      brightness_p: 0.5
+      gaussian_noise_std: 0.02
+      gaussian_noise_p: 0.2
+    geometric:
+      rotation_min: -180.0
+      rotation_max: 180.0
+      rotation_p: 1.0
+      scale_min: 0.8
+      scale_max: 1.2
+      scale_p: 1.0
+      flip_p: 0.5
+model_config:
+  init_weights: default
+  backbone_config:
+    unet:
+      in_channels: 3
+      kernel_size: 3
+      filters: 32
+      filters_rate: 1.5
+      max_stride: 32
+      output_stride: 2
+      convs_per_block: 2
+  head_configs:
+    centroid:
+      confmaps:
+        anchor_part: n7
+        sigma: 1.5
+        output_stride: 2
+trainer_config:
+  train_data_loader: {batch_size: 16, shuffle: true, num_workers: 7}
+  val_data_loader: {batch_size: 16, shuffle: false, num_workers: 2}
+  model_ckpt: {save_top_k: 1, save_last: true}
+  trainer_devices: 1
+  trainer_accelerator: gpu
+  enable_progress_bar: false
+  min_train_steps_per_epoch: 200
+  visualize_preds_during_training: false
+  max_epochs: 150
+  seed: 42
+  use_wandb: false
+  save_ckpt: true
+  ckpt_dir: /workspace/pb/methods/sleap/runs
+  run_name: bu_k8_v1
+  optimizer_name: Adam
+  optimizer: {lr: 0.0002, amsgrad: false}
+  lr_scheduler:
+    reduce_lr_on_plateau: {threshold: 1.0e-06, threshold_mode: abs, cooldown: 3, patience: 6, factor: 0.5, min_lr: 1.0e-07}
+  early_stopping: {stop_training_on_plateau: true, min_delta: 1.0e-06, patience: 12}

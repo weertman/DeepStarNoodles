@@ -1,0 +1,79 @@
+{
+ "best_exp_id": "pubtracer_ens4e120_tta8",
+ "round": 3,
+ "val": {
+  "f1_8": 0.8316,
+  "f1_4": 0.6366,
+  "p_8": 0.8986,
+  "r_8": 0.7738,
+  "p_4": 0.688,
+  "r_4": 0.5924,
+  "f1_2": 0.2805,
+  "plain_f1_8": 0.8217,
+  "plain_f1_4": 0.6217,
+  "vs_published_ci95": {
+   "f1_8": [
+    0.0055,
+    0.0177
+   ],
+   "f1_4": [
+    0.018,
+    0.0377
+   ]
+  },
+  "vs_round1_best_ci95": {
+   "f1_8": [
+    -0.0006,
+    0.0079
+   ],
+   "f1_4": [
+    -0.0053,
+    0.0086
+   ]
+  }
+ },
+ "maps": "four Hydra checkpoints from the frozen-split runs, unchanged weights: published seed 0 (final), seed 2 (final), seed 1 (final), seed 0 epoch-120 snapshot. Geometry logits (ch 0-9) = equal-weight mean over the 4 Hydras x 8 dihedral transforms at 512 px (32 passes); x and embedding channels from the published Hydra identity pass.",
+ "hydras": {
+  "seed0 (published MODELS/hydra.pt)": "$DSN_REPO/MODELS/hydra.pt",
+  "seed2": "$DSN_REPO/RUNS/noodle_final_20261026/inputs_seed2_cloud_timing_v1/parent_provenance/seed2/hydra_last.pt",
+  "seed1": "$DSN_REPO/RUNS/noodle_final_20261026/inputs_consumers_seed1_prepare_v1/results/stages/hydra_seed1/attempt_001/hydra/full10ch_20261028_122247/last.pt",
+  "seed0 epoch 120": "$DSN_REPO/RUNS/noodle_final_20261026/inputs_node1_seed2_continuation_v1/results/stages/hydra_seed0/attempt_001/hydra/full10ch_20261027_043252/epoch_120.pt"
+ },
+ "tracer": "$DSN_REPO/MODELS/tracer.pt",
+ "chain_models": "$CAMPAIGN/ours_hc/stage2/D_hydra/runs/pubtracer_ens4e120_tta8/models.pkl",
+ "build_cmds": [
+  "cd $CAMPAIGN/ours_hc/stage2/D_hydra; PY=$PY",
+  "for s in val train1000; do CUDA_VISIBLE_DEVICES=0 $PY tta_cache.py --hydra $DSN_REPO/MODELS/hydra.pt --split $s --out caches/tta8/$s; CUDA_VISIBLE_DEVICES=0 $PY tta_cache.py --hydra $DSN_REPO/RUNS/noodle_final_20261026/inputs_seed2_cloud_timing_v1/parent_provenance/seed2/hydra_last.pt --split $s --out caches/seed2_tta8/$s; CUDA_VISIBLE_DEVICES=0 $PY tta_cache.py --hydra $DSN_REPO/RUNS/noodle_final_20261026/inputs_consumers_seed1_prepare_v1/results/stages/hydra_seed1/attempt_001/hydra/full10ch_20261028_122247/last.pt --split $s --out caches/seed1_tta8/$s; CUDA_VISIBLE_DEVICES=0 $PY tta_cache.py --hydra $DSN_REPO/RUNS/noodle_final_20261026/inputs_node1_seed2_continuation_v1/results/stages/hydra_seed0/attempt_001/hydra/full10ch_20261027_043252/epoch_120.pt --split $s --out caches/s0e120_tta8/$s; done",
+  "for s in val train1000; do $PY scripts/combine_caches.py caches/ens4e120_tta8/$s caches/tta8/$s caches/seed2_tta8/$s caches/seed1_tta8/$s caches/s0e120_tta8/$s; done"
+ ],
+ "eval_cmd": "cd $CAMPAIGN/ours_hc/stage2/D_hydra; CUDA_VISIBLE_DEVICES=0 taskset -c 0-11 $PY eval_d.py --tracer $DSN_REPO/MODELS/tracer.pt --name pubtracer_ens4e120_tta8 --cache-val caches/ens4e120_tta8/val --cache-train1000 caches/ens4e120_tta8/train1000 --cache-tag ens4e120_tta8",
+ "alternatives": {
+  "pubtracer_mix6_tta8ch0_9_ms3 (support+tip from 6-Hydra D4@512, other geometry from 3-Hydra 3-scale)": {
+   "f1_8": 0.8299,
+   "f1_4": 0.6386
+  },
+  "pubtracer_ens3_ms3 (3 final Hydras x D4 x 3 scales; best F1@4)": {
+   "f1_8": 0.8258,
+   "f1_4": 0.6412
+  },
+  "pubtracer_mix3_tta8ch0_9_ms3": {
+   "f1_8": 0.8302,
+   "f1_4": 0.6346
+  },
+  "pubtracer_ens3_tta8 (3 final Hydras x D4)": {
+   "f1_8": 0.8293,
+   "f1_4": 0.6346
+  },
+  "round 1 best pubtracer_mix_tta8ch0_9_ms3": {
+   "f1_8": 0.8282,
+   "f1_4": 0.6349
+  },
+  "pubtracer_tta8 (published Hydra only, D4)": {
+   "f1_8": 0.8232,
+   "f1_4": 0.625
+  }
+ },
+ "caveat": "uses three unpublished frozen-split Hydra checkpoints (seed 2, seed 1, seed-0 epoch 120); published-weights-only options are pubtracer_tta8 / pubtracer_ms100_125_150",
+ "previous": "best_round1.json",
+ "round3": "no improvement in round 3 (H27-H33 all within noise or worse); best unchanged"
+}

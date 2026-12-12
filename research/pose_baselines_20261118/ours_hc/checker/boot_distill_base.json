@@ -1,0 +1,326 @@
+[
+ {
+  "name": "dist_D4_vs_C0_at8",
+  "control": "checker/reruns/c0_by8_preds.json",
+  "candidate": "checker/reruns/d4_by8_preds.json",
+  "groups": 180,
+  "draws": 2000,
+  "tol4": {
+   "control": 0.6112,
+   "candidate": 0.6209,
+   "delta": 0.0096,
+   "ci95": [
+    0.0009,
+    0.0185
+   ],
+   "p_le0": 0.016
+  },
+  "tol8": {
+   "control": 0.8043,
+   "candidate": 0.8121,
+   "delta": 0.0078,
+   "ci95": [
+    0.0026,
+    0.0137
+   ],
+   "p_le0": 0.0025
+  }
+ },
+ {
+  "name": "dist_D4_vs_C0_sum",
+  "control": "checker/reruns/c0_sum_preds.json",
+  "candidate": "checker/reruns/d4_sum_preds.json",
+  "groups": 180,
+  "draws": 2000,
+  "tol4": {
+   "control": 0.6141,
+   "candidate": 0.6229,
+   "delta": 0.0088,
+   "ci95": [
+    0.0,
+    0.018
+   ],
+   "p_le0": 0.024
+  },
+  "tol8": {
+   "control": 0.8032,
+   "candidate": 0.8091,
+   "delta": 0.0059,
+   "ci95": [
+    0.0001,
+    0.0123
+   ],
+   "p_le0": 0.021
+  }
+ },
+ {
+  "name": "dist_D1_vs_C0_at8",
+  "control": "checker/reruns/c0_by8_preds.json",
+  "candidate": "checker/reruns/d1_maps_by8_preds.json",
+  "groups": 180,
+  "draws": 2000,
+  "tol4": {
+   "control": 0.6112,
+   "candidate": 0.6115,
+   "delta": 0.0003,
+   "ci95": [
+    -0.0076,
+    0.009
+   ],
+   "p_le0": 0.468
+  },
+  "tol8": {
+   "control": 0.8043,
+   "candidate": 0.8038,
+   "delta": -0.0006,
+   "ci95": [
+    -0.0066,
+    0.0058
+   ],
+   "p_le0": 0.574
+  }
+ },
+ {
+  "name": "dist_D2_vs_C0_at8",
+  "control": "checker/reruns/c0_by8_preds.json",
+  "candidate": "checker/reruns/d2_anchor_by8_preds.json",
+  "groups": 180,
+  "draws": 2000,
+  "tol4": {
+   "control": 0.6112,
+   "candidate": 0.617,
+   "delta": 0.0058,
+   "ci95": [
+    -0.0019,
+    0.0137
+   ],
+   "p_le0": 0.0775
+  },
+  "tol8": {
+   "control": 0.8043,
+   "candidate": 0.8031,
+   "delta": -0.0012,
+   "ci95": [
+    -0.0072,
+    0.005
+   ],
+   "p_le0": 0.6405
+  }
+ },
+ {
+  "name": "dist_D3_vs_C0_at8",
+  "control": "checker/reruns/c0_by8_preds.json",
+  "candidate": "checker/reruns/d3_curves_by8_preds.json",
+  "groups": 180,
+  "draws": 2000,
+  "tol4": {
+   "control": 0.6112,
+   "candidate": 0.6129,
+   "delta": 0.0017,
+   "ci95": [
+    -0.0062,
+    0.0096
+   ],
+   "p_le0": 0.345
+  },
+  "tol8": {
+   "control": 0.8043,
+   "candidate": 0.8076,
+   "delta": 0.0032,
+   "ci95": [
+    -0.0028,
+    0.0093
+   ],
+   "p_le0": 0.144
+  }
+ },
+ {
+  "name": "dist_D4_vs_A",
+  "control": "checker/reruns/A_stage2_preds.json",
+  "candidate": "checker/reruns/d4_by8_preds.json",
+  "groups": 180,
+  "draws": 2000,
+  "tol4": {
+   "control": 0.6142,
+   "candidate": 0.6209,
+   "delta": 0.0067,
+   "ci95": [
+    -0.0006,
+    0.0142
+   ],
+   "p_le0": 0.0335
+  },
+  "tol8": {
+   "control": 0.8064,
+   "candidate": 0.8121,
+   "delta": 0.0057,
+   "ci95": [
+    0.0003,
+    0.0114
+   ],
+   "p_le0": 0.0175
+  }
+ },
+ {
+  "name": "dist_D4_vs_F",
+  "control": "fused/stage2/best/val_preds_at4_strong_distill.json",
+  "candidate": "checker/reruns/d4_by8_preds.json",
+  "groups": 180,
+  "draws": 2000,
+  "tol4": {
+   "control": 0.6211,
+   "candidate": 0.6209,
+   "delta": -0.0002,
+   "ci95": [
+    -0.0084,
+    0.0079
+   ],
+   "p_le0": 0.504
+  },
+  "tol8": {
+   "control": 0.8033,
+   "candidate": 0.8121,
+   "delta": 0.0088,
+   "ci95": [
+    0.003,
+    0.0153
+   ],
+   "p_le0": 0.002
+  }
+ },
+ {
+  "name": "dist_D4_vs_E22",
+  "control": "fused/stage1/best/val_preds_r3.json",
+  "candidate": "checker/reruns/d4_by8_preds.json",
+  "groups": 180,
+  "draws": 2000,
+  "tol4": {
+   "control": 0.6084,
+   "candidate": 0.6209,
+   "delta": 0.0125,
+   "ci95": [
+    0.0021,
+    0.0229
+   ],
+   "p_le0": 0.011
+  },
+  "tol8": {
+   "control": 0.8024,
+   "candidate": 0.8121,
+   "delta": 0.0097,
+   "ci95": [
+    0.0034,
+    0.0163
+   ],
+   "p_le0": 0.0035
+  }
+ },
+ {
+  "name": "dist_C0_vs_A",
+  "control": "checker/reruns/A_stage2_preds.json",
+  "candidate": "checker/reruns/c0_by8_preds.json",
+  "groups": 180,
+  "draws": 2000,
+  "tol4": {
+   "control": 0.6142,
+   "candidate": 0.6112,
+   "delta": -0.0029,
+   "ci95": [
+    -0.0119,
+    0.0053
+   ],
+   "p_le0": 0.749
+  },
+  "tol8": {
+   "control": 0.8064,
+   "candidate": 0.8043,
+   "delta": -0.0021,
+   "ci95": [
+    -0.0075,
+    0.0032
+   ],
+   "p_le0": 0.78
+  }
+ },
+ {
+  "name": "base_ring2_vs_ctrl_s1",
+  "control": "checker/reruns/bp_ctrl_e20_preds.json",
+  "candidate": "checker/reruns/bp_ring2_e20_preds.json",
+  "groups": 180,
+  "draws": 2000,
+  "tol4": {
+   "control": 0.6008,
+   "candidate": 0.5983,
+   "delta": -0.0025,
+   "ci95": [
+    -0.0111,
+    0.0065
+   ],
+   "p_le0": 0.6935
+  },
+  "tol8": {
+   "control": 0.7912,
+   "candidate": 0.7921,
+   "delta": 0.0009,
+   "ci95": [
+    -0.0056,
+    0.0074
+   ],
+   "p_le0": 0.378
+  }
+ },
+ {
+  "name": "base_ring2_vs_ctrl_s2",
+  "control": "checker/reruns/bp_ctrl_e20_s2_preds.json",
+  "candidate": "checker/reruns/bp_ring2_e20_s2_preds.json",
+  "groups": 180,
+  "draws": 2000,
+  "tol4": {
+   "control": 0.6012,
+   "candidate": 0.5942,
+   "delta": -0.007,
+   "ci95": [
+    -0.0174,
+    0.0025
+   ],
+   "p_le0": 0.9285
+  },
+  "tol8": {
+   "control": 0.7936,
+   "candidate": 0.7899,
+   "delta": -0.0036,
+   "ci95": [
+    -0.0088,
+    0.0027
+   ],
+   "p_le0": 0.878
+  }
+ },
+ {
+  "name": "base_ctrl_s2_vs_ctrl_s1",
+  "control": "checker/reruns/bp_ctrl_e20_preds.json",
+  "candidate": "checker/reruns/bp_ctrl_e20_s2_preds.json",
+  "groups": 180,
+  "draws": 2000,
+  "tol4": {
+   "control": 0.6008,
+   "candidate": 0.6012,
+   "delta": 0.0003,
+   "ci95": [
+    -0.0096,
+    0.0113
+   ],
+   "p_le0": 0.4705
+  },
+  "tol8": {
+   "control": 0.7912,
+   "candidate": 0.7936,
+   "delta": 0.0024,
+   "ci95": [
+    -0.0042,
+    0.0086
+   ],
+   "p_le0": 0.2355
+  }
+ }
+]

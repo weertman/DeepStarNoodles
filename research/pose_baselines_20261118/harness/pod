@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# pod <slot> <command...>      run a command on a pod (slot: pose-a, pose-b, pose-c)
+# pod <slot> --put <local> <remote>   rsync a file or folder to the pod
+# pod <slot> --get <remote> <local>   rsync from the pod
+# pod list                     slots, GPU, ssh endpoint
+set -euo pipefail
+B="$(cd "$(dirname "$0")/.." && pwd)"
+KEY="$B/pods/ssh/id_ed25519"; KH="$B/pods/ssh/known_hosts"; mkdir -p $SCRATCH/pbctl
+ep() { python3 - "$1" <<'PY'
+import json, sys, time
+from pathlib import Path
+sys.path.insert(0, "$DSN_REPO/backcast")
+from backcast.runpod_api import RunPod, ssh_endpoint
+B = Path("$CAMPAIGN/pods")
+cache = B / "endpoints.json"; eps = json.loads(cache.read_text()) if cache.exists() else {}
+slot = sys.argv[1]
+if slot not in eps:
+    pod = next(p for p in json.loads((B / "pods.json").read_text()) if p["slot"] == slot)
+    for _ in range(60):
+        e = ssh_endpoint(RunPod().pod(pod["id"]))
+        if e: break
+        time.sleep(10)
+    eps[slot] = list(e); cache.write_text(json.dumps(eps))
+print(*eps[slot])
+PY
+}
+if [ "$1" = list ]; then python3 -c "import json;[print(p['slot'],p['id'],p['machine']['gpuDisplayName'],p['costPerHr']) for p in json.load(open('$B/pods/pods.json'))]"; exit; fi
+read -r HOST PORT < <(ep "$1"); shift
+SSH=(ssh -o BatchMode=yes -o ConnectTimeout=20 -o ServerAliveInterval=15 -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile="$KH" -i "$KEY" -p "$PORT")
+if [ "${1:-}" = --put ]; then exec rsync -a -e "${SSH[*]}" "$2" "root@$HOST:$3"; fi
+if [ "${1:-}" = --get ]; then exec rsync -a -e "${SSH[*]}" "root@$HOST:$2" "$3"; fi
+exec "${SSH[@]}" -o ControlMaster=auto -o ControlPath=$SCRATCH/pbctl/%C -o ControlPersist=300 "root@$HOST" "$@"

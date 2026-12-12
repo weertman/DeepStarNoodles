@@ -1,0 +1,27 @@
+== 2026-11-19T23:18:49+00:00 armseg_base__r2
+Thu Nov 19 23:18:49 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 595.112.07             Driver Version: 595.112.07     CUDA Version: 13.2     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA RTX A5000               On  |   00000000:D1:00.0 Off |                  Off |
+| 30%   33C    P8             24W /  230W |       1MiB /  24564MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+-- compute apps:
+-- other python/bench processes:
+  79859  0.0       51:19 tmux new -d -s basebenchB bash /workspace/pb/bench/runlist.sh /workspace/pb/bench/list_baseB.txt > /workspace/pb/bench/out/list_baseB.log 2>&1
+  79860  0.0       51:19 bash -c bash /workspace/pb/bench/runlist.sh /workspace/pb/bench/list_baseB.txt > /workspace/pb/bench/out/list_baseB.log 2>&1
+  79862  0.0       51:19 bash /workspace/pb/bench/runlist.sh /workspace/pb/bench/list_baseB.txt
+-- loadavg: 39.28 30.58 24.61 29/4510 84089

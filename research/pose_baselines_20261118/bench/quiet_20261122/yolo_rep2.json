@@ -1,0 +1,18 @@
+{
+ "crops": 478,
+ "load_s": 4.45,
+ "by_batch": {
+  "1": {
+   "crops_per_s": 60.76,
+   "latency_ms_p50": 14.13,
+   "latency_ms_p90": 24.9
+  },
+  "8": {
+   "crops_per_s": 78.89
+  },
+  "32": {
+   "crops_per_s": 79.18
+  }
+ },
+ "gpu": "NVIDIA RTX A6000"
+}

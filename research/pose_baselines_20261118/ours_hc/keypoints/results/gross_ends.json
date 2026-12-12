@@ -1,0 +1,42 @@
+{
+ "stage1|tip": {
+  "n_matched16": 3962,
+  "gross": 800,
+  "gross_cost_gt8": 162,
+  "truncated": 268,
+  "overshoot": 190,
+  "lateral_other": 342,
+  "map_peak_at_gt4": 163,
+  "peak_used_by_other_arm_end": 45
+ },
+ "stage1|base": {
+  "n_matched16": 3962,
+  "gross": 1643,
+  "gross_cost_gt8": 215,
+  "truncated": 471,
+  "overshoot": 506,
+  "lateral_other": 666,
+  "map_peak_at_gt4": 107,
+  "peak_used_by_other_arm_end": 64
+ },
+ "fused_E22|tip": {
+  "n_matched16": 3782,
+  "gross": 800,
+  "gross_cost_gt8": 135,
+  "truncated": 209,
+  "overshoot": 227,
+  "lateral_other": 364,
+  "map_peak_at_gt4": 121,
+  "peak_used_by_other_arm_end": 31
+ },
+ "fused_E22|base": {
+  "n_matched16": 3782,
+  "gross": 1519,
+  "gross_cost_gt8": 165,
+  "truncated": 439,
+  "overshoot": 459,
+  "lateral_other": 621,
+  "map_peak_at_gt4": 73,
+  "peak_used_by_other_arm_end": 29
+ }
+}

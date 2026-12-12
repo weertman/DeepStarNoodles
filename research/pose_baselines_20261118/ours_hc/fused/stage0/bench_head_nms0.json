@@ -1,0 +1,35 @@
+{
+ "gpu": "NVIDIA RTX A6000",
+ "batch": 16,
+ "crops": 160,
+ "tau": 0.35,
+ "nms": 0.0,
+ "runs": [
+  {
+   "head_ms_per_crop": 2.541,
+   "hydra_feats_ms_per_crop": 17.299,
+   "end_to_end_ms_per_crop": 17.653
+  },
+  {
+   "head_ms_per_crop": 3.742,
+   "hydra_feats_ms_per_crop": 14.073,
+   "end_to_end_ms_per_crop": 19.319
+  },
+  {
+   "head_ms_per_crop": 2.905,
+   "hydra_feats_ms_per_crop": 13.701,
+   "end_to_end_ms_per_crop": 19.219
+  },
+  {
+   "head_ms_per_crop": 3.162,
+   "hydra_feats_ms_per_crop": 13.283,
+   "end_to_end_ms_per_crop": 20.242
+  },
+  {
+   "head_ms_per_crop": 2.124,
+   "hydra_feats_ms_per_crop": 13.041,
+   "end_to_end_ms_per_crop": 18.565
+  }
+ ],
+ "head_params": 5125852
+}

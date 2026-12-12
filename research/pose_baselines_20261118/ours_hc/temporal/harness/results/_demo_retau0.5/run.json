@@ -1,0 +1,20 @@
+{
+ "module": "examples/retau.py",
+ "name": "_demo_retau0.5",
+ "base": "h9",
+ "sets": "pseudo,clips",
+ "internals": true,
+ "nproc": 16,
+ "clips": "flip_i2,sleepy_t04A",
+ "kwargs": "{\"tau\": 0.5}",
+ "no_eval": false,
+ "ref": "h9",
+ "pseudo_dir": "pseudo",
+ "timing": {
+  "pseudo_s": 6.774225950241089,
+  "pseudo_frames": 5120,
+  "flip_i2_s": 0.14980506896972656,
+  "sleepy_t04A_s": 0.4227285385131836
+ },
+ "wall_s": 30.2
+}

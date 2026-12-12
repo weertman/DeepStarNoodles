@@ -1,0 +1,12 @@
+{
+ "predictor": "methods/sleap/final/predictor_single.py",
+ "config": "methods/sleap/final/config_base.json",
+ "torch_modules_found": 0,
+ "params_total": 0,
+ "params_trainable_flag": 0,
+ "params_frozen_flag": 0,
+ "weights_mb": 703.15,
+ "gflops_per_crop": 1124.88,
+ "crops_counted": 50,
+ "note": "FLOPs count PyTorch ops only; numpy/OpenCV/CPU post-processing not included"
+}

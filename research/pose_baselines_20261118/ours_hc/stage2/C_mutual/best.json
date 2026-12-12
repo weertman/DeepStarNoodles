@@ -1,0 +1,11 @@
+{
+ "note": "No C_mutual configuration beats stage 1 (published tracer + chain, val 0.8203 / 0.6091). Listed: the best mutual runs by val.",
+ "stage1_reference": {"f1_8": 0.8203, "f1_4": 0.6091},
+ "best_f1_8": {"run": "m2_union_pub1_r20", "f1_8": 0.8203, "f1_4": 0.6070, "p_8": 0.8757, "r_8": 0.7715,
+   "checkpoint": "$CAMPAIGN/ours_hc/stage2/C_mutual/runs/m2_ro05_lr30/last.pt",
+   "pass1": "$DSN_REPO/MODELS/tracer.pt",
+   "eval": "cd $CAMPAIGN/ours_hc/stage2/C_mutual; CUDA_VISIBLE_DEVICES=1 taskset -c 36-47 $PY eval_mutual.py --tracer runs/m2_ro05_lr30/last.pt --name m2_union_pub1_r20 --union --radius 20 --pass1 $DSN_REPO/MODELS/tracer.pt"},
+ "best_clean_mask_only": {"run": "m4_union_r20", "f1_8": 0.8190, "f1_4": 0.6089, "p_8": 0.8744, "r_8": 0.7703,
+   "checkpoint": "$CAMPAIGN/ours_hc/stage2/C_mutual/runs/m4_maskonly_ro05_lr30/last.pt",
+   "eval": "cd $CAMPAIGN/ours_hc/stage2/C_mutual; CUDA_VISIBLE_DEVICES=1 taskset -c 36-47 $PY eval_mutual.py --tracer runs/m4_maskonly_ro05_lr30/last.pt --name m4_union_r20 --union --radius 20"}
+}

@@ -1,0 +1,26 @@
+{
+ "crops": 40,
+ "load_s": 6.84,
+ "by_batch": {
+  "8": {
+   "crops_per_s": 7.02
+  }
+ },
+ "gpu": "NVIDIA RTX A5000",
+ "wall_s": 23.0,
+ "torch_version": "2.15.0+cu132",
+ "torch_peak_alloc_mb": 2423.6,
+ "torch_peak_reserved_mb_last_phase": 4708.0,
+ "torch_peak_alloc_mb_by_batch": {
+  "warmup+1": 2031.5,
+  "8": 2423.6
+ },
+ "config_name": "probe__sleap_single",
+ "repeat": 0,
+ "config_path": "/workspace/pb/bench/cfg/sleap__config_single.json",
+ "predictor": "/workspace/pb/bench/sleap/final/predictor_single.py",
+ "exit_code": 0,
+ "smi_peak_mem_used_mib": 4969.0,
+ "smi_samples": 120,
+ "gpu_before": "== 2026-11-19T16:19:58+00:00 probe__sleap_single__r0\nThu Nov 19 16:19:58 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 595.112.07             Driver Version: 595.112.07     CUDA Version: 13.2     |\n+-----------------------------------------+------------------------+----------------------+\n| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  NVIDIA RTX A5000               On  |   00000000:D1:00.0 Off |                  Off |\n| 30%   35C    P8             24W /  230W |       1MiB /  24564MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n\n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|  No running processes found                                                             |\n+-----------------------------------------------------------------------------------------+\n-- compute apps:\n-- other python/bench processes:\n-- loadavg: 17.17 17.19 17.66 16/5188 46770\n"
+}

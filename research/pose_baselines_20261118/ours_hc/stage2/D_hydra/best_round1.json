@@ -1,0 +1,22 @@
+{
+ "best_exp_id": "pubtracer_mix_tta8ch0_9_ms3",
+ "val": {"f1_8": 0.8282, "f1_4": 0.6349, "p_8": 0.8901, "r_8": 0.7744, "f1_2": 0.2773, "plain_f1_8": 0.8154, "plain_f1_4": 0.6211,
+         "vs_published_ci95": {"f1_8": [0.0016, 0.0145], "f1_4": [0.0173, 0.0346]}},
+ "maps": "two Hydras trained on the frozen split, unchanged weights: MODELS/hydra.pt (seed 0, published) and RUNS/noodle_final_20261026/inputs_seed2_cloud_timing_v1/parent_provenance/seed2/hydra_last.pt (seed 2, same recipe, unpublished). Geometry logits averaged over test-time augmentation; support (ch 0) and tip (ch 9) = mean over both Hydras x D4 at 512 px; other geometry channels (1-8) = mean over both Hydras x D4 at 512/640/768 px (equal weight per pass within each Hydra, 0.5 per Hydra); x and embedding channels from the published Hydra identity pass.",
+ "tracer": "$DSN_REPO/MODELS/tracer.pt",
+ "chain_models": "$CAMPAIGN/ours_hc/stage2/D_hydra/runs/pubtracer_mix_tta8ch0_9_ms3/models.pkl",
+ "build_cmds": [
+  "cd $CAMPAIGN/ours_hc/stage2/D_hydra; PY=$PY; H2=$DSN_REPO/RUNS/noodle_final_20261026/inputs_seed2_cloud_timing_v1/parent_provenance/seed2/hydra_last.pt",
+  "for s in val train1000; do CUDA_VISIBLE_DEVICES=0 $PY tta_cache.py --split $s --out caches/tta8/$s; CUDA_VISIBLE_DEVICES=0 $PY tta_cache.py --split $s --scales 1.0,1.25,1.5 --batch 2 --out caches/ms100_125_150/$s; CUDA_VISIBLE_DEVICES=0 $PY tta_cache.py --hydra $H2 --split $s --out caches/seed2_tta8/$s; CUDA_VISIBLE_DEVICES=0 $PY tta_cache.py --hydra $H2 --split $s --scales 1.25 --out caches/seed2_s125/$s; CUDA_VISIBLE_DEVICES=0 $PY tta_cache.py --hydra $H2 --split $s --scales 1.5 --batch 2 --out caches/seed2_s150/$s; done",
+  "for s in val train1000; do $PY scripts/combine_caches.py caches/ens2_tta8/$s caches/tta8/$s caches/seed2_tta8/$s; $PY scripts/combine_caches.py caches/ens2_ms3/$s caches/ms100_125_150/$s caches/seed2_tta8/$s caches/seed2_s125/$s caches/seed2_s150/$s --w 0.5,0.166667,0.166667,0.166666; $PY scripts/mix_channels.py caches/mix_tta8ch0_9_ms3/$s caches/ens2_tta8/$s caches/ens2_ms3/$s --from-a 0,9; done"
+ ],
+ "eval_cmd": "cd $CAMPAIGN/ours_hc/stage2/D_hydra; CUDA_VISIBLE_DEVICES=0 taskset -c 24-35 $PY eval_d.py --tracer $DSN_REPO/MODELS/tracer.pt --name pubtracer_mix_tta8ch0_9_ms3 --cache-val caches/mix_tta8ch0_9_ms3/val --cache-train1000 caches/mix_tta8ch0_9_ms3/train1000 --cache-tag mix_tta8ch0_9_ms3",
+ "alternatives": {
+  "pubtracer_ens2_tta8 (best F1@8, simplest: 2 Hydras x D4 at 512)": {"f1_8": 0.8301, "f1_4": 0.6290},
+  "fuse ens2tta8 detection + ens2_ms3 geometry tau 2 (two traces)": {"f1_8": 0.8288, "f1_4": 0.6362, "file": "runs/fuse/ens2tta8_geom_ens2ms3_t2.json"},
+  "pubtracer_ens2_ms3 (best F1@4)": {"f1_8": 0.8233, "f1_4": 0.6384},
+  "pubtracer_tta8 (published Hydra only, D4)": {"f1_8": 0.8232, "f1_4": 0.6250},
+  "pubtracer_ms100_125_150 (published Hydra only, 3 scales)": {"f1_8": 0.8215, "f1_4": 0.6359}
+ },
+ "caveat": "uses an unpublished seed-2 Hydra; single-Hydra options (published weights only) are pubtracer_tta8 / pubtracer_ms100_125_150"
+}

@@ -1,0 +1,104 @@
+{
+ "sleepy_t04A": {
+  "corr_zh_zd_matched": 0.708,
+  "raw_h9": {
+   "near_per_frame": 4.27,
+   "med_abs_dz": 0.078,
+   "crossings_per_trans": 0.598,
+   "pairs": 7852
+  },
+  "d4_alone": {
+   "near_per_frame": 3.11,
+   "med_abs_dz": 0.062,
+   "crossings_per_trans": 0.818,
+   "pairs": 7814
+  },
+  "w0.5_zm-2.0": {
+   "near_per_frame": 3.59,
+   "med_abs_dz": 0.06,
+   "crossings_per_trans": 0.735,
+   "pairs": 8079
+  },
+  "w0.5_zm-4.0": {
+   "near_per_frame": 3.56,
+   "med_abs_dz": 0.061,
+   "crossings_per_trans": 0.735,
+   "pairs": 7623
+  },
+  "w0.65_zm-2.0": {
+   "near_per_frame": 3.72,
+   "med_abs_dz": 0.065,
+   "crossings_per_trans": 0.671,
+   "pairs": 8110
+  },
+  "w0.65_zm-4.0": {
+   "near_per_frame": 3.62,
+   "med_abs_dz": 0.066,
+   "crossings_per_trans": 0.678,
+   "pairs": 7638
+  },
+  "w0.8_zm-2.0": {
+   "near_per_frame": 3.96,
+   "med_abs_dz": 0.072,
+   "crossings_per_trans": 0.624,
+   "pairs": 8010
+  },
+  "w0.8_zm-4.0": {
+   "near_per_frame": 3.89,
+   "med_abs_dz": 0.072,
+   "crossings_per_trans": 0.673,
+   "pairs": 7840
+  }
+ },
+ "flip_i2": {
+  "corr_zh_zd_matched": 0.862,
+  "raw_h9": {
+   "near_per_frame": 0.47,
+   "med_abs_dz": 0.059,
+   "crossings_per_trans": 0.025,
+   "pairs": 506
+  },
+  "d4_alone": {
+   "near_per_frame": 0.69,
+   "med_abs_dz": 0.064,
+   "crossings_per_trans": 0.07,
+   "pairs": 505
+  },
+  "w0.5_zm-2.0": {
+   "near_per_frame": 0.45,
+   "med_abs_dz": 0.057,
+   "crossings_per_trans": 0.057,
+   "pairs": 507
+  },
+  "w0.5_zm-4.0": {
+   "near_per_frame": 0.45,
+   "med_abs_dz": 0.056,
+   "crossings_per_trans": 0.057,
+   "pairs": 504
+  },
+  "w0.65_zm-2.0": {
+   "near_per_frame": 0.49,
+   "med_abs_dz": 0.055,
+   "crossings_per_trans": 0.057,
+   "pairs": 508
+  },
+  "w0.65_zm-4.0": {
+   "near_per_frame": 0.46,
+   "med_abs_dz": 0.054,
+   "crossings_per_trans": 0.057,
+   "pairs": 504
+  },
+  "w0.8_zm-2.0": {
+   "near_per_frame": 0.5,
+   "med_abs_dz": 0.054,
+   "crossings_per_trans": 0.025,
+   "pairs": 506
+  },
+  "w0.8_zm-4.0": {
+   "near_per_frame": 0.49,
+   "med_abs_dz": 0.054,
+   "crossings_per_trans": 0.051,
+   "pairs": 504
+  }
+ }
+}

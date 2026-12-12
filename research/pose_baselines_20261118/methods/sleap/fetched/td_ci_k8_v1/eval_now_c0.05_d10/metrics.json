@@ -1,0 +1,41 @@
+{
+ "split": "val",
+ "crops": 478,
+ "arms_gt": 4801,
+ "tp": 2389,
+ "fp": 2829,
+ "fn": 2412,
+ "precision": 0.4578,
+ "recall": 0.4976,
+ "f1": 0.4769,
+ "group_macro_f1": 0.4384,
+ "groups": 180,
+ "chamfer_median_px": 4.055,
+ "chamfer_mean_px": 4.248,
+ "arm_count_exact": 0.1402,
+ "arm_count_mae": 2.801,
+ "by_arm_count": {
+  "13+": {
+   "precision": 0.6149,
+   "recall": 0.6476,
+   "f1": 0.6308
+  },
+  "3-7": {
+   "precision": 0.2416,
+   "recall": 0.3419,
+   "f1": 0.2831
+  },
+  "8-12": {
+   "precision": 0.4472,
+   "recall": 0.4407,
+   "f1": 0.4439
+  }
+ },
+ "by_source": {
+  "development": {
+   "precision": 0.4578,
+   "recall": 0.4976,
+   "f1": 0.4769
+  }
+ }
+}

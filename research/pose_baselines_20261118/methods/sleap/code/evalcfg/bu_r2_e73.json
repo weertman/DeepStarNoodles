@@ -1,0 +1,1 @@
+{"model_paths": ["/workspace/pb/methods/sleap/snap/bu_k8_v1_r2"], "batch_size": 4, "peak_threshold": 0.1, "min_line_scores": 0.05, "min_score": 1.5, "min_nodes": 5}

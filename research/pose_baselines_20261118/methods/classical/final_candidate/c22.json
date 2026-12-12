@@ -1,0 +1,1 @@
+{"model": "$CAMPAIGN/methods/classical/runs/px15/model.pkl", "threads": 12, "stride": 2, "method": "unionclf", "trace_clf": "$CAMPAIGN/methods/classical/runs/px15/trace_clf_ho2geo.pkl", "clf_thr": 0.3, "nms_frac": 0.3, "nms_r": 3}

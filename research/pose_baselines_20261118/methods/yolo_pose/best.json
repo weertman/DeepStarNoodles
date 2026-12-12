@@ -1,0 +1,65 @@
+{
+ "exp_id": "e011-pad64-tta8-rel",
+ "val": {
+  "precision": 0.8556,
+  "recall": 0.7753,
+  "f1": 0.8135,
+  "group_macro_f1": 0.7512,
+  "f1_by_arm_count": {
+   "13+": 0.9127,
+   "3-7": 0.6913,
+   "8-12": 0.7833
+  },
+  "chamfer_median_px": 2.565,
+  "note": "harness/run_predictor.py + score.py (configs/e011_pad64_tta8_rel_metrics.json). Same model and views as e011-pad64-tta8; adds a per-crop relative score s / mean(top-3 fused scores)^0.25 before the conf threshold (postproc.rel_scores): F1 tie, gmF1 +0.008. Inference: 64-px grey border (imgsz 800, scale 1.25), 8 dihedral views, merge 6, rel_k 3, rel_b 0.25, conf 0.35, dedup 7"
+ },
+ "checkpoint": "pose-a:/workspace/pb/methods/yolo_pose/runs/e011/weights/best.pt",
+ "predictor": "code/predictor.py",
+ "config": "configs/e011_pad64_tta8_rel.json (pod copy: runs/e011/cfg_pad64_tta8_rel.json)",
+ "reproduce": [
+  "venv/bin/python code/convert.py --data /workspace/pb/data --out datasets/k12_gi_T --k 12 --grey-ignore --transpose",
+  "e001: venv/bin/python code/train.py --exp e001 --data datasets/k12_gi_T/data.yaml --model yolo26s-pose.pt -- epochs=40 imgsz=640 batch=16 workers=8",
+  "datasets/k12_gi_T_s20/data.yaml = datasets/k12_gi_T/data.yaml + 'kpt_oks_sigmas: [0.2]*12' (same images/labels)",
+  "e012: venv/bin/python code/train.py --exp e012 --data datasets/k12_gi_T_s20/data.yaml --model runs/e001/weights/best.pt -- epochs=50 imgsz=640 batch=16 workers=6 cache=disk optimizer=AdamW lr0=0.001 warmup_epochs=0.5 close_mosaic=10 pose=24",
+  "venv/bin/python code/convert.py --data /workspace/pb/data --out datasets/k12_gi_TR --k 12 --grey-ignore --transpose --rotate-copy ; datasets/k12_gi_TR_s20/data.yaml = that + 'kpt_oks_sigmas: [0.2]*12'",
+  "e011: venv/bin/python code/train.py --exp e011 --data datasets/k12_gi_TR_s20/data.yaml --model runs/e012/weights/best.pt -- epochs=25 imgsz=640 batch=16 workers=6 cache=disk optimizer=AdamW lr0=0.001 warmup_epochs=0.5 close_mosaic=5 pose=24",
+  "cd /workspace/pb && methods/yolo_pose/venv/bin/python harness/run_predictor.py --predictor methods/yolo_pose/code/predictor.py --config methods/yolo_pose/runs/e011/cfg_pad64_tta8_rel.json --labels data/val.jsonl --out preds.json"
+ ],
+ "single_view_alternative": {
+  "exp_id": "e012",
+  "f1": 0.786,
+  "config": "configs/e012_nms0.7.json"
+ },
+ "env": "ultralytics 8.4.215, torch 2.15.0+cu132, python 3.11 venv on pose-a",
+ "previous_best": {
+  "exp_id": "e011-pad64-tta8",
+  "f1": 0.8129,
+  "group_macro_f1": 0.7436,
+  "config": "configs/e011_pad64_tta8.json"
+ },
+ "infer": "run_predictor --bench (96 crops, GPU shared with two keypoint_rcnn trainings and my e014): 1.8 crops/s at batch 1 (p50 510 ms), 2.2 crops/s at batch 8; runs/e011/timing_rel_contended.json on pose-a",
+ "cheaper_alternatives": {
+  "e011-pad64-tta4": {
+   "f1": 0.8071
+  },
+  "e011-pad64 single view": {
+   "f1": 0.7984
+  },
+  "e012-pad64-tta8": {
+   "f1": 0.8115,
+   "config": "configs/e012_pad64_tta8.json"
+  }
+ },
+ "frozen": "final (round 7 = orchestrator round 6): freeze this config for the test run and timing",
+ "final_package": {
+  "local": "final/ (predictor.py, config.json, setup_env.sh, README.md, weights/best.pt)",
+  "pod": "/workspace/pb/methods/yolo_pose/final/",
+  "val_reproduced": {
+   "f1": 0.8132,
+   "precision": 0.8557,
+   "recall": 0.7746,
+   "group_macro_f1": 0.7503
+  },
+  "prelim_timing": "final/prelim_timing.json"
+ }
+}

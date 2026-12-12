@@ -1,0 +1,9 @@
+{
+ "name": "byte_default_on_sh05_s4500",
+ "base": null,
+ "internals": "results/x_sh05_s4500_tcm/internals",
+ "kw": "{\"base_tau\": 0.2918, \"tau_hi\": 0.2918, \"tau_birth\": 0.2918, \"tau_keep\": 0.2918}",
+ "ref": "h9",
+ "nproc": 8,
+ "byte_hyst": "../cand_byte_hyst/cand.py (read-only import)"
+}

@@ -1,0 +1,14 @@
+{
+ "flip_i2": {
+  "start_index": 96,
+  "frames": 60,
+  "start_time_s": 388.5,
+  "h9_events_plus_dn": 98.0
+ },
+ "sleepy_t04A": {
+  "start_index": 109,
+  "frames": 30,
+  "start_time_s": 109.0,
+  "h9_events_plus_dn": 65.0
+ }
+}

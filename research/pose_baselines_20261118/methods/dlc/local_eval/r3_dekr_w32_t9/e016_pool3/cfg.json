@@ -1,0 +1,1 @@
+{"proj": "/workspace/pb/methods/dlc/runs/projK8", "shuffle": 12, "snapshot": "/workspace/pb/methods/dlc/runs/projK8/dlc-models-pytorch/iteration-0/armsNov18-trainset89shuffle12/train/snapshot-016.pt", "predictor": {"apply_pose_nms": false, "keypoint_score_type": "combined", "use_heatmap": false}, "dekr_pool": 3}

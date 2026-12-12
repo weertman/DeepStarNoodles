@@ -1,0 +1,113 @@
+{
+ "C_armsnake_T": {
+  "params_M": 32.31,
+  "gflops": 59.5,
+  "refiner_params_M": 3.92,
+  "dense_heads_params_M": 0.158,
+  "crops_s_b1": [
+   41.7,
+   49.3
+  ],
+  "crops_s_b16": [
+   208.8,
+   185.0
+  ]
+ },
+ "C_armsnake_S": {
+  "params_M": 53.94,
+  "gflops": 103.6,
+  "refiner_params_M": 3.92,
+  "dense_heads_params_M": 0.158,
+  "crops_s_b1": [
+   20.9,
+   37.8
+  ],
+  "crops_s_b16": [
+   128.6,
+   130.6
+  ]
+ },
+ "C_armsnake_Y640": {
+  "params_M": 13.19,
+  "gflops": 35.0,
+  "refiner_params_M": 3.92,
+  "dense_heads_params_M": 0.158,
+  "crops_s_b1": [
+   54.8,
+   53.0
+  ],
+  "crops_s_b16": [
+   305.6,
+   244.0
+  ]
+ },
+ "C_armsnake_Y512": {
+  "params_M": 13.19,
+  "gflops": 23.6,
+  "refiner_params_M": 3.92,
+  "dense_heads_params_M": 0.158,
+  "crops_s_b1": [
+   38.2,
+   48.1
+  ],
+  "crops_s_b16": [
+   323.8,
+   353.5
+  ]
+ },
+ "A_armdetr_T": {
+  "params_M": 35.91,
+  "gflops": 58.3,
+  "crops_s_b1": [
+   38.3,
+   43.7
+  ],
+  "crops_s_b16": [
+   178.1,
+   191.5
+  ]
+ },
+ "B_armyolo_T": {
+  "params_M": 29.58,
+  "gflops": 62.0,
+  "crops_s_b1": [
+   90.7,
+   87.2
+  ],
+  "crops_s_b16": [
+   185.2,
+   186.2
+  ]
+ },
+ "backbone_T_only": {
+  "params_M": 27.82,
+  "gflops": 46.5
+ },
+ "backbone_S_only": {
+  "params_M": 49.45,
+  "gflops": 90.7
+ },
+ "hydra_B_ref": {
+  "params_M": 90.88,
+  "gflops": 254.9,
+  "crops_s_b1": [
+   41.7,
+   27.1
+  ],
+  "crops_s_b16": [
+   73.0,
+   74.7
+  ]
+ },
+ "yolo26s_pose_net": {
+  "params_M": 11.19,
+  "crops_s_b1": [
+   45.0,
+   88.4
+  ],
+  "crops_s_b16": [
+   418.9,
+   303.1
+  ]
+ }
+}

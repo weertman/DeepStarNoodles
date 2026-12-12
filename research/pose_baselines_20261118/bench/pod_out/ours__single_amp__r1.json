@@ -1,0 +1,43 @@
+{
+ "crops": 478,
+ "load_s": 7.22,
+ "by_batch": {
+  "1": {
+   "crops_per_s": 7.45,
+   "latency_ms_p50": 120.8,
+   "latency_ms_p90": 185.8
+  },
+  "4": {
+   "crops_per_s": 12.97
+  },
+  "8": {
+   "crops_per_s": 15.24
+  },
+  "16": {
+   "crops_per_s": 15.73
+  },
+  "32": {
+   "crops_per_s": 15.94
+  }
+ },
+ "gpu": "NVIDIA RTX A5000",
+ "wall_s": 209.3,
+ "torch_version": "2.8.0.dev20250319+cu128",
+ "torch_peak_alloc_mb": 3148.8,
+ "torch_peak_reserved_mb_last_phase": 4724.0,
+ "torch_peak_alloc_mb_by_batch": {
+  "warmup+1": 1101.9,
+  "4": 1224.0,
+  "8": 1367.5,
+  "16": 1753.9,
+  "32": 3148.8
+ },
+ "config_name": "ours__single_amp",
+ "repeat": 1,
+ "config_path": "/workspace/pb/bench/cfg/ours__single_amp.json",
+ "predictor": "/workspace/pb/harness/ours_predictor.py",
+ "exit_code": 0,
+ "smi_peak_mem_used_mib": 4993.0,
+ "smi_samples": 1040,
+ "gpu_before": "== 2026-11-19T15:02:18+00:00 ours__single_amp__r1\nThu Nov 19 15:02:18 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 595.112.07             Driver Version: 595.112.07     CUDA Version: 13.2     |\n+-----------------------------------------+------------------------+----------------------+\n| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  NVIDIA RTX A5000               On  |   00000000:D1:00.0 Off |                  Off |\n| 30%   57C    P0            132W /  230W |       1MiB /  24564MiB |     29%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n\n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|  No running processes found                                                             |\n+-----------------------------------------------------------------------------------------+\n-- compute apps:\n-- other python/bench processes:\n  38229  0.0       25:23 tmux new -d -s bench1 bash /workspace/pb/bench/runlist.sh /workspace/pb/bench/list_yk.txt > /workspace/pb/bench/out/list_yk.log 2>&1\n  38230  0.0       25:23 bash -c bash /workspace/pb/bench/runlist.sh /workspace/pb/bench/list_yk.txt > /workspace/pb/bench/out/list_yk.log 2>&1\n  38232  0.0       25:23 bash /workspace/pb/bench/runlist.sh /workspace/pb/bench/list_yk.txt\n-- loadavg: 11.68 14.29 14.24 12/5037 39063\n"
+}

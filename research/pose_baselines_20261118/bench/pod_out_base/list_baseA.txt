@@ -1,0 +1,11 @@
+ours_base 1 /workspace/pb/bench/ours/venv/bin/python /workspace/pb/harness/ours_predictor.py /workspace/pb/harness/ours_pod.json 0 cuda
+yolo_pose_base 1 /workspace/pb/bench/yolo_pose/venv/bin/python /workspace/pb/bench/yolo_pose/final/predictor.py /workspace/pb/bench/cfg/yolo_pose__base.json 0 cuda
+keypoint_rcnn_base 1 /workspace/pb/bench/keypoint_rcnn/venv/bin/python /workspace/pb/bench/keypoint_rcnn/final/predictor.py /workspace/pb/bench/cfg/keypoint_rcnn__base.json 0 cuda
+sleap_base 1 python /workspace/pb/bench/sleap/final/predictor_single.py /workspace/pb/bench/cfg/sleap__base.json 0 cuda /workspace/pb/bench/sleap/final/env.sh
+dlc_base 1 /workspace/pb/bench/dlc/venv/bin/python /workspace/pb/bench/dlc/final/predictor.py /workspace/pb/bench/cfg/dlc__base.json 0 cuda
+classical_base 1 /workspace/pb/bench/classical/venv/bin/python /workspace/pb/bench/classical/final/predictor.py /workspace/pb/bench/cfg/classical__base.json 120 cpu
+dlc_base 2 /workspace/pb/bench/dlc/venv/bin/python /workspace/pb/bench/dlc/final/predictor.py /workspace/pb/bench/cfg/dlc__base.json 0 cuda
+sleap_base 2 python /workspace/pb/bench/sleap/final/predictor_single.py /workspace/pb/bench/cfg/sleap__base.json 0 cuda /workspace/pb/bench/sleap/final/env.sh
+keypoint_rcnn_base 2 /workspace/pb/bench/keypoint_rcnn/venv/bin/python /workspace/pb/bench/keypoint_rcnn/final/predictor.py /workspace/pb/bench/cfg/keypoint_rcnn__base.json 0 cuda
+yolo_pose_base 2 /workspace/pb/bench/yolo_pose/venv/bin/python /workspace/pb/bench/yolo_pose/final/predictor.py /workspace/pb/bench/cfg/yolo_pose__base.json 0 cuda
+ours_base 2 /workspace/pb/bench/ours/venv/bin/python /workspace/pb/harness/ours_predictor.py /workspace/pb/harness/ours_pod.json 0 cuda

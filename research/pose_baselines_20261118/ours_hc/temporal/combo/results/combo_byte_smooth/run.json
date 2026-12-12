@@ -1,0 +1,29 @@
+{
+ "module": "combo.py",
+ "name": "combo_byte_smooth",
+ "base": "h9",
+ "sets": "pseudo,clips",
+ "internals": true,
+ "nproc": 16,
+ "clips": null,
+ "kwargs": "{}",
+ "no_eval": false,
+ "ref": "h9",
+ "timing": {
+  "pseudo_s": 369.2155349254608,
+  "pseudo_frames": 5120,
+  "flip_i2_s": 6.5403032302856445,
+  "flip_i2_frames": 159,
+  "sleepy_t04A_s": 67.32044196128845,
+  "sleepy_t04A_frames": 600,
+  "flip_i3_R1W1_s": 6.306028366088867,
+  "flip_i3_R1W1_frames": 160,
+  "flip_i9_R3W1_s": 9.520811796188354,
+  "flip_i9_R3W1_frames": 160,
+  "sleepy_t04B_s": 60.48343467712402,
+  "sleepy_t04B_frames": 600,
+  "sleepy_t06C_s": 45.1554274559021,
+  "sleepy_t06C_frames": 599
+ },
+ "wall_s": 149.2
+}

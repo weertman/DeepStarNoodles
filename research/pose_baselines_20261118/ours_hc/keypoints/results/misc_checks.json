@@ -1,0 +1,76 @@
+{
+ "missed_arm_tip_peaks|stage1": {
+  "thr0.1": {
+   "n_missed": 1101,
+   "missed_with_tip_peak4": 0.264,
+   "missed_with_tip_peak8": 0.461,
+   "matched_with_tip_peak4": 0.666
+  },
+  "thr0.2": {
+   "n_missed": 1101,
+   "missed_with_tip_peak4": 0.239,
+   "missed_with_tip_peak8": 0.411,
+   "matched_with_tip_peak4": 0.663
+  }
+ },
+ "missed_arm_tip_peaks|published": {
+  "thr0.1": {
+   "n_missed": 1038,
+   "missed_with_tip_peak4": 0.253,
+   "missed_with_tip_peak8": 0.446,
+   "matched_with_tip_peak4": 0.663
+  },
+  "thr0.2": {
+   "n_missed": 1038,
+   "missed_with_tip_peak4": 0.224,
+   "missed_with_tip_peak8": 0.387,
+   "matched_with_tip_peak4": 0.66
+  }
+ },
+ "missed_arm_tip_peaks|fused_E22": {
+  "thr0.1": {
+   "n_missed": 1237,
+   "missed_with_tip_peak4": 0.259,
+   "missed_with_tip_peak8": 0.462,
+   "matched_with_tip_peak4": 0.636
+  },
+  "thr0.2": {
+   "n_missed": 1237,
+   "missed_with_tip_peak4": 0.222,
+   "missed_with_tip_peak8": 0.388,
+   "matched_with_tip_peak4": 0.628
+  }
+ },
+ "anus_from_bases": {
+  "w_basemean0.0": {
+   "median": 7.8,
+   "within4": 0.233,
+   "within8": 0.514
+  },
+  "w_basemean0.25": {
+   "median": 7.64,
+   "within4": 0.242,
+   "within8": 0.521
+  },
+  "w_basemean0.5": {
+   "median": 7.78,
+   "within4": 0.231,
+   "within8": 0.507
+  },
+  "w_basemean0.75": {
+   "median": 8.08,
+   "within4": 0.21,
+   "within8": 0.493
+  },
+  "w_basemean1.0": {
+   "median": 8.87,
+   "within4": 0.183,
+   "within8": 0.441
+  },
+  "gt_base_mean_oracle": {
+   "median": 5.03,
+   "within4": 0.377,
+   "within8": 0.781
+  }
+ }
+}

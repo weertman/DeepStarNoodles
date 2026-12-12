@@ -1,0 +1,12 @@
+{
+ "predictor": "ours_hc/fused/stage1/best/predictor.py",
+ "config": "ours_hc/fused/stage1/best/config_r2.json",
+ "torch_modules_found": 1,
+ "params_total": 14284782,
+ "params_trainable_flag": 14284782,
+ "params_frozen_flag": 0,
+ "weights_mb": null,
+ "gflops_per_crop": 52.48,
+ "crops_counted": 16,
+ "note": "FLOPs count PyTorch ops only; numpy/OpenCV/CPU post-processing not included"
+}

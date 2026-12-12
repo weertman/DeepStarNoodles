@@ -1,0 +1,1 @@
+{"ckpt": "$CAMPAIGN/ours_hc/fused/stage0/final_head.pt", "tau": 0.35, "nms": 0.0}

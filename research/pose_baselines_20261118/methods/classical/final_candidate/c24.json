@@ -1,0 +1,1 @@
+{"model": "$CAMPAIGN/methods/classical/runs/px15/model.pkl", "dist_model": "$CAMPAIGN/methods/classical/runs/px24/model.pkl", "dmax": 12.0, "comb": "gmean", "threads": 12, "stride": 2, "method": "unionclf", "trace_clf": "$CAMPAIGN/methods/classical/runs/px24/trace_clf_gmean_2.pkl", "clf_thr": 0.3, "nms_frac": 0.3, "nms_r": 3}

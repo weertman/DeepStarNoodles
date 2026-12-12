@@ -1,0 +1,27 @@
+== 2026-11-19T15:35:08+00:00 yolo_pose__config__r2
+Thu Nov 19 15:35:08 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 595.112.07             Driver Version: 595.112.07     CUDA Version: 13.2     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA RTX A5000               On  |   00000000:D1:00.0 Off |                  Off |
+| 30%   47C    P0             90W /  230W |       1MiB /  24564MiB |     62%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+-- compute apps:
+-- other python/bench processes:
+  38229  0.0       58:13 tmux new -d -s bench1 bash /workspace/pb/bench/runlist.sh /workspace/pb/bench/list_yk.txt > /workspace/pb/bench/out/list_yk.log 2>&1
+  38230  0.0       58:13 bash -c bash /workspace/pb/bench/runlist.sh /workspace/pb/bench/list_yk.txt > /workspace/pb/bench/out/list_yk.log 2>&1
+  38232  0.0       58:13 bash /workspace/pb/bench/runlist.sh /workspace/pb/bench/list_yk.txt
+-- loadavg: 26.16 20.69 18.00 10/5395 40527

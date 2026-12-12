@@ -1,0 +1,58 @@
+{
+ "exp_id": "soup3_tta4_vote_t825",
+ "val": {
+  "precision": 0.8622,
+  "recall": 0.7769,
+  "f1": 0.8174,
+  "group_macro_f1": 0.7578,
+  "f1_by_arm_count": {
+   "13+": 0.902,
+   "3-7": 0.7211,
+   "8-12": 0.7908
+  },
+  "chamfer_median_px": 2.656
+ },
+ "checkpoint": "pose-a:/workspace/pb/methods/keypoint_rcnn/runs/r9_soup/s_e10e12e13.pt",
+ "predictor": "code/predictor.py",
+ "predictor_config": "configs/soup3_tta4_vote_t825.json",
+ "predictor_config_inline": {
+  "ckpt": "/workspace/pb/methods/keypoint_rcnn/runs/r9_soup/s_e10e12e13.pt",
+  "score_thr": 0.825,
+  "box_nms": 1.0,
+  "poly_nms": 8.0,
+  "smooth": 0,
+  "tta_views": 4,
+  "fuse_dist": 6.0,
+  "kp_beta": 3.0,
+  "kp_M": 6,
+  "roi_score_thresh": 0.3,
+  "mem_frac": 0.07,
+  "outward": false,
+  "base_rel": 0.0,
+  "vote": 9.0,
+  "vote_floor": 0.6,
+  "vote_pw": 1.0,
+  "max_chunk": 8
+ },
+ "reproduce": "1) train e10 (code/launch_e10.sh: X101 32x8d body + COCO keypoint FPN/heads, K 12, 32 epochs, photo2, kp_expand 0,0.1); 2) fine-tune e10's ep32.pt twice with a fresh cosine (peak lr 0.002, warmup 300, 16 epochs): e12 (code/launch_e12.sh) and e13 (code/launch_e13.sh, + zoom-out p 0.15 scale 0.4-0.85); 3) venv/bin/python code/soup.py runs/r9_soup/s_e10e12e13.pt <e10 last.pt> <e12 last.pt> <e13 last.pt> (uniform average of all floating tensors; code/launch_soup.sh); 4) from /workspace/pb: methods/keypoint_rcnn/venv/bin/python harness/run_predictor.py --predictor methods/keypoint_rcnn/code/predictor.py --config methods/keypoint_rcnn/configs/soup3_tta4_vote_t825.json --labels data/val.jsonl --batch 4 --out preds.json; harness/score.py --pred preds.json --split val (code/e2e_cfg.sh). Post-processing: 4 flip views fused at 6 px, Viterbi beta 3, thr 0.825, poly NMS 8, polyline voting v 9 floor 0.6. mem_frac 0.07 is only the shared-GPU cap: set it to null for the final timing; max_chunk 8 runs the network in chunks so batch 32 fits.",
+ "outputs": "pose-a:/workspace/pb/methods/keypoint_rcnn/runs/r8_e2e/{preds,metrics}_soup3_tta4_vote_t825.json; local best_val_preds.json",
+ "previous_best": {
+  "exp_id": "e10_tta4_vote",
+  "f1": 0.8129,
+  "group_macro_f1": 0.7498
+ },
+ "alternative": "soup3_tta4_vote (thr 0.8, poly 7): F1 0.8153, gF1 0.7587, recall 0.790",
+ "final": {
+  "dir": "final/ (pod: /workspace/pb/methods/keypoint_rcnn/final/)",
+  "predictor": "final/predictor.py",
+  "config": "final/config.json",
+  "weights_pod": "/workspace/pb/methods/keypoint_rcnn/final/weights/s_e10e12e13.pt",
+  "weights_local": "final/weights/s_e10e12e13.pt",
+  "val_reproduced": {
+   "batch4_f1": 0.8171,
+   "batch8_f1": 0.8173,
+   "batch8_group_macro_f1": 0.7578
+  },
+  "prelim_timing": "final/prelim_timing.json"
+ }
+}

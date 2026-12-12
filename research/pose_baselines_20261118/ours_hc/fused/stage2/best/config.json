@@ -1,0 +1,11 @@
+{
+ "ckpt": "$CAMPAIGN/ours_hc/fused/stage2/best/s2a_strongaug_ep080.pt",
+ "tau": 0.24,
+ "nms": 6.0,
+ "npts": 100,
+ "amp": "bf16",
+ "channels_last": true,
+ "ktip": 16,
+ "cuda_graph": true,
+ "graph_max_batch": 4
+}

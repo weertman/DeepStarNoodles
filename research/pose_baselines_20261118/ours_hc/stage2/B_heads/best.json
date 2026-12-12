@@ -1,0 +1,81 @@
+{
+ "note": "Round 1: no B_heads variant beats stage 1 beyond noise. Best heads config = patch-only QualHead replacing both stage-1 HistGB arm classifiers (pair HistGB + EndFix from runs/published_refit kept), reproduced in two seeds. The frozen published tracer is unchanged (heads read its WIDE candidates), so stage-1 itself (0.8203/0.6091) remains the reference chain.",
+ "stage1_reference": {
+  "f1_8": 0.8203,
+  "f1_4": 0.6091,
+  "models": "stage2/runs/published_refit/models.pkl"
+ },
+ "best": {
+  "id": "E4/E8 H2_g3132_nohid_flip a_qual thr 0.65",
+  "val": {
+   "f1_8": 0.821,
+   "p_8": 0.8807,
+   "r_8": 0.7688,
+   "f1_4": 0.6101,
+   "f1_2": 0.254
+  },
+  "seed1_replicate": {
+   "run": "runs/H2s1_g3132_nohid_flip",
+   "f1_8": 0.8212,
+   "f1_4": 0.6101,
+   "boot_vs_stage1": {
+    "f1_8": [
+     0.0009,
+     -0.0026,
+     0.0042
+    ],
+    "f1_4": [
+     0.001,
+     -0.0031,
+     0.005
+    ]
+   }
+  },
+  "tracer": "$DSN_REPO/MODELS/tracer.pt (frozen)",
+  "hydra": "$DSN_REPO/MODELS/hydra.pt",
+  "heads": "$CAMPAIGN/ours_hc/stage2/B_heads/runs/H2_g3132_nohid_flip/heads.pt",
+  "other_parts": "$CAMPAIGN/ours_hc/stage2/runs/published_refit/models.pkl (pair HistGB + EndFix)",
+  "commands": [
+   "cd $CAMPAIGN/ours_hc/stage2/B_heads; PY=$PY",
+   "CUDA_VISIBLE_DEVICES=0 taskset -c 52-62 $PY collect.py --source val --out data/val.pkl   # also --source g0031 / g0032 (g0032 = logs/gen.sh 32 into study/)",
+   "CUDA_VISIBLE_DEVICES=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True taskset -c 52-62 $PY train_heads.py --train data/g0031.pkl data/g0032.pkl --name H2_g3132_nohid_flip --no-hidden --flip --epochs 4",
+   "taskset -c 52-62 $PY evalh.py --heads runs/H2_g3132_nohid_flip --variants base,a_qual --qthr 0.65"
+  ]
+ },
+ "best_overall": {
+  "id": "T5 Hens4_on_ms125 a_avgA thr 0.6 (heads on D_hydra multi-scale TTA maps)",
+  "val": {
+   "f1_8": 0.8237,
+   "p_8": 0.8941,
+   "r_8": 0.7636,
+   "f1_4": 0.6339,
+   "f1_2": 0.2773
+  },
+  "vs_ms125_chain": {
+   "f1_8": [
+    0.0019,
+    -0.0013,
+    0.0049
+   ],
+   "f1_4": [
+    0.0035,
+    -0.0006,
+    0.0073
+   ]
+  },
+  "vs_stage1": "F1@8 +0.003, F1@4 +0.025 (most of it from D_hydra's TTA maps)",
+  "maps": "D_hydra/caches/ms100_125/val (published hydra.pt, D4 TTA at 512 + 640 px); parts D_hydra/runs/pubtracer_ms100_125/models.pkl",
+  "heads": [
+   "runs/H2_g3132_nohid_flip/heads.pt",
+   "runs/H2s1_g3132_nohid_flip/heads.pt",
+   "runs/H3_g3132_nohid_flip_uniq/heads.pt",
+   "runs/H6_g3132tta32_nohid_flip/heads.pt"
+  ],
+  "score": "mean(stage-1 HistGB score, mean of the 4 QualHeads' mean(p8,p4)); ends = mean(EndFix, mean EndHead offsets); pair HistGB NMS dup 0.4, thr 0.6 (chosen on val)",
+  "commands": [
+   "cd .../stage2/B_heads; HB_CACHE_DIR=$(realpath ../D_hydra/caches/ms100_125/val) CUDA_VISIBLE_DEVICES=0 $PY collect.py --source val --batch 4 --out data/ms125_val.pkl",
+   "for h in H2_g3132_nohid_flip H2s1_g3132_nohid_flip H3_g3132_nohid_flip_uniq H6_g3132tta32_nohid_flip; do $PY predict_heads.py --heads runs/$h --data ms125_val --out-dir runs/${h}_on_ms125; done  # then average into runs/Hens4_on_ms125/pred_val.npz (ledger T5)",
+   "$PY evalh.py --heads runs/Hens4_on_ms125 --val-data data/ms125_val.pkl --models ../D_hydra/runs/pubtracer_ms100_125/models.pkl --variants a_avg --qthr 0.6"
+  ]
+ }
+}

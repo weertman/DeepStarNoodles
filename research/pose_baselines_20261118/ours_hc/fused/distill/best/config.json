@@ -1,0 +1,11 @@
+{
+ "ckpt": "$CAMPAIGN/ours_hc/fused/distill/best/d4_all_ep080.pt",
+ "tau": 0.24,
+ "nms": 5.0,
+ "npts": 100,
+ "amp": "bf16",
+ "channels_last": true,
+ "ktip": 16,
+ "cuda_graph": true,
+ "graph_max_batch": 4
+}

@@ -1,0 +1,1 @@
+base | pseudo F1@8 0.8228 F1@4 0.6361 (f0 0.8186) |dn| 0.275 ev/100 4.63 detflk 3.20 dupblk 0.81 tipjit 1.32 | clips flip_i2 |dn| 0.146 ev 14.53; sleepy_t04A |dn| 0.304 ev 3.43; flip_i3_R1W1 |dn| 0.189 ev 16.49; flip_i9_R3W1 |dn| 0.176 ev 10.84; sleepy_t04B |dn| 0.487 ev 10.71; sleepy_t06C |dn| 0.417 ev 9.70 | ACCURACY ok STABILITY better (13 sig better / 0 sig worse of 14 vs h9)

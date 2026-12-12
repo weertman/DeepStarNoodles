@@ -1,0 +1,19 @@
+{
+ "crops": 24,
+ "load_s": 3.79,
+ "by_batch": {
+  "8": {
+   "crops_per_s": 0.27
+  }
+ },
+ "gpu": "cpu",
+ "wall_s": 282.7,
+ "config_name": "probe__classical_single",
+ "repeat": 0,
+ "config_path": "/workspace/pb/bench/cfg/classical__config_single.json",
+ "predictor": "/workspace/pb/bench/classical/final/predictor.py",
+ "exit_code": 0,
+ "smi_peak_mem_used_mib": 1.0,
+ "smi_samples": 1398,
+ "gpu_before": "== 2026-11-19T16:22:08+00:00 probe__classical_single__r0\nThu Nov 19 16:22:08 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 595.112.07             Driver Version: 595.112.07     CUDA Version: 13.2     |\n+-----------------------------------------+------------------------+----------------------+\n| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  NVIDIA RTX A5000               On  |   00000000:D1:00.0 Off |                  Off |\n| 30%   59C    P0            136W /  230W |       1MiB /  24564MiB |     53%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n\n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|  No running processes found                                                             |\n+-----------------------------------------------------------------------------------------+\n-- compute apps:\n-- other python/bench processes:\n-- loadavg: 18.57 17.80 17.83 29/5029 47368\n"
+}

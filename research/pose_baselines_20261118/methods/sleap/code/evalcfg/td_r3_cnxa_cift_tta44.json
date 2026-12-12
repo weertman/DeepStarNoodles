@@ -1,0 +1,1 @@
+{"model_paths": ["/workspace/pb/methods/sleap/snap/r3_cnx_a", "/workspace/pb/methods/sleap/snap/r2_cift_final"], "batch_size": 2, "peak_threshold": [0.05, 0.1], "min_score": 0.2, "dedup_px": 8, "min_nodes": 3, "tta_centroid": 4, "tta_ci": 4}

@@ -1,0 +1,3 @@
+{"n4": {"model_paths": ["methods/sleap/final/weights/n4_centroid", "methods/sleap/final/weights/n4_ci"],
+ "peak_threshold": [0.05, 0.05], "min_score": null, "min_nodes": 1, "dedup_px": 0, "tta_ci": 1},
+ "batch_size": 32, "ci_chunk": 24}
