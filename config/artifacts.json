@@ -60,6 +60,24 @@
       "note": "Published Noodle Tracer: GRU with 128 hidden units, trained on the outputs of hydra.pt with seed 0. The checkpoint stores no invalid-seed threshold; the video scripts apply 0.6, chosen on the validation split."
     },
     {
+      "id": "fused-h9",
+      "role": "released-fused",
+      "path": "MODELS/fused/h9.pt",
+      "sha256": "f06d6c5ed6fa8363aec4ca473f6a17d7c377c0e782bcfceb9ca6a4067f947d05",
+      "as_trained_sha256": "e09e57218ef65bf90919939f715e49ce9f490d0f7126e0747260d515fc8d36da",
+      "keep_threshold": 0.31,
+      "note": "Fused arm network H9 (GitHub release models-fused-20261212, Hugging Face folder fused/), built after the paper: DINOv3 ConvNeXt-Base trunk with the YOLO26s neck; 18 dense maps and arm curves in one pass; stores the score-hysteresis settings. Weights bit-identical to the training checkpoint, repackaged in the deepstarnoodles-fused-arms/1 format."
+    },
+    {
+      "id": "fused-d4",
+      "role": "released-fused",
+      "path": "MODELS/fused/d4.pt",
+      "sha256": "2057ee86ed7ed436de90f736f4805bf7fff9568373876fc4ca95ed66a2806081",
+      "as_trained_sha256": "ca596aabe96ea4d5b1a48228f48117f362d3b65c3bddc9c4beccf562845cd86b",
+      "keep_threshold": 0.24,
+      "note": "Fused arm network D4 (GitHub release models-fused-20261212, Hugging Face folder fused/), built after the paper: YOLO26s trunk with the heads of H9, distilled from H9. Weights bit-identical to the training checkpoint, repackaged in the deepstarnoodles-fused-arms/1 format."
+    },
+    {
       "id": "published-tracer-normalization",
       "role": "recipe-config",
       "path": "config/recipes/noodle_tracer_published_normalization.json",
