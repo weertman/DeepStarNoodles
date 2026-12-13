@@ -1,0 +1,28 @@
+{
+ "base": {
+  "n": 2770,
+  "frac_methods_agree_within4": 0.405,
+  "among_agree_frac_gt_gt8": 0.152,
+  "among_agree_frac_gt_gt4": 0.518,
+  "among_agree_median_err": 4.11,
+  "consensus_along_axis_median": 0.4,
+  "consensus_along_axis_iqr": [
+   -3.56,
+   4.09
+  ],
+  "note": "along-axis: + means the consensus lies distal of the GT point (towards the tip) for bases; for tips + means beyond the GT tip"
+ },
+ "tip": {
+  "n": 2770,
+  "frac_methods_agree_within4": 0.74,
+  "among_agree_frac_gt_gt8": 0.035,
+  "among_agree_frac_gt_gt4": 0.179,
+  "among_agree_median_err": 2.15,
+  "consensus_along_axis_median": -0.53,
+  "consensus_along_axis_iqr": [
+   -2.37,
+   1.09
+  ],
+  "note": "along-axis: + means the consensus lies distal of the GT point (towards the tip) for bases; for tips + means beyond the GT tip"
+ }
+}

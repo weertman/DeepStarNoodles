@@ -1,0 +1,12 @@
+{
+ "predictor": "methods/armseg/final/predictor.py",
+ "config": "methods/armseg/final/config_base.json",
+ "torch_modules_found": 1,
+ "params_total": 11434463,
+ "params_trainable_flag": 0,
+ "params_frozen_flag": 11434463,
+ "weights_mb": 23.36,
+ "gflops_per_crop": 50.24,
+ "crops_counted": 50,
+ "note": "FLOPs count PyTorch ops only; numpy/OpenCV/CPU post-processing not included"
+}

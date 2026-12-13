@@ -23,6 +23,12 @@ from deepstarnoodles.crop import (
     StarCropper,
     TrackedStarCropper,
 )
+from deepstarnoodles.fused_arms.video import (
+    FusedArmSelector,
+    add_arm_model_arguments,
+    load_fused_from_args,
+    validate_arm_model_arguments,
+)
 from deepstarnoodles.fused_tracker import FusedTracker
 from deepstarnoodles.hydra import HydraInferConfig, HydraPredictor
 from deepstarnoodles.paths import (
@@ -79,6 +85,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--starseg", type=Path, default=DEFAULT_STARSEG)
     parser.add_argument("--hydra", type=Path, default=DEFAULT_HYDRA_CHECKPOINT)
     parser.add_argument("--tracer", type=Path, default=DEFAULT_TRACER_CHECKPOINT)
+    add_arm_model_arguments(parser)
     parser.add_argument(
         "--invalid-seed-threshold",
         type=float,
@@ -158,6 +165,7 @@ def main() -> int:
         raise ValueError("--support-threshold must be between 0 and 1")
     if not 0.0 <= args.support_alpha <= 1.0:
         raise ValueError("--support-alpha must be between 0 and 1")
+    validate_arm_model_arguments(args)
     args.output_dir.mkdir(parents=True, exist_ok=True)
     if args.overlay_dir is not None:
         args.overlay_dir.mkdir(parents=True, exist_ok=True)
@@ -223,14 +231,22 @@ def main() -> int:
             )
         )
 
-    hydra = HydraPredictor(args.hydra, HydraInferConfig(device=args.device))
-    tracer, tracer_params, _metadata, _training = load_noodle_tracer_checkpoint(
-        str(args.tracer),
-        device=args.device,
-    )
-    tracer_params = resolve_invalid_seed_threshold(
-        tracer_params, args.invalid_seed_threshold
-    )
+    fused = None
+    selector = None
+    if args.arm_model == "hydra-gru":
+        hydra = HydraPredictor(args.hydra, HydraInferConfig(device=args.device))
+        tracer, tracer_params, _metadata, _training = load_noodle_tracer_checkpoint(
+            str(args.tracer),
+            device=args.device,
+        )
+        tracer_params = resolve_invalid_seed_threshold(
+            tracer_params, args.invalid_seed_threshold
+        )
+        model_size = hydra.image_size
+    else:
+        fused = load_fused_from_args(args)
+        selector = FusedArmSelector(fused, args.arm_model, args.arm_filter)
+        model_size = fused.image_size
 
     def process_batch(pending: list[PendingFrame]) -> None:
         observations: list[tuple[PendingFrame, int, CropResult]] = [
@@ -242,6 +258,15 @@ def main() -> int:
         for start in range(0, len(observations), args.batch_size):
             batch = observations[start : start + args.batch_size]
             crops_rgb = [crop.crop_rgb for _item, _index, crop in batch]
+            if fused is not None:
+                for (item, crop_index, _crop), output in zip(
+                    batch, fused.predict(crops_rgb)
+                ):
+                    decoded[(item.stream.index, item.frame_index, crop_index)] = (
+                        output.activated,
+                        output,
+                    )
+                continue
             image_batch = hydra.preprocess_batch(crops_rgb).to(hydra.device)
             raw_batch, activated_batch = hydra.predict_tensor_batch(image_batch)
             arms_batch = trace_arms_noodle_batch(
@@ -274,6 +299,13 @@ def main() -> int:
                     activated, arms = decoded[
                         (state.index, item.frame_index, crop_index)
                     ]
+                    if selector is not None:
+                        arms = selector.select(
+                            (state.index, crop.star_track_id),
+                            item.frame_index,
+                            crop,
+                            arms,
+                        )
                     labels = state.star_trackers.track(
                         crop.star_track_id,
                         item.frame_index,
@@ -284,7 +316,7 @@ def main() -> int:
                         arms,
                         labels,
                         crop,
-                        model_size=hydra.image_size,
+                        model_size=model_size,
                     )
                     star_records.append(tracked_star_record(crop, arm_records))
                     if args.overlay_dir is not None:
@@ -292,6 +324,8 @@ def main() -> int:
                         if args.overlay_support:
                             support_masks.append(activated[0])
                 state.star_trackers.prune(item.frame_index)
+                if selector is not None:
+                    selector.prune(item.frame_index)
                 record = {
                     "frame": item.frame_index,
                     "detected": bool(item.crops),
@@ -317,6 +351,10 @@ def main() -> int:
                     if state.tracker is None:
                         raise RuntimeError("single-star arm tracker is not initialized")
                     activated, arms = decoded[(state.index, item.frame_index, 0)]
+                    if selector is not None:
+                        arms = selector.select(
+                            (state.index, 0), item.frame_index, crop, arms
+                        )
                     labels = track_arms(
                         state.tracker,
                         item.frame_index,
@@ -328,7 +366,7 @@ def main() -> int:
                         arms,
                         labels,
                         crop,
-                        model_size=hydra.image_size,
+                        model_size=model_size,
                     )
                 if args.overlay_dir is not None:
                     overlay = draw_overlay(item.frame_bgr, crop, record["arms"])
@@ -397,6 +435,8 @@ def main() -> int:
                 state.cropper.tracker_config,
                 state.frames,
             )
+        if fused is not None and selector is not None:
+            payload["arm_model"] = selector.metadata(fused, args.arm_model)
         output.write_text(json.dumps(payload, indent=2) + "\n")
         print(f"wrote {len(state.frames)} frames -> {output}")
     return 0

@@ -1,0 +1,12 @@
+{
+ "predictor": "methods/dlc/final/predictor.py",
+ "config": "methods/dlc/final/config_base.json",
+ "torch_modules_found": 1,
+ "params_total": 29443849,
+ "params_trainable_flag": 29443849,
+ "params_frozen_flag": 0,
+ "weights_mb": 118.82,
+ "gflops_per_crop": 85.91,
+ "crops_counted": 50,
+ "note": "FLOPs count PyTorch ops only; numpy/OpenCV/CPU post-processing not included"
+}

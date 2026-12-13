@@ -1,0 +1,36 @@
+{
+ "n_crops_changed": 2663,
+ "n_crops": 4062,
+ "base_move_px_pct_50_75_90_95_99": [
+  0.85,
+  1.58,
+  2.69,
+  3.65,
+  6.3
+ ],
+ "base_move_mean": 1.215,
+ "frac_moved_gt2": 0.174,
+ "frac_moved_gt4": 0.039,
+ "human": {
+  "within_crop_radius_sd_median": 2.96,
+  "ring_residual_abs_median": 0.837,
+  "ring_residual_abs_p90": 2.644,
+  "hydra_peak_abs_offset_median": 2.48,
+  "hydra_peak_offset_mean": -1.497,
+  "hydra_peak_within_crop_MAD": 2.897,
+  "hydra_peak_frac_within2": 0.435,
+  "support_edge_abs_offset_median": 8.0,
+  "support_edge_offset_mean": -7.961
+ },
+ "ring2": {
+  "within_crop_radius_sd_median": 2.583,
+  "ring_residual_abs_median": 0.008,
+  "ring_residual_abs_p90": 0.042,
+  "hydra_peak_abs_offset_median": 2.056,
+  "hydra_peak_offset_mean": -1.517,
+  "hydra_peak_within_crop_MAD": 2.271,
+  "hydra_peak_frac_within2": 0.46,
+  "support_edge_abs_offset_median": 8.0,
+  "support_edge_offset_mean": -8.031
+ }
+}

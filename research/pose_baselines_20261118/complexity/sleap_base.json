@@ -1,0 +1,31 @@
+{
+ "predictor": "methods/sleap/final/predictor_single.py",
+ "config": "methods/sleap/final/config_base.json",
+ "torch_modules_found": 2,
+ "params_total": 175752873,
+ "params_trainable_flag": null,
+ "params_frozen_flag": null,
+ "weights_mb": 703.15,
+ "gflops_per_crop": 1124.88,
+ "crops_counted": 50,
+ "note": "FLOPs count PyTorch ops only; numpy/OpenCV/CPU post-processing not included",
+ "params_by_network": {
+  "n4_centroid (SLEAP CentroidLightningModule: ImageNet ConvNeXt-T encoder 27,818,592 + SLEAP decoder/head 60,057,505)": 87876097,
+  "n4_centered_instance (SLEAP TopDownCenteredInstanceLightningModule: ConvNeXt-T encoder 27,818,592 + SLEAP decoder/head 60,058,184)": 87876776
+ },
+ "gflops_by_network_per_crop": {
+  "n4_centroid (1 pass, 384x384 input = 512 crop x 0.75)": 211.76,
+  "n4_centered_instance (1 pass per anchor, 256x256; 94.14 GFLOP/pass x 9.70 anchors/crop on these 50 crops)": 913.12,
+  "post-processing (torch)": 0.0
+ },
+ "params_source": "explicit",
+ "params_note": "harness/complexity.py found 0 torch modules (params 0 in sleap_base_harness_raw.json): its traversal follows __dict__, but the sleap-nn Predictor held at Predictor.a.sp is an attrs.define class with __slots__ (no __dict__), so the walk stops there. The two networks the base version uses (n4 centroid, n4 centered-instance; no others) were counted explicitly from Predictor.a.sp.layer.centroid_layer.backend.model and .centered_instance_layer.backend.model (unwrapping the frozen _Chunk wrapper), de-duplicated by tensor identity: 175,752,873 parameters. The FLOP count is unaffected (FlopCounterMode sees every op): the per-module FLOP breakdown (sleap_base_networks_flops_by_module.json) assigns 211.76 + 913.12 = 1124.88 GFLOP/crop, all of it to the two networks.",
+ "device": "cuda (pose-b RTX A5000), fp32, batch 1, 50 val crops; run after bench/ours_fast/DONE",
+ "weights_files": [
+  "methods/sleap/final/weights/n4_centroid/best.ckpt",
+  "methods/sleap/final/weights/n4_ci/best.ckpt"
+ ],
+ "predictor_base": "methods/sleap/final/predictor_single.py + methods/sleap/final/config_base.json",
+ "torch_modules_found_by_harness_traversal": 0,
+ "params_total_by_harness_traversal": 0
+}

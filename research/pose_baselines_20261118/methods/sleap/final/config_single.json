@@ -1,0 +1,14 @@
+{
+ "_predictor": "methods/sleap/final/predictor_single.py",
+ "_note": "single-pass variant: frozen n4 pipeline only (same weights), CI TTA off (tta_ci 1), no n5 pipeline/merge; min_score 0.075 chosen on val (grid 0-0.2; peak thr 0.05/0.1, min_nodes 3/4, dedup 5-8 px also swept)",
+ "n4": {
+  "model_paths": ["methods/sleap/final/weights/n4_centroid", "methods/sleap/final/weights/n4_ci"],
+  "peak_threshold": [0.05, 0.05],
+  "min_score": 0.075,
+  "min_nodes": 3,
+  "dedup_px": 6,
+  "tta_ci": 1
+ },
+ "batch_size": 32,
+ "ci_chunk": 24
+}

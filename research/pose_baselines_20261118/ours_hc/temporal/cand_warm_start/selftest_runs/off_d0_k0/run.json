@@ -1,0 +1,20 @@
+{
+ "cfg": {
+  "motion": "off",
+  "delta": 0.0,
+  "kappa": 0.0,
+  "reset_side": 0.25,
+  "reset_icp": 6.0,
+  "nms_pf": "sym",
+  "fusion": "joint"
+ },
+ "sets": [
+  "pseudo",
+  "clips"
+ ],
+ "frames": 7398,
+ "wall_s": 490.5,
+ "gpu_frames_per_s": 15.08,
+ "n_cfgs_shared": 1,
+ "max_mem_gb": 2.11
+}

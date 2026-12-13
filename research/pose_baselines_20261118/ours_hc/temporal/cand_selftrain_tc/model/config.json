@@ -1,0 +1,11 @@
+{
+ "ckpt": "$CAMPAIGN/ours_hc/temporal/cand_selftrain_tc/model/h9_selftrain_tc.pt",
+ "tau": 0.2918,
+ "nms": 5.0,
+ "npts": 100,
+ "amp": "bf16",
+ "channels_last": true,
+ "ktip": 16,
+ "cuda_graph": true,
+ "graph_max_batch": 4
+}

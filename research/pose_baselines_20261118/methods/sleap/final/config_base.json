@@ -1,0 +1,20 @@
+{
+ "_predictor": "methods/sleap/final/predictor_single.py",
+ "_note": "BASE version (paper): one trained top-down SLEAP model pair (n4 centroid + n4 centered-instance, the frozen weights in final/weights/n4_*), each network run once per input: no TTA, no n5 pipeline/union/merge, no ensemble/soup, one input scale; fp32. Identical settings to config_single.json; min_score 0.075 etc. chosen on val. Best single-pass val F1 among the trained models (n5 pipeline: 0.7857 even with CI TTA x8; other single-pass n4 pairs 0.7803-0.7857).",
+ "n4": {
+  "model_paths": [
+   "methods/sleap/final/weights/n4_centroid",
+   "methods/sleap/final/weights/n4_ci"
+  ],
+  "peak_threshold": [
+   0.05,
+   0.05
+  ],
+  "min_score": 0.075,
+  "min_nodes": 3,
+  "dedup_px": 6,
+  "tta_ci": 1
+ },
+ "batch_size": 32,
+ "ci_chunk": 24
+}

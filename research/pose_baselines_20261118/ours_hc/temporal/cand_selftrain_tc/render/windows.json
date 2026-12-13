@@ -1,0 +1,16 @@
+{
+ "label": "selftrain_tc",
+ "note": "INTERNAL USE; approved clips only",
+ "flip_i2": {
+  "start_uid": "flip_i2_00690",
+  "frames": 61,
+  "h9_events": 87,
+  "method_events": 88
+ },
+ "sleepy_t04A": {
+  "start_uid": "sleepy_t04A_00109",
+  "frames": 31,
+  "h9_events": 38,
+  "method_events": 23
+ }
+}

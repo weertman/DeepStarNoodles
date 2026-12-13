@@ -1,0 +1,24 @@
+{
+ "module": "../cand_learned_rescorer/cand.py",
+ "name": "cand_learned_rescorer",
+ "base": "h9",
+ "sets": "pseudo,clips",
+ "internals": true,
+ "nproc": 8,
+ "clips": null,
+ "kwargs": "{\"model\": \"models/B_causal_nod4_hyst0.2.pkl\"}",
+ "no_eval": false,
+ "ref": "h9",
+ "pseudo_dir": "pseudo",
+ "timing": {
+  "pseudo_s": 3441.534941673279,
+  "pseudo_frames": 5120,
+  "flip_i2_s": 20.415627241134644,
+  "sleepy_t04A_s": 93.65048313140869,
+  "flip_i3_R1W1_s": 26.138182640075684,
+  "flip_i9_R3W1_s": 18.768041372299194,
+  "sleepy_t04B_s": 70.32213091850281,
+  "sleepy_t06C_s": 64.97014784812927
+ },
+ "wall_s": 685.3
+}

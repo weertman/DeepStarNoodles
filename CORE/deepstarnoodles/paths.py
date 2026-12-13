@@ -131,6 +131,10 @@ DEFAULT_DINOV3_CONVNEXT_BASE_CHECKPOINT = (
 DEFAULT_STARSEG = MODELS_ROOT / "starseg_binary.pt"
 DEFAULT_HYDRA_CHECKPOINT = MODELS_ROOT / "hydra.pt"
 DEFAULT_TRACER_CHECKPOINT = MODELS_ROOT / "tracer.pt"
+# Fused arm networks (release models-fused-20261212; Hugging Face folder fused/).
+DEFAULT_FUSED_ROOT = MODELS_ROOT / "fused"
+DEFAULT_H9_CHECKPOINT = DEFAULT_FUSED_ROOT / "h9.pt"
+DEFAULT_D4_CHECKPOINT = DEFAULT_FUSED_ROOT / "d4.pt"
 # Earlier models (Hugging Face revision 0881c427), not the models of the paper.
 DEFAULT_HYDRA_PARENT_CHECKPOINT = MODELS_ROOT / "hydra" / "epoch_060.pt"
 DEFAULT_TEMPORAL_VAE_CHECKPOINT = (

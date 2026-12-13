@@ -1,0 +1,12 @@
+{
+ "predictor": "methods/yolo_pose/final/predictor.py",
+ "config": "methods/yolo_pose/final/config_base.json",
+ "torch_modules_found": 1,
+ "params_total": 11187902,
+ "params_trainable_flag": 0,
+ "params_frozen_flag": 11187902,
+ "weights_mb": 22.87,
+ "gflops_per_crop": 35.99,
+ "crops_counted": 50,
+ "note": "FLOPs count PyTorch ops only; numpy/OpenCV/CPU post-processing not included"
+}

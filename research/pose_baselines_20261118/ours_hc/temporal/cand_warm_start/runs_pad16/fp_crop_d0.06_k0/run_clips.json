@@ -1,0 +1,21 @@
+{
+ "cfg": {
+  "motion": "crop",
+  "delta": 0.06,
+  "kappa": 0.0,
+  "reset_side": 0.25,
+  "reset_icp": 6.0,
+  "nms_pf": "sym",
+  "fusion": "fresh_plain",
+  "geom": "prior"
+ },
+ "sets": [
+  "clips"
+ ],
+ "frames": 2278,
+ "wall_s": 823.5,
+ "gpu_frames_per_s": 2.77,
+ "n_cfgs_shared": 8,
+ "max_mem_gb": 2.12,
+ "pad": 16
+}

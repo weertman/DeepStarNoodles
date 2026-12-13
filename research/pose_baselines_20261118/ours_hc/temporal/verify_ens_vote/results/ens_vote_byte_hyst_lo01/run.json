@@ -1,0 +1,29 @@
+{
+ "module": "../cand_ens_vote/stack.py",
+ "name": "ens_vote_byte_hyst_lo01",
+ "base": "h9",
+ "sets": "pseudo,clips",
+ "internals": true,
+ "nproc": 8,
+ "clips": null,
+ "kwargs": "{\"ens\":{\"w\":0.8,\"theta\":-0.1,\"z_miss\":-2.0,\"add_d4\":false,\"m\":8.0,\"geom\":\"avg\"},\"hyst\":{\"tau_lo\":0.1,\"r\":5.0,\"alpha\":0.3}}",
+ "no_eval": false,
+ "ref": "h9",
+ "timing": {
+  "pseudo_s": 835.7506499290466,
+  "pseudo_frames": 5120,
+  "flip_i2_s": 15.231388330459595,
+  "flip_i2_frames": 159,
+  "sleepy_t04A_s": 43.704785108566284,
+  "sleepy_t04A_frames": 600,
+  "flip_i3_R1W1_s": 5.518871068954468,
+  "flip_i3_R1W1_frames": 160,
+  "flip_i9_R3W1_s": 7.351987361907959,
+  "flip_i9_R3W1_frames": 160,
+  "sleepy_t04B_s": 32.264787673950195,
+  "sleepy_t04B_frames": 600,
+  "sleepy_t06C_s": 32.32375931739807,
+  "sleepy_t06C_frames": 599
+ },
+ "wall_s": 293.1
+}

@@ -1,0 +1,14 @@
+{
+ "predictor": "/workspace/pb/bench/ours_fast/ours_fast_predictor.py",
+ "config": "/workspace/pb/bench/ours_fast/ours_fast_pod.json",
+ "torch_modules_found": 2,
+ "params_total": 91078065,
+ "params_trainable_flag": 3501113,
+ "params_frozen_flag": 87576952,
+ "weights_mb": 729.65,
+ "gflops_per_crop": 0.17,
+ "crops_counted": 50,
+ "note": "FLOPs count PyTorch ops only; numpy/OpenCV/CPU post-processing not included",
+ "note_graph_hidden_flops": "gflops_per_crop is NOT the compute: Hydra and the GRU step run as CUDA-graph replays (compiled), which FlopCounterMode cannot see; the 0.17 GFLOPs are only the eager ops outside the graphs (RGB pyramid, seed/peak extraction). Same weights and arithmetic run eagerly (same predictor, hydra_compile/hydra_graph off, gru_execution fixed, no compile): 262.46 GFLOPs/crop (ours_fast/pod_logs/complexity_eager_equiv.json); reference code: 259.33 (complexity/ours_base.json). The fixed-slot GRU keeps finished walkers stepping until all stop, hence slightly more than the dynamic reference decoder.",
+ "gflops_per_crop_eager_equivalent": 262.46
+}

@@ -1,0 +1,29 @@
+{
+ "module": "../cand_ens_vote/cand.py",
+ "name": "ens_vote",
+ "base": "h9",
+ "sets": "pseudo,clips",
+ "internals": true,
+ "nproc": 8,
+ "clips": null,
+ "kwargs": "{\"w\":0.8,\"theta\":-0.1,\"z_miss\":-2.0,\"add_d4\":false,\"m\":8.0,\"geom\":\"avg\"}",
+ "no_eval": false,
+ "ref": "h9",
+ "timing": {
+  "pseudo_s": 539.6789381504059,
+  "pseudo_frames": 5120,
+  "flip_i2_s": 2.6529159545898438,
+  "flip_i2_frames": 159,
+  "sleepy_t04A_s": 18.538626194000244,
+  "sleepy_t04A_frames": 600,
+  "flip_i3_R1W1_s": 1.6744804382324219,
+  "flip_i3_R1W1_frames": 160,
+  "flip_i9_R3W1_s": 2.6223878860473633,
+  "flip_i9_R3W1_frames": 160,
+  "sleepy_t04B_s": 10.232918977737427,
+  "sleepy_t04B_frames": 600,
+  "sleepy_t06C_s": 7.613626718521118,
+  "sleepy_t06C_frames": 599
+ },
+ "wall_s": 255.6
+}

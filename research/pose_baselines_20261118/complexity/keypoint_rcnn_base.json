@@ -1,0 +1,12 @@
+{
+ "predictor": "methods/keypoint_rcnn/final/predictor.py",
+ "config": "methods/keypoint_rcnn/final/config_base.json",
+ "torch_modules_found": 1,
+ "params_total": 122216179,
+ "params_trainable_flag": 121791027,
+ "params_frozen_flag": 425152,
+ "weights_mb": 490.65,
+ "gflops_per_crop": 929.05,
+ "crops_counted": 50,
+ "note": "FLOPs count PyTorch ops only; numpy/OpenCV/CPU post-processing not included"
+}

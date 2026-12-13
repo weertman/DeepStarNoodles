@@ -1,0 +1,19 @@
+{
+  "best_val_loss": 1.7661387541304074,
+  "best_selector": "path_f1",
+  "best_selector_value": 0.6919073404150753,
+  "best_selector_epoch": 3,
+  "pixel_instance_selector": null,
+  "best_embedding_val_loss": 0.43448203378142675,
+  "best_embedding_epoch": 2,
+  "support_phase2_start_epoch": null,
+  "requested_max_steps": null,
+  "planned_optimizer_steps": 1524,
+  "actual_optimizer_steps": 1524,
+  "validation_cadence_epochs": 1,
+  "validations_completed": 3,
+  "requested_depth_snapshot_epochs": [],
+  "written_depth_snapshots": [],
+  "training_config_identity": "1e269c9b8654657dc23cf3ad2bbac35cbe532adca82edb100228dd1ea18823d6",
+  "out_dir": "$CAMPAIGN/ours_hc/stage2/D_hydra/hydra_runs/ftA_sharp/full10ch_20261120_175645"
+}

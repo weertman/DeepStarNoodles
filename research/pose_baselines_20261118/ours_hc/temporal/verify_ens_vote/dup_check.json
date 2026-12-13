@@ -1,0 +1,52 @@
+{
+ "flip_i2_H9": {
+  "dup_pairs_per100arms": 0.09,
+  "frames_with_dup": 1,
+  "n_frames": 159
+ },
+ "flip_i2_D4": {
+  "dup_pairs_per100arms": 0.0,
+  "frames_with_dup": 0,
+  "n_frames": 159
+ },
+ "flip_i2_ens": {
+  "dup_pairs_per100arms": 0.09,
+  "frames_with_dup": 1,
+  "n_frames": 159
+ },
+ "flip_i2_stack": {
+  "dup_pairs_per100arms": 0.37,
+  "frames_with_dup": 3,
+  "n_frames": 159
+ },
+ "flip_i2_bh": {
+  "dup_pairs_per100arms": 0.09,
+  "frames_with_dup": 1,
+  "n_frames": 159
+ },
+ "sleepy_t04A_H9": {
+  "dup_pairs_per100arms": 1.77,
+  "frames_with_dup": 103,
+  "n_frames": 600
+ },
+ "sleepy_t04A_D4": {
+  "dup_pairs_per100arms": 1.59,
+  "frames_with_dup": 102,
+  "n_frames": 600
+ },
+ "sleepy_t04A_ens": {
+  "dup_pairs_per100arms": 1.16,
+  "frames_with_dup": 70,
+  "n_frames": 600
+ },
+ "sleepy_t04A_stack": {
+  "dup_pairs_per100arms": 1.39,
+  "frames_with_dup": 84,
+  "n_frames": 600
+ },
+ "sleepy_t04A_bh": {
+  "dup_pairs_per100arms": 1.89,
+  "frames_with_dup": 110,
+  "n_frames": 600
+ }
+}

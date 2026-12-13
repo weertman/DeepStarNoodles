@@ -1,0 +1,345 @@
+{
+ "flip_i2": {
+  "tau": 0.31,
+  "proposals_per_frame_within_0.1_of_tau": 0.528,
+  "proposals_per_frame_in_[tau-0.1,tau)": 0.176,
+  "matched_pairs_crossing_tau_per_transition": 0.268,
+  "kept_with_no_match_at_t1_per_transition": 1.0,
+  "abs_dscore_median_all_matched_ge_0.1": 0.017,
+  "abs_dscore_median_near_tau": 0.125,
+  "per_bin": [
+   {
+    "bin": [
+     0,
+     0.1
+    ],
+    "n": 0,
+    "matched_frac": null,
+    "abs_dscore_median": null,
+    "abs_dscore_p90": null,
+    "cross_tau_frac": null
+   },
+   {
+    "bin": [
+     0.1,
+     0.2
+    ],
+    "n": 128,
+    "matched_frac": 0.258,
+    "abs_dscore_median": 0.049,
+    "abs_dscore_p90": 0.131,
+    "cross_tau_frac": 0.061
+   },
+   {
+    "bin": [
+     0.2,
+     0.25
+    ],
+    "n": 15,
+    "matched_frac": 0.333,
+    "abs_dscore_median": 0.203,
+    "abs_dscore_p90": 0.28,
+    "cross_tau_frac": 0.4
+   },
+   {
+    "bin": [
+     0.25,
+     0.31
+    ],
+    "n": 15,
+    "matched_frac": 0.333,
+    "abs_dscore_median": 0.1,
+    "abs_dscore_p90": 0.296,
+    "cross_tau_frac": 1.0
+   },
+   {
+    "bin": [
+     0.31,
+     0.35
+    ],
+    "n": 15,
+    "matched_frac": 0.467,
+    "abs_dscore_median": 0.233,
+    "abs_dscore_p90": 0.302,
+    "cross_tau_frac": 0.429
+   },
+   {
+    "bin": [
+     0.35,
+     0.4
+    ],
+    "n": 34,
+    "matched_frac": 0.588,
+    "abs_dscore_median": 0.089,
+    "abs_dscore_p90": 0.242,
+    "cross_tau_frac": 0.0
+   },
+   {
+    "bin": [
+     0.4,
+     0.5
+    ],
+    "n": 130,
+    "matched_frac": 0.569,
+    "abs_dscore_median": 0.036,
+    "abs_dscore_p90": 0.169,
+    "cross_tau_frac": 0.054
+   },
+   {
+    "bin": [
+     0.5,
+     0.6
+    ],
+    "n": 475,
+    "matched_frac": 0.886,
+    "abs_dscore_median": 0.017,
+    "abs_dscore_p90": 0.065,
+    "cross_tau_frac": 0.04
+   },
+   {
+    "bin": [
+     0.6,
+     0.8
+    ],
+    "n": 419,
+    "matched_frac": 0.94,
+    "abs_dscore_median": 0.012,
+    "abs_dscore_p90": 0.038,
+    "cross_tau_frac": 0.023
+   },
+   {
+    "bin": [
+     0.8,
+     1
+    ],
+    "n": 0,
+    "matched_frac": null,
+    "abs_dscore_median": null,
+    "abs_dscore_p90": null,
+    "cross_tau_frac": null
+   }
+  ]
+ },
+ "sleepy_t04A": {
+  "tau": 0.31,
+  "proposals_per_frame_within_0.1_of_tau": 4.388,
+  "proposals_per_frame_in_[tau-0.1,tau)": 1.887,
+  "matched_pairs_crossing_tau_per_transition": 0.751,
+  "kept_with_no_match_at_t1_per_transition": 0.117,
+  "abs_dscore_median_all_matched_ge_0.1": 0.018,
+  "abs_dscore_median_near_tau": 0.024,
+  "per_bin": [
+   {
+    "bin": [
+     0,
+     0.1
+    ],
+    "n": 0,
+    "matched_frac": null,
+    "abs_dscore_median": null,
+    "abs_dscore_p90": null,
+    "cross_tau_frac": null
+   },
+   {
+    "bin": [
+     0.1,
+     0.2
+    ],
+    "n": 2379,
+    "matched_frac": 0.876,
+    "abs_dscore_median": 0.018,
+    "abs_dscore_p90": 0.059,
+    "cross_tau_frac": 0.014
+   },
+   {
+    "bin": [
+     0.2,
+     0.25
+    ],
+    "n": 686,
+    "matched_frac": 0.933,
+    "abs_dscore_median": 0.018,
+    "abs_dscore_p90": 0.075,
+    "cross_tau_frac": 0.059
+   },
+   {
+    "bin": [
+     0.25,
+     0.31
+    ],
+    "n": 607,
+    "matched_frac": 0.939,
+    "abs_dscore_median": 0.025,
+    "abs_dscore_p90": 0.12,
+    "cross_tau_frac": 0.27
+   },
+   {
+    "bin": [
+     0.31,
+     0.35
+    ],
+    "n": 502,
+    "matched_frac": 0.942,
+    "abs_dscore_median": 0.026,
+    "abs_dscore_p90": 0.118,
+    "cross_tau_frac": 0.243
+   },
+   {
+    "bin": [
+     0.35,
+     0.4
+    ],
+    "n": 804,
+    "matched_frac": 0.965,
+    "abs_dscore_median": 0.023,
+    "abs_dscore_p90": 0.099,
+    "cross_tau_frac": 0.07
+   },
+   {
+    "bin": [
+     0.4,
+     0.5
+    ],
+    "n": 2449,
+    "matched_frac": 0.995,
+    "abs_dscore_median": 0.017,
+    "abs_dscore_p90": 0.066,
+    "cross_tau_frac": 0.017
+   },
+   {
+    "bin": [
+     0.5,
+     0.6
+    ],
+    "n": 2271,
+    "matched_frac": 1.0,
+    "abs_dscore_median": 0.015,
+    "abs_dscore_p90": 0.052,
+    "cross_tau_frac": 0.008
+   },
+   {
+    "bin": [
+     0.6,
+     0.8
+    ],
+    "n": 494,
+    "matched_frac": 1.0,
+    "abs_dscore_median": 0.015,
+    "abs_dscore_p90": 0.047,
+    "cross_tau_frac": 0.0
+   },
+   {
+    "bin": [
+     0.8,
+     1
+    ],
+    "n": 0,
+    "matched_frac": null,
+    "abs_dscore_median": null,
+    "abs_dscore_p90": null,
+    "cross_tau_frac": null
+   }
+  ]
+ },
+ "val_precision_by_score": {
+  "note": ">= tau: TP of the default output; < tau: would match a GT arm the default output missed",
+  "bins": [
+   {
+    "bin": [
+     0.1,
+     0.2
+    ],
+    "n": 1158,
+    "tp_rate": 0.179,
+    "near_twin_n": 1007,
+    "near_twin_tp_rate": 0.184,
+    "isolated_n": 151,
+    "isolated_tp_rate": 0.146
+   },
+   {
+    "bin": [
+     0.2,
+     0.25
+    ],
+    "n": 430,
+    "tp_rate": 0.323,
+    "near_twin_n": 297,
+    "near_twin_tp_rate": 0.333,
+    "isolated_n": 133,
+    "isolated_tp_rate": 0.301
+   },
+   {
+    "bin": [
+     0.25,
+     0.31
+    ],
+    "n": 467,
+    "tp_rate": 0.463,
+    "near_twin_n": 261,
+    "near_twin_tp_rate": 0.421,
+    "isolated_n": 206,
+    "isolated_tp_rate": 0.515
+   },
+   {
+    "bin": [
+     0.31,
+     0.35
+    ],
+    "n": 341,
+    "tp_rate": 0.677,
+    "near_twin_n": 132,
+    "near_twin_tp_rate": 0.674,
+    "isolated_n": 209,
+    "isolated_tp_rate": 0.679
+   },
+   {
+    "bin": [
+     0.35,
+     0.4
+    ],
+    "n": 467,
+    "tp_rate": 0.711,
+    "near_twin_n": 133,
+    "near_twin_tp_rate": 0.722,
+    "isolated_n": 334,
+    "isolated_tp_rate": 0.707
+   },
+   {
+    "bin": [
+     0.4,
+     0.5
+    ],
+    "n": 989,
+    "tp_rate": 0.879,
+    "near_twin_n": 165,
+    "near_twin_tp_rate": 0.818,
+    "isolated_n": 824,
+    "isolated_tp_rate": 0.891
+   },
+   {
+    "bin": [
+     0.5,
+     0.6
+    ],
+    "n": 1124,
+    "tp_rate": 0.97,
+    "near_twin_n": 91,
+    "near_twin_tp_rate": 0.945,
+    "isolated_n": 1033,
+    "isolated_tp_rate": 0.972
+   },
+   {
+    "bin": [
+     0.6,
+     0.8
+    ],
+    "n": 1115,
+    "tp_rate": 0.995,
+    "near_twin_n": 59,
+    "near_twin_tp_rate": 0.983,
+    "isolated_n": 1056,
+    "isolated_tp_rate": 0.995
+   }
+  ]
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "flip_i2": {
+  "picks": {
+   "most_diff": 33,
+   "h9_count_rise": 36,
+   "high_motion": 125
+  },
+  "frames_with_added": 4,
+  "frames_with_dropped": 1,
+  "added_total": 5,
+  "dropped_total": 1,
+  "n_frames": 159,
+  "mean_n": {
+   "H9": 6.70440251572327,
+   "ens": 6.729559748427673
+  }
+ },
+ "sleepy_t04A": {
+  "picks": {
+   "most_diff": 339,
+   "h9_count_rise": 498
+  },
+  "frames_with_added": 218,
+  "frames_with_dropped": 28,
+  "added_total": 255,
+  "dropped_total": 28,
+  "n_frames": 600,
+  "mean_n": {
+   "H9": 10.535,
+   "ens": 10.911666666666667
+  }
+ }
+}

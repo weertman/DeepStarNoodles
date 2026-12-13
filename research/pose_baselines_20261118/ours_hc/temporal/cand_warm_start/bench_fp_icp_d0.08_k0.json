@@ -1,0 +1,12 @@
+{
+ "flip_i2_plain_ms": 100.5,
+ "flip_i2_plain_ms_mean": 100.5,
+ "flip_i2_warm_ms": 134.4,
+ "flip_i2_warm_ms_mean": 135.2,
+ "sleepy_t04A_plain_ms": 107.4,
+ "sleepy_t04A_plain_ms_mean": 139.9,
+ "sleepy_t04A_warm_ms": 155.7,
+ "sleepy_t04A_warm_ms_mean": 178.4,
+ "max_mem_gb": 0.68,
+ "cfg": "fp_icp_d0.08_k0"
+}

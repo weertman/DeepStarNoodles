@@ -1,0 +1,2 @@
+epoch,lr,rollout_probability,train_loss,train_optimizer_steps,train_action_loss,train_state_loss,train_support_loss,train_endpoint_loss,validation_teacher_loss,validation_precision,validation_recall,validation_f1,validation_group_macro_f1,validation_chamfer_mean,validation_base_completion_rate
+1,3e-05,0.3,0.2875374551923853,2000.0,0.191452702914685,0.09608475249483847,0.013637547038238764,0.8126013506624042,0.39262345779266317,0.8338238623500113,0.7671318475317642,0.7990887394228683,0.7466184398471304,3.1904490275200765,0.9990944079692099

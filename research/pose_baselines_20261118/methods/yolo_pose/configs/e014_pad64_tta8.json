@@ -1,0 +1,16 @@
+{
+ "weights": "/workspace/pb/methods/yolo_pose/runs/e014/weights/best.pt",
+ "imgsz": 640,
+ "iou": 0.7,
+ "end2end": false,
+ "min_raw": 0.01,
+ "pad": 64,
+ "pad_mode": "constant",
+ "tta": 8,
+ "merge_px": 6.0,
+ "kp": "mean",
+ "conf": 0.35,
+ "dedup_px": 7.0,
+ "smooth": 0,
+ "max_det": 60
+}

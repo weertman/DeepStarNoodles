@@ -1,0 +1,29 @@
+{
+ "module": "byte_hyst_snapshot.py",
+ "name": "byte_hyst_ref",
+ "base": "h9",
+ "sets": "pseudo,clips",
+ "internals": true,
+ "nproc": 8,
+ "clips": null,
+ "kwargs": "{\"tau_lo\":0.2,\"r\":5.0,\"alpha\":0.3}",
+ "no_eval": false,
+ "ref": "h9",
+ "timing": {
+  "pseudo_s": 338.5403757095337,
+  "pseudo_frames": 5120,
+  "flip_i2_s": 8.001586675643921,
+  "flip_i2_frames": 159,
+  "sleepy_t04A_s": 36.152748823165894,
+  "sleepy_t04A_frames": 600,
+  "flip_i3_R1W1_s": 10.220072746276855,
+  "flip_i3_R1W1_frames": 160,
+  "flip_i9_R3W1_s": 8.808358192443848,
+  "flip_i9_R3W1_frames": 160,
+  "sleepy_t04B_s": 31.144127368927002,
+  "sleepy_t04B_frames": 600,
+  "sleepy_t06C_s": 35.95757031440735,
+  "sleepy_t06C_frames": 599
+ },
+ "wall_s": 277.0
+}

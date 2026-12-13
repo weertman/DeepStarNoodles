@@ -1,0 +1,218 @@
+{
+ "round": 4,
+ "exp": "E37: uniform weight soup of E13 (r2d_ft_ctrl ep8) and E35 (E25 ep80 + 8-epoch fine-tune, r4f_ft_e25 ep8); inference tau 0.27, NMS 6 (val-chosen), ktip 16, cuda_graph",
+ "checkpoint": "$CAMPAIGN/ours_hc/fused/stage1/best/soup_e13_e35.pt",
+ "config": "$CAMPAIGN/ours_hc/fused/stage1/best/config.json",
+ "predictor": "$CAMPAIGN/ours_hc/fused/stage1/best/predictor.py",
+ "train_command": [
+  "E11: cd code && CUDA_VISIBLE_DEVICES=0 DEEPSTARNOODLES_ROOT=$DSN_REPO taskset -c 48-63 python train.py --trunk yolo --lr_bb 2e-4 --out ../runs/r2b_sfinal_ep30 --epochs 30 --qtau 4 --match_spow 1 --val_every 6 --score_final 1",
+  "E13: python train.py --trunk yolo --lr 1.2e-4 --lr_bb 6e-5 --warm 100 --epochs 8 --qtau 4 --match_spow 1 --val_every 4 --score_final 1 --init ../runs/r2b_sfinal_ep30/ep030.pt --ext 0 --out ../runs/r2d_ft_ctrl",
+  "E25: python train.py --trunk yolo --lr_bb 2e-4 --epochs 80 --qtau 4 --match_spow 1 --val_every 10 --score_final 1 --threads 8 --out ../runs/r3d_long_ep80",
+  "E35: python train.py --trunk yolo --lr 1.2e-4 --lr_bb 6e-5 --warm 100 --epochs 8 --qtau 4 --match_spow 1 --val_every 8 --score_final 1 --init ../runs/r3d_long_ep80/ep080.pt --threads 8 --seed 20261121 --out ../runs/r4f_ft_e25",
+  "soup: python soup.py --out ../best/soup_e13_e35.pt ../runs/r2d_ft_ctrl/ep008.pt ../runs/r4f_ft_e25/ep008.pt"
+ ],
+ "eval_command": "python harness/run_predictor.py --predictor ours_hc/fused/stage1/best/predictor.py --config ours_hc/fused/stage1/best/config.json --labels data/val.jsonl --out ours_hc/fused/stage1/best/val_preds_r4.json && python harness/score.py --pred ours_hc/fused/stage1/best/val_preds_r4.json --split val (env DEEPSTARNOODLES_ROOT=$DSN_REPO, python $PY); 2-8 px: cd ours_hc/fused/stage1/code && python tols.py ../best/val_preds_r4.json ../best/val_score_r4_tols.json",
+ "val_harness": {
+  "p_2": 0.2841,
+  "r_2": 0.2422,
+  "f1_2": 0.2615,
+  "p_3": 0.5137,
+  "r_3": 0.438,
+  "f1_3": 0.4728,
+  "p_4": 0.6683,
+  "r_4": 0.5699,
+  "f1_4": 0.6152,
+  "p_5": 0.7592,
+  "r_5": 0.6474,
+  "f1_5": 0.6988,
+  "p_6": 0.8144,
+  "r_6": 0.6944,
+  "f1_6": 0.7496,
+  "p_8": 0.8762,
+  "r_8": 0.7471,
+  "f1_8": 0.8065,
+  "chamfer_median_px": 2.635,
+  "group_macro_f1": 0.7332,
+  "count_mae": 1.918,
+  "tp": 3587,
+  "fp": 507,
+  "fn": 1214
+ },
+ "params_m": 14.28,
+ "gflops_per_crop": 52.48,
+ "speed_r4_harness_gpu0": {
+  "ours_b1_p50_ms": [
+   7.48,
+   7.49
+  ],
+  "ours_b1_crops_s": [
+   133.4,
+   133.2
+  ],
+  "ours_b16_crops_s": [
+   207.8,
+   208.0
+  ],
+  "ours_b32_crops_s": [
+   215.4,
+   219.6
+  ],
+  "yolo26s_pose_base_b1_p50_ms": [
+   13.34,
+   13.51
+  ],
+  "yolo_b1_crops_s": [
+   64.2,
+   64.2
+  ],
+  "yolo_b16_crops_s": [
+   85.1,
+   85.6
+  ],
+  "yolo_b32_crops_s": [
+   86.3,
+   86.3
+  ],
+  "files": "runs/bench_r4best_{1,2}.json, runs/bench_yolo_base_r4best_{1,2}.json"
+ },
+ "beats_stage1_chain": false,
+ "vs_stage1_chain": {
+  "f1_8": [
+   0.8065,
+   0.8201
+  ],
+  "f1_4": [
+   0.6152,
+   0.608
+  ]
+ },
+ "previous_round3": {
+  "config": "best/config_r3_e22.json",
+  "f1_8": 0.8024,
+  "f1_4": 0.6084
+ },
+ "previous_round2": {
+  "config": "best/config_r2_graph_tau023.json",
+  "f1_8": 0.8017,
+  "f1_4": 0.6006
+ },
+ "previous_round1": {
+  "config": "best/config_r1_e4nms7.json",
+  "f1_8": 0.7872,
+  "f1_4": 0.5846
+ },
+ "older_speed": {
+  "speed_harness_gpu0_lightly_shared": {
+   "ours_b16_crops_s": [
+    207.3,
+    206.4
+   ],
+   "ours_b32_crops_s": [
+    215.0,
+    218.3
+   ],
+   "ours_b1_p50_ms": [
+    25.4,
+    25.7
+   ],
+   "yolo26s_pose_base_same_slots_b16": [
+    85.7,
+    82.8
+   ],
+   "yolo26s_pose_base_b32": [
+    86.6,
+    76.1
+   ],
+   "yolo_b1_p50_ms": [
+    13.7,
+    14.2
+   ],
+   "ours_no_nms_b1_p50_ms": 22.6
+  },
+  "speed_cuda_graph_gpu0_contended": {
+   "ours_b1_p50_ms": [
+    10.85,
+    19.04,
+    9.27,
+    8.39
+   ],
+   "ours_b1_crops_s": [
+    87.6,
+    59.0
+   ],
+   "ours_b16_crops_s": [
+    175.5,
+    156.2
+   ],
+   "ours_b32_crops_s": [
+    123.2,
+    187.8
+   ],
+   "yolo26s_pose_base_same_slots_b1_p50_ms": [
+    19.13,
+    26.55
+   ],
+   "yolo_b1_crops_s": [
+    44.9,
+    41.3
+   ],
+   "yolo_b16_crops_s": [
+    48.2,
+    56.1
+   ],
+   "yolo_b32_crops_s": [
+    48.3,
+    48.9
+   ],
+   "files": "runs/bench_r2graph4_{1,2}.json, runs/bench_yolo_base_r2graph4_{1,2}.json, runs/bench_ab_*.json"
+  },
+  "speed_r3_gpu0_shared_with_own_training": {
+   "ours_b1_p50_ms": [
+    9.5,
+    9.31
+   ],
+   "ours_b16_crops_s": [
+    134.7,
+    138.8
+   ],
+   "ours_b32_crops_s": [
+    139.0,
+    146.7
+   ],
+   "yolo_b1_p50_ms": [
+    26.9,
+    26.83
+   ],
+   "yolo_b16_crops_s": [
+    68.9,
+    64.5
+   ],
+   "yolo_b32_crops_s": [
+    68.6,
+    71.1
+   ],
+   "files": "runs/bench_r3best_{1,2}.json, runs/bench_yolo_base_r3best_{1,2}.json"
+  }
+ },
+ "diagnostics_r4": {
+  "duplicates_per_100_preds": 0.66,
+  "notip_recall_8": 0.285,
+  "matched8_not4_base_err_med_px": 10.07,
+  "matched8_not4_tip_err_med_px": 5.37,
+  "missed": {
+   "low_score": 574,
+   "overshoot": 224,
+   "truncated": 172,
+   "suppressed_or_taken": 134,
+   "no_anchor": 108
+  },
+  "file": "best/missed_r4.json"
+ },
+ "previous_round4_e34": {
+  "config": "best/config_r4_e34.json",
+  "f1_8": 0.8021,
+  "f1_4": 0.615
+ },
+ "speed_note": "E36 bench used the E34 soup (identical architecture, NMS 6); weights do not change speed",
+ "running": "nothing"
+}

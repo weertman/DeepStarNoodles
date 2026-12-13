@@ -1,0 +1,4 @@
+train1000 nodup {'suppress_duplicates': False} arms 12443 sec 147.1 ms/crop 147.1
+val loose {'suppress_duplicates': False, 'emit_lost': True, 'tip_threshold': 0.1, 'invalid_seed_threshold': 0.9} arms 6676 sec 43.5 ms/crop 90.9
+{'p_4': np.float64(0.438), 'r_4': np.float64(0.609), 'f1_4': np.float64(0.5095), 'p_8': np.float64(0.6107), 'r_8': np.float64(0.8492), 'f1_8': np.float64(0.7105)}
+train1000 loose {'suppress_duplicates': False, 'emit_lost': True, 'tip_threshold': 0.1, 'invalid_seed_threshold': 0.9} arms 14394 sec 157.7 ms/crop 157.7

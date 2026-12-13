@@ -1,0 +1,12 @@
+{
+  "state": "completed",
+  "requested_max_steps": null,
+  "planned_optimizer_steps": 1524,
+  "actual_optimizer_steps": 1524,
+  "validation_cadence_epochs": 1,
+  "validations_completed": 3,
+  "last_validated_epoch": 3,
+  "requested_depth_snapshot_epochs": [],
+  "written_depth_snapshots": [],
+  "training_config_identity": "22adb4fe9acea80cb8739aaf2bfa8b56dce57c35ef6bf11689a69a29164cc5ca"
+}

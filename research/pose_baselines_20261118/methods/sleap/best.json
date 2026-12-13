@@ -1,0 +1,131 @@
+{
+ "exp_id": "td_k8_union@n4best+n5final_merge_ttaci8_tuned",
+ "round": 7,
+ "tool": "sleap-nn 0.3.5 (PyTorch)",
+ "model": "union of two standard SLEAP top-down pipelines, K=8 chain: (1) centroid anchored on n4 (ImageNet ConvNeXt-T, input scale 0.75) + centered instance anchored on n4 (ConvNeXt-T, crop 256); (2) the same with anchor node n5 (both models fine-tuned from (1)); CI 8-way flip/rotation TTA; arms found by both pipelines (within 8 px) are averaged node by node (weights peak^2, n5 x 0.5), n5 arms fill in where no n4 arm is within 8 px",
+ "val": {
+  "precision": 0.8386,
+  "recall": 0.7598,
+  "f1": 0.7973,
+  "group_macro_f1": 0.7286,
+  "chamfer_median_px": 2.693,
+  "f1_by_arm_count": {
+   "13+": 0.8877,
+   "3-7": 0.673,
+   "8-12": 0.7728
+  }
+ },
+ "predictor": "/workspace/pb/methods/sleap/code/predictor.py",
+ "predictor_config": {
+  "model_paths": [
+   "/workspace/pb/methods/sleap/snap/r3_c075_final",
+   "/workspace/pb/methods/sleap/snap/r4_cicnxft6"
+  ],
+  "batch_size": 2,
+  "peak_threshold": [
+   0.05,
+   0.05
+  ],
+  "score_mode": "prod",
+  "min_score": 0.07,
+  "dedup_px": 6,
+  "min_nodes": 3,
+  "tta_ci": 8,
+  "ci_chunk": 24,
+  "union": {
+   "model_paths": [
+    "/workspace/pb/methods/sleap/snap/r6_cen5_final",
+    "/workspace/pb/methods/sleap/snap/r6_ci5_final"
+   ],
+   "batch_size": 2,
+   "peak_threshold": [
+    0.05,
+    0.05
+   ],
+   "score_mode": "prod",
+   "min_score": 0.125,
+   "dedup_px": 6,
+   "min_nodes": 3,
+   "tta_ci": 8,
+   "ci_chunk": 24
+  },
+  "union_mode": "merge",
+  "union_sep": 8.0,
+  "merge_T": 8.0,
+  "merge_g": 2.0,
+  "merge_wb": 0.5
+ },
+ "checkpoints": [
+  "/workspace/pb/methods/sleap/snap/r3_c075_final/best.ckpt (= last.ckpt of runs/td_cen_k8_cnx_s075_ft, epoch 19)",
+  "/workspace/pb/methods/sleap/snap/r4_cicnxft6/best.ckpt (= runs/td_ci_k8_cnxt_ft6 best/last, 6-epoch cosine fine-tune of snap/r4_cicnx_final)",
+  "/workspace/pb/methods/sleap/snap/r6_cen5_final/best.ckpt (= runs/td_cen_k8_cnx_s075_n5 best.ckpt, epoch 4 of 8)",
+  "/workspace/pb/methods/sleap/snap/r6_ci5_final/best.ckpt (= runs/td_ci_k8_cnxt_n5 best.ckpt, 6 x 1000 steps)"
+ ],
+ "reproduce": [
+  "python code/convert.py --split train --k 8 --out data/train_k8.slp (and val)",
+  "bash code/run.sh td_cen_k8_cnx_s05_v1 code/cfg/td_cen_k8_cnx_s05_v1.yaml trainer_config.train_data_loader.num_workers=2 (stopped at epoch 31; best.ckpt epoch 29 -> snap/r3_cnx_b)",
+  "bash code/ft_cen075.sh (scale 0.75 fine-tune from snap/r3_cnx_b, lr 5e-5 cosine, 20 epochs, finished; last.ckpt -> snap/r3_c075_final)",
+  "CI: bash code/run_cicnx.sh (ConvNeXt-T CI, crop 256, batch 6, 40 x 1000 steps, lr 1e-4 plateau) -> snap/r4_cicnx_final",
+  "bash code/ft_cicnx.sh td_ci_k8_cnxt_ft6 r4_cicnx_final 6 -> snap/r4_cicnxft6",
+  "bash code/ft_n5.sh cen td_cen_k8_cnx_s075_n5 8 -> snap/r6_cen5_final",
+  "bash code/ft_n5.sh ci td_ci_k8_cnxt_n5 6 -> snap/r6_ci5_final",
+  "bash code/eval.sh evals/r7_merge_best code/evalcfg/r7_merge_best.json"
+ ],
+ "notes": "harness 0.7973 (P 0.839 R 0.760 gF1 0.729). Same models and inference cost as round 6 (0.33 crops/s at batch 2 beside one training); only the union rule changed (fill -> merge). Offline, recentred CI views (predictor 'views', 4x n4 CI cost) + fill reach 0.7979, not adopted (noise-level gain, 3x cost).",
+ "previous_best": {
+  "exp_id": "td_k8_union@n4best+n5final_fill_ttaci8_tuned",
+  "f1": 0.7948,
+  "predictor_config": {
+   "model_paths": [
+    "/workspace/pb/methods/sleap/snap/r3_c075_final",
+    "/workspace/pb/methods/sleap/snap/r4_cicnxft6"
+   ],
+   "batch_size": 2,
+   "peak_threshold": [
+    0.05,
+    0.05
+   ],
+   "score_mode": "prod",
+   "min_score": 0.07,
+   "dedup_px": 6,
+   "min_nodes": 3,
+   "tta_ci": 8,
+   "ci_chunk": 24,
+   "union": {
+    "model_paths": [
+     "/workspace/pb/methods/sleap/snap/r6_cen5_final",
+     "/workspace/pb/methods/sleap/snap/r6_ci5_final"
+    ],
+    "batch_size": 2,
+    "peak_threshold": [
+     0.05,
+     0.05
+    ],
+    "score_mode": "prod",
+    "min_score": 0.125,
+    "dedup_px": 6,
+    "min_nodes": 3,
+    "tta_ci": 8,
+    "ci_chunk": 24
+   },
+   "union_mode": "fill",
+   "union_sep": 8.0
+  }
+ },
+ "frozen": {
+  "date": "2026-11-19",
+  "dir_local": "$CAMPAIGN/methods/sleap/final",
+  "dir_pod": "/workspace/pb/methods/sleap/final",
+  "predictor": "final/predictor.py",
+  "config": "final/config.json",
+  "weights": "final/weights/{n4_centroid,n4_ci,n5_centroid,n5_ci}",
+  "harness_val": {
+   "precision": 0.8386,
+   "recall": 0.7598,
+   "f1": 0.7973,
+   "group_macro_f1": 0.7286,
+   "chamfer_median_px": 2.693
+  },
+  "note": "harness reproduction identical to 4 decimals; sleap-nn batch_size 32 (was 2), weights-only checkpoints"
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "trace_pub_ms": [
+  66.56,
+  65.08,
+  65.53
+ ],
+ "trace_wide_ms": [
+  71.37,
+  67.86,
+  68.65
+ ],
+ "post_cpu_rescore_ms": [
+  2.37,
+  2.42,
+  2.2
+ ],
+ "post_cpu_endfix_ms": [
+  3.07,
+  3.18,
+  3.06
+ ],
+ "post_from_gpu_raw_ms": [
+  17.25,
+  14.97
+ ]
+}

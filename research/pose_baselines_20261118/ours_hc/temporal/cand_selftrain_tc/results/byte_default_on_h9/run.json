@@ -1,0 +1,9 @@
+{
+ "name": "byte_default_on_h9",
+ "base": "h9",
+ "internals": null,
+ "kw": "{}",
+ "ref": "h9",
+ "nproc": 8,
+ "byte_hyst": "../cand_byte_hyst/cand.py (read-only import)"
+}

@@ -1,0 +1,27 @@
+{
+ "orig_vs_clip_images_max_abs": 0,
+ "orig": {
+  "crop_change_frac_gt5pct": 23,
+  "crop_change_p90": 0.081,
+  "side_min_max": [
+   348.0,
+   541.0
+  ]
+ },
+ "smooth_s2": {
+  "crop_change_frac_gt5pct": 14,
+  "crop_change_p90": 0.0493,
+  "side_min_max": [
+   411.0,
+   535.0
+  ]
+ },
+ "smooth_s5": {
+  "crop_change_frac_gt5pct": 9,
+  "crop_change_p90": 0.0304,
+  "side_min_max": [
+   430.0,
+   525.0
+  ]
+ }
+}

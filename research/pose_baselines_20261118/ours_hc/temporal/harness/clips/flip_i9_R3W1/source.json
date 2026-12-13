@@ -1,0 +1,11 @@
+{
+ "video": "$HOME/Documents/DeepNoodleTracker/demos/starFlipping/R3_W1_12C/i9/0-12_14_23-14_13_30-i9.mp4",
+ "frames": [
+  340,
+  500
+ ],
+ "fps": 2.0,
+ "animal": "righting juvenile i9, session R3_W1_12C (frames 340-499)",
+ "health": "NOT confirmed - internal evaluation only, never show",
+ "made_by": "ours_hc/temporal/harness/extract_clips.py (2026-11-26)"
+}

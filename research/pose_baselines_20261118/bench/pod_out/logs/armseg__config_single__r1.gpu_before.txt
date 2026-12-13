@@ -1,0 +1,27 @@
+== 2026-11-19T16:00:35+00:00 armseg__config_single__r1
+Thu Nov 19 16:00:35 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 595.112.07             Driver Version: 595.112.07     CUDA Version: 13.2     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA RTX A5000               On  |   00000000:D1:00.0 Off |                  Off |
+| 30%   55C    P2            133W /  230W |       1MiB /  24564MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+-- compute apps:
+-- other python/bench processes:
+  44781  0.0       02:04 tmux new -d -s bench3 bash /workspace/pb/bench/runlist.sh /workspace/pb/bench/list_armseg.txt > /workspace/pb/bench/out/list_armseg.log 2>&1
+  44782  0.0       02:04 bash -c bash /workspace/pb/bench/runlist.sh /workspace/pb/bench/list_armseg.txt > /workspace/pb/bench/out/list_armseg.log 2>&1
+  44784  0.0       02:04 bash /workspace/pb/bench/runlist.sh /workspace/pb/bench/list_armseg.txt
+-- loadavg: 19.97 19.40 18.82 19/5547 45010

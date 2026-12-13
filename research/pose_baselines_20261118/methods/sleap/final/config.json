@@ -1,0 +1,24 @@
+{
+ "n4": {
+  "model_paths": ["methods/sleap/final/weights/n4_centroid", "methods/sleap/final/weights/n4_ci"],
+  "peak_threshold": [0.05, 0.05],
+  "min_score": 0.07,
+  "min_nodes": 3,
+  "dedup_px": 6,
+  "tta_ci": 8
+ },
+ "n5": {
+  "model_paths": ["methods/sleap/final/weights/n5_centroid", "methods/sleap/final/weights/n5_ci"],
+  "peak_threshold": [0.05, 0.05],
+  "min_score": 0.125,
+  "min_nodes": 3,
+  "dedup_px": 6,
+  "tta_ci": 8
+ },
+ "batch_size": 32,
+ "ci_chunk": 24,
+ "merge_T": 8.0,
+ "merge_g": 2.0,
+ "merge_wb": 0.5,
+ "union_sep": 8.0
+}

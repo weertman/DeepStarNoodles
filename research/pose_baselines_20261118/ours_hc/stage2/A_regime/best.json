@@ -1,0 +1,43 @@
+{
+ "note": "Round 1: no A_regime tracer beats the published tracer on the stage-1 chain (R1 0.8203 / 0.6091). Best A_regime candidate by F1@8+F1@4 is soup5ft; best single fine-tune A4_warp4_blur1 (e2 by chain F1@8, e1 by plain F1@4).",
+ "reference": {
+  "tracer": "$DSN_REPO/MODELS/tracer.pt",
+  "chain_f1_8": 0.8203,
+  "chain_f1_4": 0.6091,
+  "p_8": 0.8762,
+  "r_8": 0.7711
+ },
+ "best_candidate": {
+  "name": "soup5ft",
+  "tracer": "$CAMPAIGN/ours_hc/stage2/A_regime/runs/soups/soup5ft.pt",
+  "hydra": "$DSN_REPO/MODELS/hydra.pt",
+  "chain_f1_8": 0.8183,
+  "chain_f1_4": 0.6069,
+  "p_8": 0.8733,
+  "r_8": 0.7698,
+  "plain_f1_8": 0.8048,
+  "plain_f1_4": 0.5892,
+  "eval_command": "cd $CAMPAIGN/ours_hc/stage2/A_regime && CUDA_VISIBLE_DEVICES=1 taskset -c 24-29 $PY eval_regime.py --tracer runs/soups/soup5ft.pt --name soup5ft --batch 8"
+ },
+ "best_single_finetune": {
+  "name": "A4_warp4_blur1",
+  "e1": {
+   "tracer": "$CAMPAIGN/ours_hc/stage2/A_regime/runs/A4_warp4_blur1/last_e1.pt",
+   "chain_f1_8": 0.8175,
+   "chain_f1_4": 0.6073,
+   "plain_f1_8": 0.8038,
+   "plain_f1_4": 0.5948
+  },
+  "e2": {
+   "tracer": "$CAMPAIGN/ours_hc/stage2/A_regime/runs/A4_warp4_blur1/last.pt",
+   "chain_f1_8": 0.8185,
+   "chain_f1_4": 0.6057,
+   "plain_f1_8": 0.8061,
+   "plain_f1_4": 0.5851
+  },
+  "train_command": "cd $CAMPAIGN/ours_hc/stage2/A_regime && CPUS=30-41 ./ft.sh A4_warp4_blur1 2 1000 --max-val-images 40 --map-warp 4 --map-blur 1.0"
+ },
+ "running": {
+  "L1_warp_6x2000": "multi-cycle refreshed (fresh hydra.pt generation per cycle, aug seed 20261120) + A4 map warp/blur, 6 x 2000 upd, lr 3e-5 cosine to 5e-6; checkpoints runs/L1_warp_6x2000/training/gNNNN/last.pt; log logs/L1_warp_6x2000.log, runs/L1_warp_6x2000/logs/driver.log"
+ }
+}

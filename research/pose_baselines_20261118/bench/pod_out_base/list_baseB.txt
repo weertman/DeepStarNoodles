@@ -1,0 +1,3 @@
+armseg_base 1 /workspace/pb/bench/armseg/venv/bin/python /workspace/pb/bench/armseg/final/predictor.py /workspace/pb/bench/cfg/armseg__base.json 0 cuda
+classical_base 2 /workspace/pb/bench/classical/venv/bin/python /workspace/pb/bench/classical/final/predictor.py /workspace/pb/bench/cfg/classical__base.json 120 cpu
+armseg_base 2 /workspace/pb/bench/armseg/venv/bin/python /workspace/pb/bench/armseg/final/predictor.py /workspace/pb/bench/cfg/armseg__base.json 0 cuda

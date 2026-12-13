@@ -1,0 +1,15 @@
+{
+ "pytorch_config": "/workspace/pb/methods/dlc/final/weights/pytorch_config.yaml",
+ "snapshot": "/workspace/pb/methods/dlc/final/weights/snapshot-040.pt",
+ "predictor": {
+  "apply_pose_nms": false,
+  "keypoint_score_type": "combined",
+  "use_heatmap": false
+ },
+ "dekr_pool": 3,
+ "pthr": 0.05,
+ "min_kpts": 6,
+ "arm_thr": 0.1,
+ "smooth": 2,
+ "batch_size": 32
+}

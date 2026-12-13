@@ -1,0 +1,39 @@
+{
+ "model_paths": [
+  "/workspace/pb/methods/sleap/snap/r3_c075_final",
+  "/workspace/pb/methods/sleap/snap/r4_cicnxft6"
+ ],
+ "batch_size": 2,
+ "peak_threshold": [
+  0.05,
+  0.05
+ ],
+ "score_mode": "prod",
+ "min_score": 0.07,
+ "dedup_px": 6,
+ "min_nodes": 3,
+ "tta_ci": 4,
+ "ci_chunk": 24,
+ "union": {
+  "model_paths": [
+   "/workspace/pb/methods/sleap/snap/r6_cen5_final",
+   "/workspace/pb/methods/sleap/snap/r6_ci5_final"
+  ],
+  "batch_size": 2,
+  "peak_threshold": [
+   0.05,
+   0.05
+  ],
+  "score_mode": "prod",
+  "min_score": 0.125,
+  "dedup_px": 6,
+  "min_nodes": 3,
+  "tta_ci": 4,
+  "ci_chunk": 24
+ },
+ "union_mode": "merge",
+ "union_sep": 8.0,
+ "merge_T": 8.0,
+ "merge_g": 2.0,
+ "merge_wb": 0.5
+}

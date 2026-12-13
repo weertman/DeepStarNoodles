@@ -1,0 +1,29 @@
+{
+ "module": "stack.py",
+ "name": "ens_vote_byte_hyst_lo01",
+ "base": "h9",
+ "sets": "pseudo,clips",
+ "internals": true,
+ "nproc": 8,
+ "clips": null,
+ "kwargs": "{\"ens\":{\"w\":0.8,\"theta\":-0.1,\"z_miss\":-2.0,\"add_d4\":false,\"m\":8.0,\"geom\":\"avg\"},\"hyst\":{\"tau_lo\":0.1,\"r\":5.0,\"alpha\":0.3}}",
+ "no_eval": false,
+ "ref": "h9",
+ "timing": {
+  "pseudo_s": 380.9123077392578,
+  "pseudo_frames": 5120,
+  "flip_i2_s": 8.359100580215454,
+  "flip_i2_frames": 159,
+  "sleepy_t04A_s": 53.65955138206482,
+  "sleepy_t04A_frames": 600,
+  "flip_i3_R1W1_s": 12.738821029663086,
+  "flip_i3_R1W1_frames": 160,
+  "flip_i9_R3W1_s": 6.378290414810181,
+  "flip_i9_R3W1_frames": 160,
+  "sleepy_t04B_s": 36.71631979942322,
+  "sleepy_t04B_frames": 600,
+  "sleepy_t06C_s": 35.33409237861633,
+  "sleepy_t06C_frames": 599
+ },
+ "wall_s": 265.3
+}

@@ -1,0 +1,15 @@
+"""Trace a split with the stock published tracer + param overrides; pickle raw arm dicts.
+usage: dump.py SPLIT TAG '{json overrides}'"""
+import sys, json, time, pickle
+sys.path.insert(0, "$CAMPAIGN/ours_hc")
+import hc, torch
+split, tag, ov = sys.argv[1], sys.argv[2], json.loads(sys.argv[3]) if len(sys.argv) > 3 else {}
+torch.set_num_threads(8)
+cache = hc.load_cache(split)
+tracer, params = hc.load_tracer("cuda", **ov)
+t = time.time(); arms = hc.trace(cache, tracer, params); dt = time.time() - t
+out = {u: [{k: (v.astype("float32") if hasattr(v, "astype") else v) for k, v in a.items()} for a in al] for u, al in arms.items()}
+pickle.dump(out, open(f"$CAMPAIGN/ours_hc/stage1/dumps/{split}_{tag}.pkl", "wb"))
+n = sum(len(v) for v in arms.values())
+print(split, tag, ov, "arms", n, "sec", round(dt, 1), "ms/crop", round(1000 * dt / len(cache), 1), flush=True)
+if split == "val": print(hc.score({u: [a["polyline"] for a in v] for u, v in arms.items()}))

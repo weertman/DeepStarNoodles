@@ -1,0 +1,20 @@
+{
+ "crops": 4062,
+ "arms": 46569,
+ "moved": 33355,
+ "kept_few_arms": 27,
+ "kept_no_cross": 50,
+ "skip_gap": 844,
+ "kept_not_ring": 11981,
+ "skip_flat": 410,
+ "skip_shape": 136,
+ "abs_shift_pct_50_75_90_95_99": [
+  0.89,
+  1.62,
+  2.73,
+  3.7,
+  6.41
+ ],
+ "mean_shift": -0.01,
+ "frac_inward": 0.497
+}

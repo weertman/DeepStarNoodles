@@ -1,0 +1,12 @@
+{
+ "predictor": "/workspace/pb/bench/ours_fast/ours_fast_predictor.py",
+ "config": "/workspace/pb/bench/ours_fast/screen/eager_flops.json",
+ "torch_modules_found": 2,
+ "params_total": 91078065,
+ "params_trainable_flag": 3501113,
+ "params_frozen_flag": 87576952,
+ "weights_mb": null,
+ "gflops_per_crop": 262.46,
+ "crops_counted": 50,
+ "note": "FLOPs count PyTorch ops only; numpy/OpenCV/CPU post-processing not included"
+}

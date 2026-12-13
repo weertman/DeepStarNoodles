@@ -1,0 +1,202 @@
+{
+ "G2|flip_i2": {
+  "frames_with_displaced": 25,
+  "displaced_arms": 52,
+  "n_frames": 159,
+  "worst_frames": [
+   130,
+   127,
+   128,
+   131,
+   132,
+   124,
+   133,
+   38
+  ],
+  "worst_d": [
+   91.1,
+   49.7,
+   42.6,
+   35.9,
+   24.9,
+   23.3,
+   20.6,
+   19.3
+  ]
+ },
+ "W3|flip_i2": {
+  "frames_with_displaced": 19,
+  "displaced_arms": 34,
+  "n_frames": 159,
+  "worst_frames": [
+   130,
+   127,
+   131,
+   132,
+   38,
+   126,
+   62,
+   125
+  ],
+  "worst_d": [
+   81.1,
+   53.1,
+   35.9,
+   24.9,
+   19.3,
+   17.8,
+   16.2,
+   15.4
+  ]
+ },
+ "OE|flip_i2": {
+  "frames_with_displaced": 10,
+  "displaced_arms": 16,
+  "n_frames": 159,
+  "worst_frames": [
+   131,
+   127,
+   133,
+   134,
+   40,
+   39,
+   132,
+   41
+  ],
+  "worst_d": [
+   22.7,
+   21.6,
+   17.0,
+   13.2,
+   11.7,
+   10.7,
+   10.6,
+   9.4
+  ]
+ },
+ "spec|flip_i2": {
+  "frames_with_displaced": 0,
+  "displaced_arms": 0,
+  "n_frames": 159,
+  "worst_frames": [
+   102,
+   38,
+   104,
+   131,
+   108,
+   39,
+   45,
+   40
+  ],
+  "worst_d": [
+   7.2,
+   7.1,
+   6.6,
+   6.0,
+   5.7,
+   5.5,
+   5.4,
+   5.3
+  ]
+ },
+ "G2|sleepy_t04A": {
+  "frames_with_displaced": 0,
+  "displaced_arms": 0,
+  "n_frames": 600,
+  "worst_frames": [
+   249,
+   436,
+   280,
+   283,
+   246,
+   429,
+   293,
+   431
+  ],
+  "worst_d": [
+   5.2,
+   4.7,
+   4.2,
+   3.5,
+   3.5,
+   3.3,
+   3.3,
+   3.2
+  ]
+ },
+ "W3|sleepy_t04A": {
+  "frames_with_displaced": 0,
+  "displaced_arms": 0,
+  "n_frames": 600,
+  "worst_frames": [
+   249,
+   280,
+   436,
+   433,
+   283,
+   293,
+   100,
+   539
+  ],
+  "worst_d": [
+   5.2,
+   4.2,
+   3.6,
+   3.5,
+   3.5,
+   3.3,
+   3.2,
+   3.1
+  ]
+ },
+ "OE|sleepy_t04A": {
+  "frames_with_displaced": 0,
+  "displaced_arms": 0,
+  "n_frames": 600,
+  "worst_frames": [
+   475,
+   530,
+   249,
+   280,
+   437,
+   342,
+   373,
+   274
+  ],
+  "worst_d": [
+   2.5,
+   2.4,
+   2.0,
+   1.6,
+   1.6,
+   1.3,
+   1.3,
+   1.2
+  ]
+ },
+ "spec|sleepy_t04A": {
+  "frames_with_displaced": 0,
+  "displaced_arms": 0,
+  "n_frames": 600,
+  "worst_frames": [
+   249,
+   280,
+   293,
+   433,
+   283,
+   100,
+   436,
+   437
+  ],
+  "worst_d": [
+   3.5,
+   3.3,
+   2.8,
+   2.7,
+   2.7,
+   2.6,
+   2.5,
+   2.3
+  ]
+ }
+}

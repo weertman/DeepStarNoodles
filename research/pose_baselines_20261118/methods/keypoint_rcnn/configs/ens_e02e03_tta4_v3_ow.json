@@ -1,0 +1,18 @@
+{
+ "ckpt": [
+  "/workspace/pb/methods/keypoint_rcnn/runs/e02_K12_s512_ep16/last.pt",
+  "/workspace/pb/methods/keypoint_rcnn/runs/e03_K12_s800_bs4_ep16/last.pt"
+ ],
+ "score_thr": 0.7,
+ "box_nms": 1.0,
+ "poly_nms": 9.0,
+ "smooth": 0,
+ "tta_views": 4,
+ "fuse_dist": 10.0,
+ "kp_beta": 3.0,
+ "kp_M": 6,
+ "roi_score_thresh": 0.3,
+ "mem_frac": 0.12,
+ "outward": true,
+ "base_rel": 0.7
+}

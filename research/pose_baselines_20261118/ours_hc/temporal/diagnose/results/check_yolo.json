@@ -1,0 +1,12 @@
+{
+ "flip_i2": {
+  "frames": 159,
+  "count_mismatch_frames": 1,
+  "max_abs_px": 243.7
+ },
+ "sleepy_t04A": {
+  "frames": 600,
+  "count_mismatch_frames": 4,
+  "max_abs_px": 244.6
+ }
+}

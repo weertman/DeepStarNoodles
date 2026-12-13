@@ -1,0 +1,108 @@
+===== flip_i2  frames 159 transitions 157 blocks 8x20  rest 30-s windows 0/3
+metric                                 h9       ours     stage1         d4  yolo_pose
+count_mean                          6.730      6.931      6.855      6.987      6.969
+frac_at_mode                        0.843      0.774      0.818      0.673      0.723
+count_absdiff                       0.210      0.274      0.197      0.522      0.420
+count_change_frac                   0.153      0.223      0.153      0.408      0.306
+count_var_30s_rest                     NA         NA         NA         NA         NA
+count_var_block                     0.475      0.330      0.331      0.786      0.758
+unlinked_per100                    11.085     13.149     11.065     14.416     12.454
+appear_per100                       1.990      1.563      1.116      2.007      1.923
+vanish_per100                       2.179      2.023      1.674      2.007      2.015
+split_per100                        0.095      1.379      0.837      2.281      1.374
+merge_per100                        0.000      1.011      0.372      2.099      1.282
+jump_per100                        11.464     12.414     10.600     14.234     11.264
+n_tracks                           73.000     86.000     74.000     94.000     84.000
+track_len_mean                     14.658     12.814     14.730     11.819     13.190
+track_len_armframe_weighted        30.946     31.294     32.301     30.809     33.000
+tip_mean_srcpx                       5.82       5.85       5.39       7.16       6.21
+tip_median_srcpx                     3.31       3.39       3.05       4.12       3.67
+tip_p90_srcpx                       13.39      13.84      11.71      16.61      13.53
+base_mean_srcpx                      1.05       2.19       1.19       1.12       1.22
+base_median_srcpx                    0.67       1.61       0.71       0.66       0.79
+base_p90_srcpx                       1.75       4.27       2.41       1.91       2.61
+dlen_mean_srcpx                      3.39       3.86       3.48       4.49       3.91
+dlen_median_srcpx                    1.74       1.59       1.69       2.05       1.94
+dlen_p90_srcpx                       7.76       8.65       7.56      10.25       8.67
+ch_mean_srcpx                        1.75       1.97       1.84       1.88       1.91
+ch_median_srcpx                      1.09       1.28       1.11       1.20       1.24
+ch_p90_srcpx                         3.71       4.37       4.10       3.86       4.42
+-- method - h9, paired block bootstrap 95% CI (* excludes 0)
+count_absdiff       ours +0.064[-0.013,+0.135]  | stage1 -0.013[-0.069,+0.039]  | d4 +0.312[+0.191,+0.442]* | yolo_pose +0.210[+0.153,+0.272]*
+unlinked_per100     ours +2.065[-0.011,+4.321]  | stage1 -0.020[-2.294,+1.873]  | d4 +3.331[-0.418,+6.597]  | yolo_pose +1.369[-0.312,+2.984] 
+appear_per100       ours -0.426[-1.030,+0.163]  | stage1 -0.874[-1.791,-0.086]* | d4 +0.018[-0.517,+0.487]  | yolo_pose -0.067[-0.929,+0.805] 
+vanish_per100       ours -0.156[-0.707,+0.265]  | stage1 -0.505[-1.288,+0.191]  | d4 -0.172[-0.848,+0.409]  | yolo_pose -0.164[-0.765,+0.426] 
+split_per100        ours +1.285[+0.476,+1.995]* | stage1 +0.742[+0.279,+1.272]* | d4 +2.186[+1.211,+3.140]* | yolo_pose +1.279[+0.552,+1.962]*
+merge_per100        ours +1.011[+0.282,+1.847]* | stage1 +0.372[+0.000,+0.748]  | d4 +2.099[+1.681,+2.542]* | yolo_pose +1.282[+0.562,+1.986]*
+jump_per100         ours +0.950[-0.801,+2.935]  | stage1 -0.864[-3.454,+1.882]  | d4 +2.770[-0.089,+5.383]  | yolo_pose -0.200[-2.254,+2.007] 
+tip                 ours +0.024[-0.508,+0.502]  | stage1 -0.434[-1.169,+0.233]  | d4 +1.341[+0.621,+2.107]* | yolo_pose +0.387[-0.181,+0.940] 
+base                ours +1.142[+0.952,+1.344]* | stage1 +0.136[-0.014,+0.270]  | d4 +0.069[-0.036,+0.152]  | yolo_pose +0.167[+0.068,+0.240]*
+dlen                ours +0.468[-0.084,+1.259]  | stage1 +0.086[-0.474,+0.682]  | d4 +1.103[+0.460,+1.832]* | yolo_pose +0.515[-0.049,+1.085] 
+ch                  ours +0.221[+0.090,+0.376]* | stage1 +0.088[-0.057,+0.279]  | d4 +0.131[+0.057,+0.209]* | yolo_pose +0.157[+0.085,+0.231]*
+track_len_mean      ours -1.844[-9.900,+0.142]  | stage1 +0.072[-4.876,+2.230]  | d4 -2.838[-16.684,+0.317]  | yolo_pose -1.467[-9.463,+0.241] 
+count_var_block     ours -0.146[-0.372,+0.044]  | stage1 -0.145[-0.423,+0.077]  | d4 +0.311[+0.134,+0.492]* | yolo_pose +0.282[+0.016,+0.508]*
+===== sleepy_t04A  frames 600 transitions 599 blocks 20x30  rest 30-s windows 20/20
+metric                                 h9       ours     stage1         d4  yolo_pose
+count_mean                         10.528      8.870      8.580     11.623     11.918
+frac_at_mode                        0.200      0.298      0.262      0.190      0.327
+count_absdiff                       0.556      0.436      0.399      0.437      0.492
+count_change_frac                   0.467      0.397      0.349      0.367      0.424
+count_var_30s_rest                  0.780      0.553      0.482      0.772      0.615
+count_var_block                     0.780      0.552      0.490      0.787      0.644
+unlinked_per100                     6.390      6.908      5.585      4.366      4.748
+appear_per100                       1.142      0.828      0.525      0.316      0.504
+vanish_per100                       1.062      0.791      0.564      0.359      0.504
+split_per100                        1.808      2.052      2.043      1.766      1.737
+merge_per100                        1.935      2.146      2.063      1.752      1.779
+jump_per100                         0.492      1.675      0.525      0.330      0.350
+n_tracks                          212.000    193.000    153.000    163.000    180.000
+track_len_mean                     29.797     27.575     33.647     42.785     39.728
+track_len_armframe_weighted       231.135    341.959    367.150    294.915    342.268
+tip_mean_srcpx                       2.10       2.79       2.02       1.88       1.86
+tip_median_srcpx                     1.55       1.25       1.29       1.32       1.30
+tip_p90_srcpx                        3.82       5.17       3.55       3.55       3.70
+base_mean_srcpx                      0.99       2.10       1.13       0.89       0.99
+base_median_srcpx                    0.85       1.24       0.86       0.74       0.72
+base_p90_srcpx                       1.85       5.35       2.10       1.70       2.06
+dlen_mean_srcpx                      1.70       2.33       1.73       1.41       1.35
+dlen_median_srcpx                    1.12       0.27       0.96       0.91       0.86
+dlen_p90_srcpx                       3.34       7.81       3.44       2.78       2.94
+ch_mean_srcpx                        1.12       1.15       0.99       1.01       0.98
+ch_median_srcpx                      0.93       0.93       0.81       0.81       0.78
+ch_p90_srcpx                         1.87       1.83       1.50       1.84       1.71
+-- method - h9, paired block bootstrap 95% CI (* excludes 0)
+count_absdiff       ours -0.120[-0.216,-0.020]* | stage1 -0.157[-0.293,-0.028]* | d4 -0.119[-0.205,-0.038]* | yolo_pose -0.063[-0.164,+0.033] 
+unlinked_per100     ours +0.518[-1.247,+2.257]  | stage1 -0.805[-2.823,+0.950]  | d4 -2.024[-3.164,-1.037]* | yolo_pose -1.643[-2.959,-0.511]*
+appear_per100       ours -0.313[-1.011,+0.334]  | stage1 -0.616[-1.208,-0.049]* | d4 -0.826[-1.251,-0.498]* | yolo_pose -0.638[-1.129,-0.222]*
+vanish_per100       ours -0.272[-0.928,+0.350]  | stage1 -0.498[-1.076,+0.076]  | d4 -0.703[-1.075,-0.390]* | yolo_pose -0.558[-1.062,-0.130]*
+split_per100        ours +0.244[-0.228,+0.729]  | stage1 +0.236[-0.334,+0.735]  | d4 -0.041[-0.517,+0.428]  | yolo_pose -0.071[-0.511,+0.393] 
+merge_per100        ours +0.211[-0.216,+0.639]  | stage1 +0.128[-0.419,+0.622]  | d4 -0.182[-0.623,+0.228]  | yolo_pose -0.156[-0.584,+0.272] 
+jump_per100         ours +1.184[+0.537,+1.883]* | stage1 +0.034[-0.309,+0.420]  | d4 -0.161[-0.441,+0.090]  | yolo_pose -0.141[-0.409,+0.109] 
+tip                 ours +0.688[+0.308,+1.058]* | stage1 -0.081[-0.297,+0.153]  | d4 -0.216[-0.403,-0.051]* | yolo_pose -0.236[-0.433,-0.062]*
+base                ours +1.110[+1.024,+1.194]* | stage1 +0.133[+0.066,+0.193]* | d4 -0.109[-0.164,-0.063]* | yolo_pose +0.000[-0.074,+0.071] 
+dlen                ours +0.630[+0.298,+0.975]* | stage1 +0.032[-0.171,+0.261]  | d4 -0.289[-0.465,-0.100]* | yolo_pose -0.348[-0.541,-0.166]*
+ch                  ours +0.031[-0.051,+0.108]  | stage1 -0.132[-0.189,-0.075]* | d4 -0.116[-0.195,-0.048]* | yolo_pose -0.144[-0.212,-0.086]*
+track_len_mean      ours -2.222[-8.449,+5.381]  | stage1 +3.850[-4.522,+16.427]  | d4 +12.988[+5.709,+24.087]* | yolo_pose +9.931[+2.763,+18.632]*
+count_var_30s_rest  ours -0.227[-0.377,-0.072]* | stage1 -0.298[-0.469,-0.141]* | d4 -0.008[-0.278,+0.223]  | yolo_pose -0.165[-0.426,+0.056] 
+===== H9 instability episodes, 20 worst by worst-event severity (crop px; arm length for appear/vanish/split/merge, residual tip displacement for jump)
+all H9 events: {('sleepy_t04A', 'merge'): 122, ('sleepy_t04A', 'split'): 114, ('flip_i2', 'appear'): 21, ('flip_i2', 'jump'): 121, ('flip_i2', 'vanish'): 23, ('flip_i2', 'split'): 1, ('sleepy_t04A', 'vanish'): 67, ('sleepy_t04A', 'appear'): 72, ('sleepy_t04A', 'jump'): 31}
+ 1 sleepy_t04A  frame   217->  218 merge   arm_t=12 arm_t1=8 sev  175.4 crop-px (241 src) n 13->12 act 0.51 episode 29 ev f190-247 {'merge': 13, 'split': 10, 'jump': 3, 'appear': 2, 'vanish': 1}   events/01_sleepy_t04A_f00217_merge.jpg
+ 2 flip_i2      frame   809->  810 appear  arm_t=None arm_t1=2 sev  174.3 crop-px (118 src) n 4->6 act 16.07 episode 3 ev f809-819 {'appear': 1, 'jump': 2} spurious: lives 1 frame(s)  events/02_flip_i2_f00809_appear.jpg
+ 3 sleepy_t04A  frame   107->  108 split   arm_t=10 arm_t1=10 sev  169.8 crop-px (233 src) n 11->12 act 0.67 episode 13 ev f77-138 {'split': 6, 'merge': 7}   events/03_sleepy_t04A_f00107_split.jpg
+ 4 sleepy_t04A  frame    22->   23 split   arm_t=10 arm_t1=11 sev  168.3 crop-px (233 src) n 12->13 act 0.49 episode 4 ev f15-26 {'split': 2, 'merge': 1, 'jump': 1}   events/04_sleepy_t04A_f00022_split.jpg
+ 5 sleepy_t04A  frame    56->   57 merge   arm_t=10 arm_t1=9 sev  167.3 crop-px (229 src) n 11->10 act 0.78 episode 1 ev f56-57 {'merge': 1}   events/05_sleepy_t04A_f00056_merge.jpg
+ 6 sleepy_t04A  frame   138->  139 split   arm_t=11 arm_t1=11 sev  166.2 crop-px (227 src) n 12->14 act 0.69 episode 2 ev f138-165 {'split': 1, 'merge': 1}   events/06_sleepy_t04A_f00138_split.jpg
+ 7 flip_i2      frame   717->  718 jump    arm_t=0 arm_t1=1 sev  148.3 crop-px (115 src) n 5->2 act 9.14 episode 17 ev f697-744 {'jump': 13, 'vanish': 2, 'appear': 2}   events/07_flip_i2_f00717_jump.jpg
+ 8 flip_i2      frame   717->  718 vanish  arm_t=2 arm_t1=None sev  147.7 crop-px (115 src) n 5->2 act 9.14 episode 19 ev f683-742 {'vanish': 3, 'split': 1, 'appear': 1, 'jump': 14}   events/08_flip_i2_f00717_vanish.jpg
+ 9 sleepy_t04A  frame   220->  221 split   arm_t=7 arm_t1=7 sev  144.6 crop-px (199 src) n 11->13 act 0.82 episode 3 ev f191-222 {'split': 1, 'merge': 2}   events/09_sleepy_t04A_f00220_split.jpg
+10 sleepy_t04A  frame   351->  352 merge   arm_t=6 arm_t1=4 sev  144.2 crop-px (198 src) n 9->8 act 0.73 episode 20 ev f323-381 {'merge': 4, 'split': 2, 'jump': 8, 'appear': 5, 'vanish': 1}   events/10_sleepy_t04A_f00351_merge.jpg
+11 flip_i2      frame   717->  718 vanish  arm_t=4 arm_t1=None sev  144.1 crop-px (112 src) n 5->2 act 9.14 episode 8 ev f717-742 {'vanish': 2, 'appear': 1, 'jump': 5} returns at t+2 (one-frame dropout)  events/11_flip_i2_f00717_vanish.jpg
+12 flip_i2      frame   811->  812 vanish  arm_t=2 arm_t1=None sev  144.0 crop-px (118 src) n 6->7 act 25.05 episode 7 ev f784-812 {'vanish': 2, 'appear': 1, 'jump': 4}   events/12_flip_i2_f00811_vanish.jpg
+13 flip_i2      frame   742->  743 appear  arm_t=None arm_t1=5 sev  143.7 crop-px (111 src) n 5->7 act 15.03 episode 2 ev f742-786 {'appear': 1, 'jump': 1} spurious: lives 2 frame(s)  events/13_flip_i2_f00742_appear.jpg
+14 flip_i2      frame   780->  781 appear  arm_t=None arm_t1=5 sev  139.1 crop-px (112 src) n 6->7 act 7.79 episode 6 ev f778-785 {'appear': 1, 'vanish': 2, 'jump': 3}   events/14_flip_i2_f00780_appear.jpg
+15 flip_i2      frame   785->  786 vanish  arm_t=4 arm_t1=None sev  138.3 crop-px (114 src) n 5->4 act 10.90 episode 6 ev f770-792 {'vanish': 3, 'appear': 2, 'jump': 1}   events/15_flip_i2_f00785_vanish.jpg
+16 sleepy_t04A  frame   176->  177 split   arm_t=8 arm_t1=9 sev  137.5 crop-px (188 src) n 12->12 act 0.70 episode 2 ev f175-177 {'split': 1, 'merge': 1}   events/16_sleepy_t04A_f00176_split.jpg
+17 sleepy_t04A  frame    61->   62 split   arm_t=9 arm_t1=9 sev  136.8 crop-px (187 src) n 11->12 act 0.73 episode 17 ev f32-86 {'split': 8, 'merge': 9}   events/17_sleepy_t04A_f00061_split.jpg
+18 sleepy_t04A  frame    23->   24 merge   arm_t=9 arm_t1=8 sev  134.9 crop-px (187 src) n 13->12 act 0.76 episode 6 ev f19-31 {'merge': 3, 'split': 3}   events/18_sleepy_t04A_f00023_merge.jpg
+19 flip_i2      frame   709->  710 vanish  arm_t=3 arm_t1=None sev  133.4 crop-px (113 src) n 7->6 act 4.46 episode 7 ev f685-744 {'vanish': 2, 'appear': 1, 'jump': 4} returns at t+2 (one-frame dropout)  events/19_flip_i2_f00709_vanish.jpg
+20 sleepy_t04A  frame    92->   93 split   arm_t=8 arm_t1=10 sev  132.9 crop-px (182 src) n 11->12 act 0.56 episode 8 ev f92-123 {'split': 4, 'merge': 2, 'jump': 2}   events/20_sleepy_t04A_f00092_split.jpg

@@ -1,0 +1,4 @@
+8e2b327db69640e309ef15d94e0bffa33225377fe6861f0b2c0511e4a95bb536  /workspace/pb/methods/keypoint_rcnn/final/weights_base/e15_last.pt
+61cb8184a55801356320b4b916cf8033dff2854ec62421dde9bcf9265e735ea4  /workspace/pb/methods/keypoint_rcnn/final/config_base.json
+71b77a877fe0b0f602136177b1ddb80de9dcf73374b0a2a34b7669ddec129fd1  /workspace/pb/methods/keypoint_rcnn/final/predictor.py
+70a714767b7fc66ca8232cc059aa219d5f02170b43876fce375ffbbd8d8cf1f2  /workspace/pb/methods/keypoint_rcnn/final/common.py

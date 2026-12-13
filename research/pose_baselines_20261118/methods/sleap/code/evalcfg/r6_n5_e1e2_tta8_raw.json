@@ -1,0 +1,1 @@
+{"model_paths": ["/workspace/pb/methods/sleap/snap/r6_cen5_e1", "/workspace/pb/methods/sleap/snap/r6_ci5_e2"], "batch_size": 2, "peak_threshold": [0.05, 0.05], "min_score": 0.0, "dedup_px": 6, "min_nodes": 3, "tta_ci": 8, "ci_chunk": 24}

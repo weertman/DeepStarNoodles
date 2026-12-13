@@ -1,0 +1,1 @@
+{"ckpt": "$CAMPAIGN/ours_hc/fused/stage1/best/y2_yolo_q4_ep012.pt", "tau": 0.21, "nms": 7.0, "npts": 100, "amp": "bf16", "channels_last": true}

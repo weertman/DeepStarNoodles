@@ -1,0 +1,6 @@
+{"exp": "e007",
+ "model": "/workspace/pb/methods/yolo_pose/runs/e006/weights/best.pt",
+ "data": "/workspace/pb/methods/yolo_pose/datasets/k12_gi_T_d40/data.yaml",
+ "kw": {"epochs": 50, "imgsz": 640, "batch": 16, "workers": 6, "cache": "disk", "optimizer": "AdamW", "lr0": 0.001,
+        "warmup_epochs": 0.5, "close_mosaic": 10},
+ "why": "round 3: e006 (distal boxes) beat e001 at epoch 9 (F1 0.654 vs 0.611), so the continuation queued as e004 (e001 + 50 epochs) continues e006 instead"}

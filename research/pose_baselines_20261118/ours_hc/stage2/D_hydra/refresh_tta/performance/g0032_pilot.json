@@ -1,0 +1,17 @@
+{
+  "augmentation_seed": 20261120,
+  "batch_size": 8,
+  "completed_at_epoch": 1795226894.2609246,
+  "compression_workers": 8,
+  "cpu_workers": 10,
+  "cycle": 32,
+  "draws_per_image": 1,
+  "elapsed_seconds": 3.9507617540075444,
+  "generator_sha256": "5b12ba192fc69f426cf78acf74b3f1a4a0b1b90fa668cc14366b5b521c8905d8",
+  "max_pending_writes": 16,
+  "pilot": true,
+  "preprocessing_workers": 2,
+  "records": 16,
+  "schema_version": 1,
+  "status": "complete"
+}

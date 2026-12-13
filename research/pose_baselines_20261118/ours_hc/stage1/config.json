@@ -1,0 +1,3 @@
+{"models": "$DSN_REPO/MODELS",
+ "core": "$CAMPAIGN/core_snapshot",
+ "amp": false, "thr": 0.65, "dup": 0.4, "use_rescore": true, "use_endfix": true, "wide": true}

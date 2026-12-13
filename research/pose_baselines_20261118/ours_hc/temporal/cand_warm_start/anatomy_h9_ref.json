@@ -1,0 +1,89 @@
+{
+ "flip_i2": {
+  "stats": {
+   "count_mean": 6.729559748427673,
+   "count_absdiff": 0.21019108280254778,
+   "count_change_frac": 0.15286624203821655,
+   "unlinked_per100": 11.084793936522974,
+   "appear_per100": 1.989578398863098,
+   "vanish_per100": 2.179062055897679,
+   "split_per100": 0.09474182851729038,
+   "merge_per100": 0.0,
+   "jump_per100": 11.463761250592137,
+   "events_total": 166,
+   "tip_median_srcpx": 3.3039434919792283
+  },
+  "events": {
+   "appear": 21,
+   "vanish": 23,
+   "split": 1,
+   "merge": 0,
+   "jump": 121
+  },
+  "n_events": 166,
+  "count_flicker_total": 33.0,
+  "class_events": {
+   "g_motion": 90,
+   "d_tip_along_arm": 31,
+   "a_score_threshold": 12,
+   "c_seed_peak": 32,
+   "g_curve": 1
+  },
+  "class_flicker": {
+   "g_motion": 0.0,
+   "d_tip_along_arm": 0.0,
+   "a_score_threshold": 9.67,
+   "c_seed_peak": 22.33,
+   "g_curve": 1.0
+  },
+  "class_flicker_share": {
+   "g_motion": 0.0,
+   "d_tip_along_arm": 0.0,
+   "a_score_threshold": 0.293,
+   "c_seed_peak": 0.677,
+   "g_curve": 0.03
+  }
+ },
+ "sleepy_t04A": {
+  "stats": {
+   "count_mean": 10.528333333333334,
+   "count_absdiff": 0.5559265442404007,
+   "count_change_frac": 0.4674457429048414,
+   "unlinked_per100": 6.390232300007928,
+   "appear_per100": 1.1416792198525332,
+   "vanish_per100": 1.0623959406961072,
+   "split_per100": 1.8076587647665108,
+   "merge_per100": 1.9345120114167922,
+   "jump_per100": 0.4915563307698406,
+   "events_total": 406,
+   "tip_median_srcpx": 1.5524508051925716
+  },
+  "events": {
+   "appear": 72,
+   "vanish": 67,
+   "split": 114,
+   "merge": 122,
+   "jump": 31
+  },
+  "n_events": 406,
+  "count_flicker_total": 333.0,
+  "class_events": {
+   "a_score_threshold": 367,
+   "d_tip_along_arm": 12,
+   "b_nms_duplicate": 8,
+   "g_motion": 19
+  },
+  "class_flicker": {
+   "a_score_threshold": 325.5,
+   "d_tip_along_arm": 0.0,
+   "b_nms_duplicate": 7.5,
+   "g_motion": 0.0
+  },
+  "class_flicker_share": {
+   "a_score_threshold": 0.977,
+   "d_tip_along_arm": 0.0,
+   "b_nms_duplicate": 0.023,
+   "g_motion": 0.0
+  }
+ }
+}

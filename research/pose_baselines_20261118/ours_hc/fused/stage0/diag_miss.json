@@ -1,0 +1,30 @@
+{
+ "all": {
+  "n": 4801,
+  "anchor_within6": 0.468,
+  "some_proposal_curve_within8": 0.8609,
+  "that_curve_score_ge_tau": 0.7921,
+  "median_best_score_of_good_curve": 0.578
+ },
+ "notip": {
+  "n": 596,
+  "anchor_within6": 0.1661,
+  "some_proposal_curve_within8": 0.4732,
+  "that_curve_score_ge_tau": 0.2819,
+  "median_best_score_of_good_curve": 0.424
+ },
+ "short40": {
+  "n": 352,
+  "anchor_within6": 0.4489,
+  "some_proposal_curve_within8": 0.6193,
+  "that_curve_score_ge_tau": 0.4148,
+  "median_best_score_of_good_curve": 0.487
+ },
+ "tip_ok": {
+  "n": 4205,
+  "anchor_within6": 0.5108,
+  "some_proposal_curve_within8": 0.9158,
+  "that_curve_score_ge_tau": 0.8644,
+  "median_best_score_of_good_curve": 0.583
+ }
+}

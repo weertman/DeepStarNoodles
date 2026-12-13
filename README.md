@@ -18,6 +18,7 @@ not validated measurements of biological arm identity.
 | --- | --- |
 | Code (this repository) | Training, evaluation, reference inference, behaviour representations |
 | Models | [Hugging Face `weertman/deepstarnoodles`](https://huggingface.co/weertman/deepstarnoodles) (gated) and the GitHub release [`models-20261117`](https://github.com/weertman/deepstarnoodles-inference/releases/tag/models-20261117) (no login) |
+| Fused arm networks H9 and D4 (after the paper) | Hugging Face folder [`fused/`](https://huggingface.co/weertman/deepstarnoodles/tree/main/fused) and the GitHub release [`models-fused-20261212`](https://github.com/weertman/deepstarnoodles-inference/releases/tag/models-fused-20261212); see [choosing the arm model](#4-choose-the-arm-model) |
 | Arm dataset | [Hugging Face `weertman/deepstarnoodles-data`](https://huggingface.co/datasets/weertman/deepstarnoodles-data) (gated), version `noodles_final_20261026` |
 | Fast video inference | [`deepstarnoodles-inference`](https://github.com/weertman/deepstarnoodles-inference): a packaged, compiled pipeline for long recordings |
 | Annotating an archive on rented GPUs | [`backcast/`](backcast/README.md) |
@@ -63,6 +64,10 @@ flowchart TD
   observations using body-relative shape and identity embeddings. The body
   centre is Hydra's mouth peak, or the centroid of the arm support if there is
   none. Multi-star mode keeps an independent arm tracker for each star.
+
+Instead of Hydra and the tracer, a fused arm network (H9 or D4, built after
+the paper) can predict the same 18 maps and the arms in one pass; see
+[choosing the arm model](#4-choose-the-arm-model).
 
 The released Hydra operates on 512×512 RGB crops. Its channel contract is
 defined in [`model.py`](CORE/deepstarnoodles/model.py):
@@ -130,7 +135,9 @@ This gives `MODELS/starseg_binary.pt`, `starseg_fine.pt`, `starseg_coarse.pt`,
 `hydra.pt` and `tracer.pt`. The same files are assets of the GitHub release
 [`models-20261117`](https://github.com/weertman/deepstarnoodles-inference/releases/tag/models-20261117),
 which needs no login. `hydra.pt` already contains the fine-tuned DINOv3
-ConvNeXt-Base backbone, so **inference needs no other download**.
+ConvNeXt-Base backbone, so **inference needs no other download**. The
+download also brings the optional fused arm networks into `MODELS/fused/`,
+with their own `SHA256SUMS` (see [step 4](#4-choose-the-arm-model)).
 
 Training Hydra needs Meta's pretrained backbone, which is distributed
 separately under the DINOv3 License. Follow the
@@ -200,6 +207,44 @@ The video commands use `MODELS/starseg_binary.pt`, `MODELS/hydra.pt` and
 no invalid-seed threshold, so the video commands apply 0.6, the value chosen
 on the validation split; `--invalid-seed-threshold` overrides it.
 
+### 4. Choose the arm model
+
+`--arm-model` selects how arms are traced. The default, `hydra-gru`, is the
+published Hydra and Noodle Tracer of the paper. `h9` and `d4` are fused
+networks built after the paper: one network predicts Hydra's 18 maps and the
+arm curves in one pass. On the test crops of the paper (same scorer, Chamfer
+at most 8 px):
+
+| `--arm-model` | Precision | Recall | F1 | F1 at 4 px | Choose it for |
+| --- | --- | --- | --- | --- | --- |
+| `hydra-gru` (default) | 0.821 | **0.797** | 0.809 | 0.599 | Finding the most arms; reproducing the paper |
+| `h9` | **0.900** | 0.770 | **0.830** | **0.652** | Fewest false arms and the tightest curves |
+| `d4` | 0.861 | 0.783 | 0.820 | 0.637 | Speed: 14 M parameters, about 2.6 times H9's crops per second at batch 16 |
+
+If you skipped the full download in step 2, get the fused networks alone and
+run one:
+
+```bash
+hf download weertman/deepstarnoodles --include "fused/*" --local-dir MODELS
+(cd MODELS/fused && sha256sum -c SHA256SUMS)
+python SCRIPTS/infer_video.py \
+  --video path/to/video.mp4 \
+  --output RUNS/infer/tracks_h9.json \
+  --arm-model h9
+```
+
+The same files are assets of the GitHub release
+[`models-fused-20261212`](https://github.com/weertman/deepstarnoodles-inference/releases/tag/models-fused-20261212);
+put them in `MODELS/fused/` or pass `--fused-checkpoint`. With `h9`, an online
+score-hysteresis filter decides over time whether an arm exists. On our
+validation clips it halved the frame-to-frame change in the number of arms
+without changing accuracy, but on resting animals it often shows a new arm a
+frame or more late; `--arm-filter none` turns it off. The filter was tuned for
+H9 at 0.5 to 1 s between frames. Both video commands accept these options,
+alone or with `--multi-star`. [Fused arm networks](docs/fused-arm-models.md)
+describes the networks, their speed, the filter, the Python API and how the
+files were checked.
+
 ## Reported results
 
 These are the results of the paper, for the published models on the frozen
@@ -242,6 +287,10 @@ The development test set was scored repeatedly while the method was built. The
 two rigs were not, but both are in our laboratory. Arm accuracy with each
 detector in the loop was not measured separately.
 
+The fused arm networks H9 and D4, built after the paper, are compared with
+Hydra and the tracer in [step 4](#4-choose-the-arm-model) and
+[`docs/fused-arm-models.md`](docs/fused-arm-models.md).
+
 ## Limitations
 
 - The detectors found about 92% of animals in laboratory images but about 67%
@@ -259,6 +308,10 @@ detector in the loop was not measured separately.
 - Lengths are in pixels. The pipeline provides no physical calibration.
 - The detectors run with Ultralytics, and their training data and class
   definitions limit how far they generalize.
+- The fused arm networks H9 and D4 were built after the paper and are not part
+  of it. Their score-hysteresis filter was tuned for H9 on video with 0.5 to 1 s
+  between frames, and its effect on accuracy was measured on pseudo-video made
+  from still crops, not on annotated video.
 
 ## Released models and data
 
@@ -280,6 +333,19 @@ validation, 553 test) with 57,055 arm polylines and 6,346 landmark points.
 Splits keep acquisition groups (`split_group_id`) together. Of the test crops,
 493 come from sources scored repeatedly during development; the other 60 come
 from two newer laboratory rigs, StarDome and StarTrack.
+
+Fused arm networks, built after the paper (Hugging Face folder `fused/`,
+GitHub release
+[`models-fused-20261212`](https://github.com/weertman/deepstarnoodles-inference/releases/tag/models-fused-20261212)):
+
+| File | Model | SHA-256 |
+| --- | --- | --- |
+| `fused/h9.pt` | H9: DINOv3 ConvNeXt-Base trunk with the YOLO26s neck; 18 maps and arm curves in one pass; keep threshold 0.31 and hysteresis settings | `f06d6c5ed6fa8363aec4ca473f6a17d7c377c0e782bcfceb9ca6a4067f947d05` |
+| `fused/d4.pt` | D4: YOLO26s trunk with H9's heads, distilled from H9; keep threshold 0.24 | `2057ee86ed7ed436de90f736f4805bf7fff9568373876fc4ca95ed66a2806081` |
+
+Both were trained with seed 20261120 on the training crops of the arm dataset;
+the weights are those of the training checkpoints, repackaged with their
+settings and provenance (see [`docs/fused-arm-models.md`](docs/fused-arm-models.md#checkpoints)).
 
 ### Earlier releases
 
@@ -307,6 +373,7 @@ their selection and test records are in [`config/locked/`](config/locked/) and
 | [`docs/`](docs/) | Representation API and earlier recipe documentation |
 | [`huggingface/`](huggingface/) | Model and dataset cards of the Hugging Face repositories |
 | [`backcast/`](backcast/README.md) | Annotating a long archive of 1 fps video on rented GPUs, then tracking and representations |
+| [`research/`](research/) | Archived code, ledgers and reports of the 2026 comparison with existing pose methods, which produced H9 and D4 (not runnable as is) |
 | [`paper/`](paper/README.md) | The methods paper: PDFs, LaTeX source and figure scripts |
 | [`tests/`](tests/) | Unit, integration, and optional local-artifact checks |
 | [`examples/`](examples/), [`benchmarks/`](benchmarks/) | Micro example data and scripts; benchmark and parity tools |
@@ -326,6 +393,7 @@ their selection and test records are in [`config/locked/`](config/locked/) and
 | Tracer training data | [`noodle_tracer_cache.py`](CORE/deepstarnoodles/noodle_tracer_cache.py): frozen dense/RGB caches and split contracts; [`noodle_tracer_data.py`](CORE/deepstarnoodles/noodle_tracer_data.py): teacher actions and rollout supervision |
 | Geometric baselines | [`decode.py`](CORE/deepstarnoodles/decode.py): field activation, peaks, and geometric decoding; [`decode_embed.py`](CORE/deepstarnoodles/decode_embed.py): embedding-aware decoding and trace filtering |
 | Video runtime | [`runtime.py`](CORE/deepstarnoodles/runtime.py): per-star tracker registry, coordinate conversion, JSON records, and overlays; [`fused_tracker.py`](CORE/deepstarnoodles/fused_tracker.py): arm association |
+| Fused arm networks | [`fused_arms/`](CORE/deepstarnoodles/fused_arms/): `net.py` (H9 and D4 architecture), `predictor.py` (`FusedArmPredictor`, checkpoint format), `hysteresis.py` (`ArmHysteresis`), `video.py` (the `--arm-model` switch); see [`docs/fused-arm-models.md`](docs/fused-arm-models.md) |
 | Evaluation | [`evaluate_decode.py`](CORE/deepstarnoodles/evaluate_decode.py): dense/geometric evaluation; [`evaluate_noodle_tracer.py`](CORE/deepstarnoodles/evaluate_noodle_tracer.py): tracer/baseline comparisons, bootstrap statistics, and validation locks; [`metrics.py`](CORE/deepstarnoodles/metrics.py): path metrics |
 | Data preparation and strata | [`build_ignore_masks.py`](CORE/deepstarnoodles/build_ignore_masks.py): ignore polygons for unannotated neighboring stars; [`annotation_strata.py`](CORE/deepstarnoodles/annotation_strata.py): annotation-derived evaluation strata |
 | Experimental temporal logic | [`temporal_quality.py`](CORE/deepstarnoodles/temporal_quality.py) and opt-in lifecycle modes in `fused_tracker.py`; the [tracking lock](config/temporal_tracking/locked.json) retains the legacy fused associator for released inference |
@@ -349,6 +417,7 @@ Run Python entry points with `--help` for their full arguments.
 | [`SCRIPTS/benchmark_inference.py`](SCRIPTS/benchmark_inference.py) | Synchronized stage timings and hardware/checkpoint provenance |
 | [`SCRIPTS/benchmark_cascade.py`](SCRIPTS/benchmark_cascade.py) | Throughput of the resident detector → crop → Hydra → tracer cascade on stills or one replayed stream |
 | [`SCRIPTS/validate_artifacts.py`](SCRIPTS/validate_artifacts.py) | Manifest-based presence and SHA-256 checks; standard library only |
+| [`SCRIPTS/export_fused_checkpoint.py`](SCRIPTS/export_fused_checkpoint.py) | Write a fused-arm training checkpoint in the released format, with its settings and provenance |
 | [`SCRIPTS/train_starseg.sh`](SCRIPTS/train_starseg.sh) | YOLO26-L segmentation training with the published detectors' recipe |
 | [`SCRIPTS/build_starseg_three_class.py`](SCRIPTS/build_starseg_three_class.py) | Convert an upstream multi-class YOLO dataset to the earlier three-class layout |
 | [`SCRIPTS/train_hydra.py`](SCRIPTS/train_hydra.py) / `python -m deepstarnoodles.train` | Train or fine-tune Hydra |
@@ -572,7 +641,8 @@ Both video commands use the serializers in
 | Single-star JSON | Top-level `video` and `frames`; each frame has `frame`, `detected`, `crop`, and `arms`. This format has no `schema_version` field. |
 | Multi-star JSON | Top-level `schema_version: 2`, `video`, `tracking`, and `frames`; each frame has `frame`, `detected`, and `stars`. Each star has `star_track_id`, `crop`, and `arms`. |
 | Crop record | `left`, `top`, `side`, `confidence`, and `bbox_xyxy`, in source-frame pixels except confidence |
-| Arm record | `track_id`, `polyline_crop`, `polyline_source`, and `identity` |
+| Arm record | `track_id`, `polyline_crop`, `polyline_source`, and `identity`; with a fused arm network also `score`, the network's keep probability |
+| Arm model | With `--arm-model h9` or `d4` only: top-level `arm_model` with the network name, checkpoint, keep threshold, duplicate-suppression radius, filter and filter settings |
 
 Frame numbers start at zero. Polylines are ordered **base to tip** with `(x, y)`
 points. `polyline_crop` is in resized model-crop pixels (512×512 by default),
@@ -725,6 +795,9 @@ the [MIT License](LICENSE). Third-party components retain their own terms; see
   Siméoni et al., “[DINOv3](https://arxiv.org/abs/2508.10104),” 2025.
 - StarSeg training and inference use Ultralytics software under AGPL-3.0.
   Distribution of a combined work may therefore create AGPL obligations.
+- The fused arm networks contain YOLO26s layers initialised from Ultralytics
+  weights (AGPL-3.0), and H9's trunk derives from DINOv3 weights (DINOv3
+  License); see [`NOTICE`](NOTICE).
 - The gated imagery datasets are licensed CC-BY-4.0. Access is recorded
   because *Pycnopodia helianthoides* is a listed species.
 

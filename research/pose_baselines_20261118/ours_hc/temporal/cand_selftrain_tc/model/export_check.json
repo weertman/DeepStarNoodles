@@ -1,0 +1,39 @@
+{
+ "end_to_end_val": {
+  "8": {
+   "p": 0.8987,
+   "r": 0.7559,
+   "f1": 0.8211
+  },
+  "4": {
+   "p": 0.6951,
+   "r": 0.5847,
+   "f1": 0.6351
+  }
+ },
+ "arms_per_crop": 8.447698744769875,
+ "cached_path_val": {
+  "8": {
+   "p": 0.8992,
+   "r": 0.754,
+   "f1": 0.8202
+  },
+  "4": {
+   "p": 0.6957,
+   "r": 0.5834,
+   "f1": 0.6346
+  },
+  "arms_per_crop": 8.423
+ },
+ "config": {
+  "ckpt": "$CAMPAIGN/ours_hc/temporal/cand_selftrain_tc/model/h9_selftrain_tc.pt",
+  "tau": 0.2918,
+  "nms": 5.0,
+  "npts": 100,
+  "amp": "bf16",
+  "channels_last": true,
+  "ktip": 16,
+  "cuda_graph": true,
+  "graph_max_batch": 4
+ }
+}

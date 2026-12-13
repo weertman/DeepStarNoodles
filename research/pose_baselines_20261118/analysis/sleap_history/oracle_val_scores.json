@@ -1,0 +1,54 @@
+{
+ "ci_with_gt_centroids": {
+  "node_thr_0.05": {
+   "tp": 2637,
+   "fp": 2164,
+   "fn": 2164,
+   "precision": 0.5493,
+   "recall": 0.5493,
+   "f1": 0.5493,
+   "chamfer_median_px": 4.909
+  },
+  "node_thr_0.1": {
+   "tp": 2625,
+   "fp": 2172,
+   "fn": 2176,
+   "precision": 0.5472,
+   "recall": 0.5468,
+   "f1": 0.547,
+   "chamfer_median_px": 4.883
+  },
+  "node_thr_0.2": {
+   "tp": 2062,
+   "fp": 2194,
+   "fn": 2739,
+   "precision": 0.4845,
+   "recall": 0.4295,
+   "f1": 0.4553,
+   "chamfer_median_px": 4.294
+  }
+ },
+ "centroid_anchor_detection": {
+  "thr_0.05": {
+   "anchors_pred": 3696,
+   "anchors_gt": 4801,
+   "R@10": 0.3526,
+   "R@20": 0.5457,
+   "P@10": 0.4581
+  },
+  "thr_0.1": {
+   "anchors_pred": 3555,
+   "anchors_gt": 4801,
+   "R@10": 0.3543,
+   "R@20": 0.5455,
+   "P@10": 0.4785
+  },
+  "thr_0.2": {
+   "anchors_pred": 3350,
+   "anchors_gt": 4801,
+   "R@10": 0.3531,
+   "R@20": 0.5418,
+   "P@10": 0.506
+  }
+ }
+}

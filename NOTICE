@@ -1,8 +1,8 @@
 DeepStarNoodles
 Copyright (c) 2026 Weertman
 
-First-party code in CORE/, SCRIPTS/, and tests/ is licensed under the MIT
-License. See LICENSE.
+First-party code in CORE/, SCRIPTS/, research/, and tests/ is licensed under
+the MIT License. See LICENSE.
 
 This repository also redistributes third-party materials under their own
 terms. The MIT grant does not apply to those materials.
@@ -28,3 +28,21 @@ Noodle Tracer RGB encoder
 -------------------------
 The Noodle Tracer RGB encoder uses torchvision's MobileNetV3-Small with
 ImageNet-pretrained weights (MobileNet_V3_Small_Weights.DEFAULT).
+
+Fused arm networks (h9.pt, d4.pt)
+---------------------------------
+The fused arm networks released as fused/h9.pt and fused/d4.pt (GitHub
+release models-fused-20261212 of weertman/deepstarnoodles-inference; folder
+fused/ of the Hugging Face repository weertman/deepstarnoodles) contain
+weights derived from third-party models. The MIT grant covers our own
+contribution and does not relicense these components.
+
+- H9's ConvNeXt-Base trunk was initialised from hydra.pt, whose backbone was
+  fine-tuned from Meta's DINOv3 weights. H9 is therefore a derivative of DINO
+  Materials and is distributed under the DINOv3 License
+  (external/dinov3/LICENSE.md).
+- Both networks contain YOLO26s layers initialised from Ultralytics'
+  YOLO26s-pose weights, and CORE/deepstarnoodles/fused_arms/net.py builds
+  those layers with the ultralytics package. Both are licensed under
+  AGPL-3.0; distributing these weights, or a work combining them, may create
+  AGPL obligations.

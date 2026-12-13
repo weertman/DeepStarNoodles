@@ -1,0 +1,19 @@
+{
+ "crops": 478,
+ "load_s": 13.73,
+ "by_batch": {
+  "1": {
+   "crops_per_s": 0.9,
+   "latency_ms_p50": 1105.5,
+   "latency_ms_p90": 1194.18
+  },
+  "8": {
+   "crops_per_s": 1.07
+  },
+  "32": {
+   "crops_per_s": 1.01
+  }
+ },
+ "gpu": "NVIDIA A40",
+ "note": "Preliminary, on pose-c's A40 shared with dlc: 3 dlc trainings (~17 GB) ran throughout and GPU utilisation was 100 % at every 30 s sample (final/gpu_during_bench.log; the classical method's benchmark also ran part of the time). Speeds are therefore a lower bound; time again on a dedicated GPU."
+}

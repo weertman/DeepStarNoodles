@@ -1,0 +1,46 @@
+{
+ "hydras/seed0_epoch120.pt": {
+  "sha256": "65bbf5d56b2308662c553ea1a230a833c783a771fcc508d353ebd995fe1438ed",
+  "source": "$DSN_REPO/RUNS/noodle_final_20261026/inputs_node1_seed2_continuation_v1/results/stages/hydra_seed0/attempt_001/hydra/full10ch_20261027_043252/epoch_120.pt"
+ },
+ "hydras/seed0_published.pt": {
+  "sha256": "aa056f933c1a0994fb299203aa20423c5208637d2eb4ede7e942abcc3aa91d7c",
+  "source": "$DSN_REPO/MODELS/hydra.pt"
+ },
+ "hydras/seed1_final.pt": {
+  "sha256": "e6de6948d03aa1f76e49c879cda23a15b664bb5d452eb6dc4ad7c5c7a9587975",
+  "source": "$DSN_REPO/RUNS/noodle_final_20261026/inputs_consumers_seed1_prepare_v1/results/stages/hydra_seed1/attempt_001/hydra/full10ch_20261028_122247/last.pt"
+ },
+ "hydras/seed2_final.pt": {
+  "sha256": "3628009e11eb72ae1962207d9f5cbbd7083b5558a5fa2a3c6fac7ec5abbaefa4",
+  "source": "$DSN_REPO/RUNS/noodle_final_20261026/inputs_seed2_cloud_timing_v1/parent_provenance/seed2/hydra_last.pt"
+ },
+ "tracer.pt": {
+  "sha256": "e6c1506067fc5864ab1d0d648dec2f7932632017d952753cb68f80fed2c4812f",
+  "source": "$DSN_REPO/MODELS/tracer.pt"
+ },
+ "heads/H2_g3132_nohid_flip.pt": {
+  "sha256": "d1d438f02b0a08e769cacb464ec245943ed491d767d4b2a962b6258980480d82",
+  "source": "stage2/B_heads/runs/H2_g3132_nohid_flip/heads.pt"
+ },
+ "heads/H2s1_g3132_nohid_flip.pt": {
+  "sha256": "817096afba9e752f989d70f1d91e25bc6bc4eecc411299fe0bcfa2d5fd50737c",
+  "source": "stage2/B_heads/runs/H2s1_g3132_nohid_flip/heads.pt"
+ },
+ "heads/H3_g3132_nohid_flip_uniq.pt": {
+  "sha256": "a61b4a79966d24fa92926f0f5523f9152c3af3b9498e8b64532519f2c626d1e2",
+  "source": "stage2/B_heads/runs/H3_g3132_nohid_flip_uniq/heads.pt"
+ },
+ "heads/H6_g3132tta32_nohid_flip.pt": {
+  "sha256": "874137b13942abbdcb84db01640cae9d221b730729b97f3393b6c4934411abf0",
+  "source": "stage2/B_heads/runs/H6_g3132tta32_nohid_flip/heads.pt"
+ },
+ "models.pkl": {
+  "sha256": "da0ae68e30f98773847b08e8c92e9f2e64cb5383359b2542b999e5fbe224718d",
+  "source": "stage2/integ/runs/V_D_ens4e120_tta8/models.pkl (== D_hydra/runs/pubtracer_ens4e120_tta8/models.pkl; refit on train1000 ens4e120_tta8 maps)"
+ },
+ "models_published_tta8.pkl": {
+  "sha256": "c94c45b776844511662dbb292a08221191a53a44809181b53bb1d57f355b8098",
+  "source": "stage2/D_hydra/runs/pubtracer_tta8/models.pkl (refit on train1000 published-Hydra D4 maps)"
+ }
+}

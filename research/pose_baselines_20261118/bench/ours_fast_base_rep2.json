@@ -1,0 +1,43 @@
+{
+ "crops": 478,
+ "load_s": 22.27,
+ "by_batch": {
+  "1": {
+   "crops_per_s": 57.18,
+   "latency_ms_p50": 16.93,
+   "latency_ms_p90": 20.28
+  },
+  "4": {
+   "crops_per_s": 56.9
+  },
+  "8": {
+   "crops_per_s": 57.45
+  },
+  "16": {
+   "crops_per_s": 57.59
+  },
+  "32": {
+   "crops_per_s": 56.96
+  }
+ },
+ "gpu": "NVIDIA RTX A5000",
+ "wall_s": 69.3,
+ "torch_version": "2.8.0+cu128",
+ "torch_peak_alloc_mb": 349.4,
+ "torch_peak_reserved_mb_last_phase": 628.0,
+ "torch_peak_alloc_mb_by_batch": {
+  "warmup+1": 349.4,
+  "4": 275.7,
+  "8": 275.7,
+  "16": 275.7,
+  "32": 275.7
+ },
+ "config_name": "ours_fast_base",
+ "repeat": 2,
+ "config_path": "/workspace/pb/bench/ours_fast/ours_fast_pod.json",
+ "predictor": "/workspace/pb/bench/ours_fast/ours_fast_predictor.py",
+ "exit_code": 0,
+ "smi_peak_mem_used_mib": 995.0,
+ "smi_samples": 357,
+ "gpu_before": "== 2026-11-19T23:40:48+00:00 ours_fast_base__r2\nThu Nov 19 23:40:48 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 595.112.07             Driver Version: 595.112.07     CUDA Version: 13.2     |\n+-----------------------------------------+------------------------+----------------------+\n| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  NVIDIA RTX A5000               On  |   00000000:D1:00.0 Off |                  Off |\n| 30%   50C    P2            115W /  230W |       1MiB /  24564MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n\n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|  No running processes found                                                             |\n+-----------------------------------------------------------------------------------------+\n-- compute apps:\n-- other python/bench processes:\n-- loadavg: 7.53 12.94 16.93 11/4335 89252\n"
+}

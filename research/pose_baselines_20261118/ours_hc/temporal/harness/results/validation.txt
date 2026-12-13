@@ -1,0 +1,104 @@
+0. BASELINE (raw per-frame models). pseudo: 160 seq x 32 frames; * = CI of (method - h9) excludes 0
+   method      F1@8    F1@4   F1@8rest F1@8move |dn|    ev/100  spl+mrg detflk dupblk tipjit idswL
+   h9         0.8210 0.6359  0.8398  0.8007  0.530    9.01    3.48   5.84   0.94   1.67   0.77
+   d4         0.8072 0.6068* 0.8219  0.7916  0.562    9.11    3.99   5.16   1.56*  1.67   0.98
+   yolo_pose  0.7877*0.5954* 0.8124  0.7618  0.595   10.31    4.82   6.31   1.44*  1.94*  0.87
+   clips |dn| / events per 100 arm-frames (mean count):
+   h9         flip_i2 0.223/15.88 (6.7); sleepy_t04A 0.553/6.47 (10.5); flip_i3_R1W1 0.270/18.53 (6.8); flip_i9_R3W1 0.327/11.34 (7.6); sleepy_t04B 0.720/14.19 (7.9); sleepy_t06C 0.653/13.67 (7.7)
+   d4         flip_i2 0.497*/23.38* (7.0); sleepy_t04A 0.444*/4.56* (11.6); flip_i3_R1W1 0.591*/23.83* (7.5); flip_i9_R3W1 0.415/13.31* (7.6); sleepy_t04B 0.708/12.66 (8.1); sleepy_t06C 0.709/15.22 (8.2)
+   yolo_pose  flip_i2 0.414*/17.77 (7.0); sleepy_t04A 0.499/4.87* (11.9); flip_i3_R1W1 0.522*/21.92* (7.3); flip_i9_R3W1 0.377/12.35* (7.8); sleepy_t04B 0.701/14.99 (7.0); sleepy_t06C 0.600/12.53 (7.8)
+1. renderer: clean re-render vs val PNG, grey-level MAE median 0.20 p90 0.37 max 1.07 (0-255)
+   F1 @8 / @4          full val (478)  same 160 val crops  clean re-render  frame 0 (nuisance)  all 5120 frames
+   h9         0.8217/0.6375  0.8199/0.6333  0.8196/0.6324  0.8193/0.6376  0.8210/0.6359
+   d4         0.8105/0.6218  0.8114/0.6281  0.8076/0.6287  0.8066/0.6224  0.8072/0.6068
+   yolo_pose  0.7998/0.5967  0.7983/0.6128  nan/nan  0.7977/0.6196  0.7877/0.5954
+2. instability of the raw models: pseudo-video (exact known-transform linking) vs real clips (ICP linking)
+   set                               count_absdiff    events    appear    vanish     split     merge      jump   dup/100  dupblink  count
+   h9        pseudo all                      0.530     9.006     1.959     1.971     1.723     1.759     1.594      1.29      0.94  (n/a)
+   h9        pseudo rest                     0.482     7.747     1.613     1.618     1.581     1.613     1.322      1.40      0.87  (n/a)
+   h9        pseudo move                     0.581    10.406     2.343     2.363     1.881     1.922     1.897      1.18      1.03  (n/a)
+   h9        pseudo rest_arms_3-7            0.515    13.886     3.078     3.201     2.413     2.462     2.733      4.47      1.97  (n/a)
+   h9        pseudo rest_arms_8-12           0.515     8.968     2.166     2.079     1.709     1.720     1.295      1.13      0.88  (n/a)
+   h9        pseudo rest_arms_13+            0.370     3.589     0.345     0.391     1.058     1.104     0.690      0.26      0.32  (n/a)
+   h9        pseudo move_arms_3-7            0.601    14.753     3.576     3.493     2.738     2.822     2.123      2.05      1.62  (n/a)
+   h9        pseudo move_arms_8-12           0.587    12.669     2.418     2.466     2.563     2.611     2.611      1.54      1.29  (n/a)
+   h9        pseudo move_arms_13+            0.545     6.050     1.703     1.741     0.775     0.788     1.042      0.28      0.38  (n/a)
+   h9        pseudo family_sleepy_stars      0.375     4.929     1.114     1.058     0.891     0.947     0.919      0.40      0.51  (n/a)
+   h9        clip   flip_i2                  0.223    15.882     2.092     2.282     0.095     0.000    11.412                       6.70
+   h9        clip   sleepy_t04A              0.553     6.465     1.125     1.109     1.854     1.917     0.460                      10.54
+   h9        clip   flip_i3_R1W1             0.270    18.527     2.409     2.409     0.371     0.463    12.876                       6.79
+   h9        clip   flip_i9_R3W1             0.327    11.341     1.904     1.738     0.662     0.662     6.374                       7.59
+   h9        clip   sleepy_t04B              0.720    14.185     0.000     0.021     4.939     4.897     4.329                       7.94
+   h9        clip   sleepy_t06C              0.653    13.667     0.131     0.175     4.702     4.702     3.958                       7.66
+   d4        pseudo all                      0.562     9.114     1.681     1.708     1.993     1.997     1.735      2.13      1.56  (n/a)
+   d4        pseudo rest                     0.450     6.791     1.365     1.383     1.448     1.444     1.152      2.04      1.15  (n/a)
+   d4        pseudo move                     0.679    11.609     2.020     2.058     2.578     2.592     2.362      2.22      1.99  (n/a)
+   d4        pseudo rest_arms_3-7            0.496    11.791     3.065     2.917     2.200     2.324     1.285      5.74      2.50  (n/a)
+   d4        pseudo rest_arms_8-12           0.475     7.517     1.530     1.621     1.611     1.601     1.155      2.02      1.31  (n/a)
+   d4        pseudo rest_arms_13+            0.343     3.751     0.422     0.433     0.932     0.877     1.088      0.30      0.32  (n/a)
+   d4        pseudo move_arms_3-7            0.950    22.470     4.822     5.083     4.608     4.299     3.658      4.22      4.03  (n/a)
+   d4        pseudo move_arms_8-12           0.606    12.062     1.698     1.798     2.885     2.985     2.696      2.65      1.99  (n/a)
+   d4        pseudo move_arms_13+            0.500     5.472     0.924     0.776     1.183     1.269     1.319      0.62      0.92  (n/a)
+   d4        pseudo family_sleepy_stars      0.317     3.748     0.594     0.724     0.956     0.827     0.646      1.38      0.96  (n/a)
+   d4        clip   flip_i2                  0.497    23.379     2.009     2.100     2.374     2.100    14.795                       6.98
+   d4        clip   sleepy_t04A              0.444     4.560     0.272     0.272     1.835     1.864     0.315                      11.64
+   d4        clip   flip_i3_R1W1             0.591    23.833     2.583     2.083     1.917     2.417    14.833                       7.55
+   d4        clip   flip_i9_R3W1             0.415    13.306     1.983     2.066     1.157     1.074     7.025                       7.61
+   d4        clip   sleepy_t04B              0.708    12.658     0.083     0.083     4.592     4.550     3.351                       8.07
+   d4        clip   sleepy_t06C              0.709    15.216     0.284     0.305     4.693     4.693     5.241                       8.24
+   yolo_pose pseudo all                      0.595    10.305     1.764     1.734     2.391     2.430     1.986      1.54      1.44  (n/a)
+   yolo_pose pseudo rest                     0.435     7.434     1.100     1.113     1.827     1.795     1.599      1.28      0.98  (n/a)
+   yolo_pose pseudo move                     0.763    13.321     2.463     2.386     2.983     3.098     2.391      1.82      1.91  (n/a)
+   yolo_pose pseudo rest_arms_3-7            0.363     9.089     1.904     1.904     2.006     1.904     1.371      2.29      1.66  (n/a)
+   yolo_pose pseudo rest_arms_8-12           0.458     8.412     1.141     1.226     2.198     2.135     1.712      1.45      1.03  (n/a)
+   yolo_pose pseudo rest_arms_13+            0.479     5.601     0.686     0.628     1.336     1.371     1.580      0.57      0.60  (n/a)
+   yolo_pose pseudo move_arms_3-7            0.724    15.801     2.610     2.490     3.974     4.190     2.538      4.09      3.18  (n/a)
+   yolo_pose pseudo move_arms_8-12           0.822    16.456     2.803     2.814     3.831     3.843     3.165      1.92      2.25  (n/a)
+   yolo_pose pseudo move_arms_13+            0.688     8.515     2.006     1.854     1.514     1.690     1.451      0.50      0.81  (n/a)
+   yolo_pose pseudo family_sleepy_stars      0.455     6.824     0.886     0.938     1.485     1.511     2.005      1.24      0.96  (n/a)
+   yolo_pose clip   flip_i2                  0.414    17.774     1.924     1.924     1.374     1.283    11.269                       6.96
+   yolo_pose clip   sleepy_t04A              0.499     4.875     0.518     0.518     1.737     1.779     0.322                      11.91
+   yolo_pose clip   flip_i3_R1W1             0.522    21.925     1.726     2.072     2.762     2.503    12.861                       7.29
+   yolo_pose clip   flip_i9_R3W1             0.377    12.349     1.211     1.211     1.695     1.533     6.699                       7.79
+   yolo_pose clip   sleepy_t04B              0.701    14.991     0.878     0.830     4.815     4.862     3.605                       7.04
+   yolo_pose clip   sleepy_t06C              0.600    12.535     0.214     0.214     4.228     4.271     3.609                       7.84
+3. strength sensitivity, rest regime only (82 sequences each; k = photometric nuisance multiplier)
+   h9        k=0    F1@8 0.8426 F1@4 0.6622 count_absdiff 0.343 events 4.647 appear 1.095 vanish 1.063 split 1.068 merge 1.077 jump 0.344 dupblink 0.89
+   h9        k=0.5  F1@8 0.8415 F1@4 0.6648 count_absdiff 0.437 events 6.426 appear 1.490 vanish 1.477 split 1.300 merge 1.323 jump 0.835 dupblink 0.89
+   h9        k=1    F1@8 0.8398 F1@4 0.6651 count_absdiff 0.482 events 7.747 appear 1.613 vanish 1.618 split 1.581 merge 1.613 jump 1.322 dupblink 0.87
+   h9        k=2    F1@8 0.8384 F1@4 0.6621 count_absdiff 0.530 events 8.550 appear 1.708 vanish 1.731 split 1.745 merge 1.690 jump 1.676 dupblink 1.04
+   d4        k=1    F1@8 0.8219 F1@4 0.6441 count_absdiff 0.450 events 6.791 appear 1.365 vanish 1.383 split 1.448 merge 1.444 jump 1.152 dupblink 1.15
+   yolo_pose k=1    F1@8 0.8124 F1@4 0.6492 count_absdiff 0.435 events 7.434 appear 1.100 vanish 1.113 split 1.827 merge 1.795 jump 1.599 dupblink 0.98
+4. stability ranking of the base models (lower |dn| and events/100 = steadier)
+   count_absdiff  clip_flip_i2                 h9 0.223 < yolo_pose 0.414 < d4 0.497
+   count_absdiff  clip_flip_i3_R1W1            h9 0.270 < yolo_pose 0.522 < d4 0.591
+   count_absdiff  clip_flip_i9_R3W1            h9 0.327 < yolo_pose 0.377 < d4 0.415
+   count_absdiff  clip_sleepy_t04A             d4 0.444 < yolo_pose 0.499 < h9 0.553
+   count_absdiff  clip_sleepy_t04B             yolo_pose 0.701 < d4 0.708 < h9 0.720
+   count_absdiff  clip_sleepy_t06C             yolo_pose 0.600 < h9 0.653 < d4 0.709
+   count_absdiff  pseudo_all                   h9 0.530 < d4 0.562 < yolo_pose 0.595
+   count_absdiff  pseudo_family_sleepy_stars   d4 0.317 < h9 0.375 < yolo_pose 0.455
+   count_absdiff  pseudo_move                  h9 0.581 < d4 0.679 < yolo_pose 0.763
+   count_absdiff  pseudo_move_arms_13+         d4 0.500 < h9 0.545 < yolo_pose 0.688
+   count_absdiff  pseudo_move_arms_3-7         h9 0.601 < yolo_pose 0.724 < d4 0.950
+   count_absdiff  pseudo_move_arms_8-12        h9 0.587 < d4 0.606 < yolo_pose 0.822
+   count_absdiff  pseudo_rest                  yolo_pose 0.435 < d4 0.450 < h9 0.482
+   count_absdiff  pseudo_rest_arms_13+         d4 0.343 < h9 0.370 < yolo_pose 0.479
+   count_absdiff  pseudo_rest_arms_3-7         yolo_pose 0.363 < d4 0.496 < h9 0.515
+   count_absdiff  pseudo_rest_arms_8-12        yolo_pose 0.458 < d4 0.475 < h9 0.515
+   events_per100  clip_flip_i2                 h9 15.882 < yolo_pose 17.774 < d4 23.379
+   events_per100  clip_flip_i3_R1W1            h9 18.527 < yolo_pose 21.925 < d4 23.833
+   events_per100  clip_flip_i9_R3W1            h9 11.341 < yolo_pose 12.349 < d4 13.306
+   events_per100  clip_sleepy_t04A             d4 4.560 < yolo_pose 4.875 < h9 6.465
+   events_per100  clip_sleepy_t04B             d4 12.658 < h9 14.185 < yolo_pose 14.991
+   events_per100  clip_sleepy_t06C             yolo_pose 12.535 < h9 13.667 < d4 15.216
+   events_per100  pseudo_all                   h9 9.006 < d4 9.114 < yolo_pose 10.305
+   events_per100  pseudo_family_sleepy_stars   d4 3.748 < h9 4.929 < yolo_pose 6.824
+   events_per100  pseudo_move                  h9 10.406 < d4 11.609 < yolo_pose 13.321
+   events_per100  pseudo_move_arms_13+         d4 5.472 < h9 6.050 < yolo_pose 8.515
+   events_per100  pseudo_move_arms_3-7         h9 14.753 < yolo_pose 15.801 < d4 22.470
+   events_per100  pseudo_move_arms_8-12        d4 12.062 < h9 12.669 < yolo_pose 16.456
+   events_per100  pseudo_rest                  d4 6.791 < yolo_pose 7.434 < h9 7.747
+   events_per100  pseudo_rest_arms_13+         h9 3.589 < d4 3.751 < yolo_pose 5.601
+   events_per100  pseudo_rest_arms_3-7         yolo_pose 9.089 < d4 11.791 < h9 13.886
+   events_per100  pseudo_rest_arms_8-12        d4 7.517 < yolo_pose 8.412 < h9 8.968

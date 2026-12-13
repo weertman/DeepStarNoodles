@@ -1,0 +1,1 @@
+{"model_paths": ["/workspace/pb/methods/sleap/snap/r2_centip_late", "/workspace/pb/methods/sleap/snap/r2_citip_late"], "batch_size": 2, "peak_threshold": [0.1, 0.05], "min_score": 0.2, "dedup_px": 8, "min_nodes": 3}

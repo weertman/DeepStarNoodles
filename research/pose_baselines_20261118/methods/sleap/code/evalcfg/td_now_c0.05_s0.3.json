@@ -1,0 +1,1 @@
+{"model_paths": ["/workspace/pb/methods/sleap/snap/td_centroid_k8_v1_now", "/workspace/pb/methods/sleap/snap/td_ci_k8_v1_now"], "peak_threshold": [0.05, 0.1], "dedup_px": 10, "min_score": 0.3}

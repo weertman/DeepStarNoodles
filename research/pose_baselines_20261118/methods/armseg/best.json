@@ -1,0 +1,165 @@
+{
+ "exp_id": "X1_harness",
+ "val": {
+  "precision": 0.8581,
+  "recall": 0.7442,
+  "f1": 0.7971,
+  "group_macro_f1": 0.7125,
+  "f1_by_arm_count": {
+   "13+": 0.9172,
+   "3-7": 0.6397,
+   "8-12": 0.7586
+  },
+  "chamfer_median_px": 2.746
+ },
+ "checkpoint": [
+  "/workspace/pb/methods/armseg/runs/e007/weights/final16.pt",
+  "/workspace/pb/methods/armseg/runs/e010/weights/final14.pt"
+ ],
+ "predictor": "code/predictor.py",
+ "config_file": "code/cfg_X1.json",
+ "config": {
+  "weights": "/workspace/pb/methods/armseg/runs/e007/weights/final16.pt",
+  "imgsz": 768,
+  "conf": 0.175,
+  "mask_nms": 0.3,
+  "nms_mode": "iou",
+  "extend": 0.0,
+  "iou": 0.9,
+  "retina": true,
+  "tta": 0,
+  "far_ratio": 3.0,
+  "far_abs": 10.0,
+  "cl_nms": 0.0,
+  "mask_thr": 0.5,
+  "box_pad": 0.0,
+  "max_det": 300,
+  "members": [
+   {
+    "weights": "/workspace/pb/methods/armseg/runs/e007/weights/final16.pt",
+    "imgsz": 768,
+    "flip": "none"
+   },
+   {
+    "weights": "/workspace/pb/methods/armseg/runs/e007/weights/final16.pt",
+    "imgsz": 768,
+    "flip": "h"
+   },
+   {
+    "weights": "/workspace/pb/methods/armseg/runs/e007/weights/final16.pt",
+    "imgsz": 768,
+    "flip": "v"
+   },
+   {
+    "weights": "/workspace/pb/methods/armseg/runs/e007/weights/final16.pt",
+    "imgsz": 768,
+    "flip": "hv"
+   },
+   {
+    "weights": "/workspace/pb/methods/armseg/runs/e010/weights/final14.pt",
+    "imgsz": 512,
+    "flip": "none"
+   },
+   {
+    "weights": "/workspace/pb/methods/armseg/runs/e010/weights/final14.pt",
+    "imgsz": 512,
+    "flip": "h"
+   },
+   {
+    "weights": "/workspace/pb/methods/armseg/runs/e010/weights/final14.pt",
+    "imgsz": 512,
+    "flip": "v"
+   },
+   {
+    "weights": "/workspace/pb/methods/armseg/runs/e010/weights/final14.pt",
+    "imgsz": 512,
+    "flip": "hv"
+   },
+   {
+    "weights": "/workspace/pb/methods/armseg/runs/e007/weights/final16.pt",
+    "imgsz": 640,
+    "flip": "none"
+   },
+   {
+    "weights": "/workspace/pb/methods/armseg/runs/e007/weights/final16.pt",
+    "imgsz": 640,
+    "flip": "h"
+   },
+   {
+    "weights": "/workspace/pb/methods/armseg/runs/e007/weights/final16.pt",
+    "imgsz": 640,
+    "flip": "v"
+   },
+   {
+    "weights": "/workspace/pb/methods/armseg/runs/e007/weights/final16.pt",
+    "imgsz": 640,
+    "flip": "hv"
+   },
+   {
+    "weights": "/workspace/pb/methods/armseg/runs/e010/weights/final14.pt",
+    "imgsz": 640,
+    "flip": "none"
+   },
+   {
+    "weights": "/workspace/pb/methods/armseg/runs/e010/weights/final14.pt",
+    "imgsz": 640,
+    "flip": "h"
+   },
+   {
+    "weights": "/workspace/pb/methods/armseg/runs/e010/weights/final14.pt",
+    "imgsz": 640,
+    "flip": "v"
+   },
+   {
+    "weights": "/workspace/pb/methods/armseg/runs/e010/weights/final14.pt",
+    "imgsz": 640,
+    "flip": "hv"
+   }
+  ],
+  "fuse": "vote",
+  "fmask": "avg",
+  "mconf": 0.12,
+  "fuse_cpu": true
+ },
+ "best_single_model": {
+  "exp_id": "e007_final16",
+  "f1": 0.782,
+  "weights": "/workspace/pb/methods/armseg/runs/e007/weights/final16.pt",
+  "config": "code/best_config.json with weights -> e007 final16"
+ },
+ "reproduce": "e003: convert.py --out datasets/rel13_t05 --k 0.13 --taper 0.5 --hw-max 30; train.py --exp e003 --model yolo26s-seg.pt --imgsz 768 --epochs 50 --batch 10 (resumed after epoch 25 with resume.py --epochs 36) -> final_ep36.pt. e007: train.py --exp e007 --model runs/e003/weights/final_ep36.pt --imgsz 768 --epochs 16 --batch 10 mosaic=0 close_mosaic=0 optimizer=AdamW lr0=0.0005 lrf=0.05 warmup_epochs=0 -> final16.pt. e006: train.py --exp e006 --model yolo26l-seg.pt --imgsz 512 --epochs 30 --batch 16 mosaic=0 -> final30.pt. e010: train.py --exp e010 --model runs/e006/weights/final30.pt --imgsz 512 --epochs 14 --batch 16 mosaic=0 close_mosaic=0 optimizer=AdamW lr0=0.0005 lrf=0.05 warmup_epochs=0 degrees=180 -> final14.pt. Predict: venv python harness/run_predictor.py --predictor code/predictor.py --config code/cfg_ens7_10_tta4.json e012: train.py --exp e012 --model runs/e007/weights/final16.pt --imgsz 768 --epochs 12 --batch 10 --workers 6 mosaic=0 close_mosaic=0 optimizer=AdamW lr0=0.0005 lrf=0.05 warmup_epochs=0 degrees=180 -> final12.pt. 16-member: --config code/cfg_ens4x4_tta4.json | Round 6 best (X1): two lineages e007 (s@768) and e010 (l@512), each run at its training size and at 640, 4 flips each = 16 members: venv/bin/python harness/run_predictor.py --predictor code/predictor.py --config code/cfg_X1.json --batch 4",
+ "cheaper_alternative": {
+  "exp_id": "ens_e007e010_tta4_harness",
+  "f1": 0.7924,
+  "config_file": "code/cfg_ens7_10_tta4.json"
+ },
+ "previous_best": {
+  "exp_id": "ens_e006e007e010e012_tta4_harness",
+  "config_file": "code/cfg_ens4x4_tta4.json",
+  "f1": 0.7942
+ },
+ "notes": "Round 6: X1 = two lineages (e007 s@768 fine-tune, e010 l@512 rotation fine-tune) x two scales (training size and 640) x 4 flips. Third lineage e011 (m@640) did not help. fuse_cpu true in cfg only to fit a 2.2 GB GPU share during training. Round 7: unchanged; X1 + e013 (fourth lineage) 0.7975 (noise, not adopted); learned rescoring of vote clusters 0.795-0.796 (below).",
+ "frozen": {
+  "dir": "final/",
+  "pod_dir": "/workspace/pb/methods/armseg/final/",
+  "predictor": "final/predictor.py",
+  "config": "final/config.json",
+  "weights": [
+   "final/weights/e007_final16.pt",
+   "final/weights/e010_final14.pt"
+  ],
+  "val": {
+   "precision": 0.8576,
+   "recall": 0.744,
+   "f1": 0.7968,
+   "group_macro_f1": 0.7127,
+   "f1_by_arm_count": {
+    "13+": 0.9166,
+    "3-7": 0.6409,
+    "8-12": 0.7579
+   },
+   "chamfer_median_px": 2.745
+  },
+  "notes": "frozen 2026-11-18; batched flips + GPU fusion; 0.0003 below the dev run"
+ }
+}

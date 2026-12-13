@@ -1,0 +1,206 @@
+# Config schema version. Do not edit manually.
+config_version: 0
+model:
+  backbone:
+    type: HRNet
+    model_name: hrnet_w32
+    freeze_bn_stats: false
+    freeze_bn_weights: false
+    interpolate_branches: true
+    increased_channel_count: false
+  heads:
+    bodypart:
+      type: DEKRHead
+      weight_init: dekr
+      target_generator:
+        type: DEKRGenerator
+        num_joints: 8
+        pos_dist_thresh: 9
+        bg_weight: 0.1
+      criterion:
+        heatmap:
+          type: DEKRHeatmapLoss
+          weight: 1
+        offset:
+          type: DEKROffsetLoss
+          weight: 0.03
+      predictor:
+        type: DEKRPredictor
+        apply_sigmoid: false
+        use_heatmap: false
+        clip_scores: true
+        num_animals: 28
+        keypoint_score_type: combined
+        max_absorb_distance: 75
+        nms_threshold: 0.05
+        apply_pose_nms: true
+      heatmap_config:
+        channels:
+        - 480
+        - 32
+        - 9
+        num_blocks: 1
+        dilation_rate: 1
+        final_conv_kernel: 1
+      offset_config:
+        channels:
+        - 480
+        - 120
+        - 8
+        num_offset_per_kpt: 15
+        num_blocks: 2
+        dilation_rate: 1
+        final_conv_kernel: 1
+  backbone_output_channels: 480
+  neck:
+  pose_model:
+net_type: dekr_w32
+method: bu
+device: auto
+metadata:
+  project_path: /workspace/pb/methods/dlc/runs/projK8
+  pose_config_path: /workspace/pb/methods/dlc/runs/projK8/dlc-models-pytorch/iteration-0/armsNov18-trainset89shuffle15/train/pytorch_config.yaml
+  bodyparts:
+  - p0
+  - p1
+  - p2
+  - p3
+  - p4
+  - p5
+  - p6
+  - p7
+  unique_bodyparts: []
+  individuals:
+  - arm00
+  - arm01
+  - arm02
+  - arm03
+  - arm04
+  - arm05
+  - arm06
+  - arm07
+  - arm08
+  - arm09
+  - arm10
+  - arm11
+  - arm12
+  - arm13
+  - arm14
+  - arm15
+  - arm16
+  - arm17
+  - arm18
+  - arm19
+  - arm20
+  - arm21
+  - arm22
+  - arm23
+  - arm24
+  - arm25
+  - arm26
+  - arm27
+  with_identity: false
+data:
+  bbox_margin: 20
+  colormode: RGB
+  gen_sampling:
+  inference:
+    resize:
+    longest_max_size:
+    hflip:
+    affine:
+    random_bbox_transform:
+    crop_sampling:
+    hist_eq: false
+    motion_blur: false
+    covering:
+    elastic_transform:
+    grayscale:
+    gaussian_noise:
+    auto_padding:
+      pad_width_divisor: 32
+      pad_height_divisor: 32
+    normalize_images: true
+    scale_to_unit_range: false
+    top_down_crop:
+    collate:
+  train:
+    resize:
+    longest_max_size:
+    hflip:
+    affine:
+      p: 0.9
+      rotation: 180
+      scaling:
+      - 0.75
+      - 1.25
+      translation: 0
+    random_bbox_transform:
+    crop_sampling:
+    hist_eq: false
+    motion_blur: true
+    covering:
+    elastic_transform:
+    grayscale:
+    gaussian_noise: 12.75
+    auto_padding:
+    normalize_images: true
+    scale_to_unit_range: false
+    top_down_crop:
+    collate:
+  loader:
+runner:
+  type: PoseTrainingRunner
+  gpus:
+  device: auto
+  key_metric: test.mAP
+  key_metric_asc: true
+  eval_interval: 1000
+  optimizer:
+    type: AdamW
+    params:
+      lr: 0.0001
+  scheduler:
+    type: LRListScheduler
+    params:
+      lr_list:
+      - - 1e-05
+      milestones:
+      - 48
+  snapshots:
+    max_snapshots: 20
+    save_epochs: 2
+    save_optimizer_state: false
+  snapshot_prefix:
+  load_weights_only:
+train_settings:
+  batch_size: 8
+  dataloader_workers: 8
+  dataloader_pin_memory: true
+  display_iters: 500
+  epochs: 12
+  seed: 42
+  weight_init:
+inference:
+  multithreading:
+    enabled: true
+    queue_length: 4
+    timeout: 30.0
+  compile:
+    enabled: false
+    backend: inductor
+  autocast:
+    enabled: false
+  conditions:
+  snapshot:
+  eval:
+    mode: all
+    pcutoff: 0.6
+    comparison_bodyparts: all
+    per_keypoint_evaluation: false
+    force_multi_animal: false
+  output_dir:
+logger:
+with_center_keypoints: true
+detector:
+resume_training_from: /workspace/pb/methods/dlc/runs/projK8/dlc-models-pytorch/iteration-0/armsNov18-trainset89shuffle12/train/snapshot-040.pt

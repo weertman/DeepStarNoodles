@@ -1,0 +1,842 @@
+[
+ {
+  "score_thr": 0.85,
+  "poly_nms": 9.0,
+  "vote": 9.0,
+  "vote_floor": 0.6,
+  "precision": 0.8436,
+  "recall": 0.7696,
+  "f1": 0.8049,
+  "group_macro_f1": 0.7472
+ },
+ {
+  "score_thr": 0.825,
+  "poly_nms": 9.0,
+  "vote": 9.0,
+  "vote_floor": 0.7,
+  "precision": 0.8287,
+  "recall": 0.7821,
+  "f1": 0.8048,
+  "group_macro_f1": 0.7497
+ },
+ {
+  "score_thr": 0.85,
+  "poly_nms": 9.0,
+  "vote": 9.0,
+  "vote_floor": 0.5,
+  "precision": 0.8434,
+  "recall": 0.7694,
+  "f1": 0.8047,
+  "group_macro_f1": 0.747
+ },
+ {
+  "score_thr": 0.85,
+  "poly_nms": 8.0,
+  "vote": 9.0,
+  "vote_floor": 0.6,
+  "precision": 0.8346,
+  "recall": 0.7767,
+  "f1": 0.8046,
+  "group_macro_f1": 0.7471
+ },
+ {
+  "score_thr": 0.825,
+  "poly_nms": 9.0,
+  "vote": 9.0,
+  "vote_floor": 0.6,
+  "precision": 0.8285,
+  "recall": 0.7819,
+  "f1": 0.8045,
+  "group_macro_f1": 0.7485
+ },
+ {
+  "score_thr": 0.825,
+  "poly_nms": 9.0,
+  "vote": 9.0,
+  "vote_floor": 0.5,
+  "precision": 0.8285,
+  "recall": 0.7819,
+  "f1": 0.8045,
+  "group_macro_f1": 0.7488
+ },
+ {
+  "score_thr": 0.85,
+  "poly_nms": 9.0,
+  "vote": 9.0,
+  "vote_floor": 0.7,
+  "precision": 0.8432,
+  "recall": 0.7692,
+  "f1": 0.8045,
+  "group_macro_f1": 0.7476
+ },
+ {
+  "score_thr": 0.875,
+  "poly_nms": 9.0,
+  "vote": 9.0,
+  "vote_floor": 0.6,
+  "precision": 0.8574,
+  "recall": 0.7578,
+  "f1": 0.8045,
+  "group_macro_f1": 0.746
+ },
+ {
+  "score_thr": 0.85,
+  "poly_nms": 8.0,
+  "vote": 9.0,
+  "vote_floor": 0.5,
+  "precision": 0.8344,
+  "recall": 0.7765,
+  "f1": 0.8044,
+  "group_macro_f1": 0.7469
+ },
+ {
+  "score_thr": 0.825,
+  "poly_nms": 8.0,
+  "vote": 9.0,
+  "vote_floor": 0.6,
+  "precision": 0.8198,
+  "recall": 0.7894,
+  "f1": 0.8043,
+  "group_macro_f1": 0.7488
+ },
+ {
+  "score_thr": 0.825,
+  "poly_nms": 8.0,
+  "vote": 9.0,
+  "vote_floor": 0.7,
+  "precision": 0.8198,
+  "recall": 0.7894,
+  "f1": 0.8043,
+  "group_macro_f1": 0.7496
+ },
+ {
+  "score_thr": 0.875,
+  "poly_nms": 9.0,
+  "vote": 9.0,
+  "vote_floor": 0.7,
+  "precision": 0.8572,
+  "recall": 0.7576,
+  "f1": 0.8043,
+  "group_macro_f1": 0.7467
+ },
+ {
+  "score_thr": 0.85,
+  "poly_nms": 8.0,
+  "vote": 9.0,
+  "vote_floor": 0.7,
+  "precision": 0.8342,
+  "recall": 0.7763,
+  "f1": 0.8042,
+  "group_macro_f1": 0.7475
+ },
+ {
+  "score_thr": 0.825,
+  "poly_nms": 8.0,
+  "vote": 9.0,
+  "vote_floor": 0.5,
+  "precision": 0.8196,
+  "recall": 0.7892,
+  "f1": 0.8041,
+  "group_macro_f1": 0.7487
+ },
+ {
+  "score_thr": 0.875,
+  "poly_nms": 9.0,
+  "vote": 9.0,
+  "vote_floor": 0.5,
+  "precision": 0.8569,
+  "recall": 0.7573,
+  "f1": 0.8041,
+  "group_macro_f1": 0.7454
+ },
+ {
+  "score_thr": 0.875,
+  "poly_nms": 8.0,
+  "vote": 9.0,
+  "vote_floor": 0.6,
+  "precision": 0.8492,
+  "recall": 0.7634,
+  "f1": 0.804,
+  "group_macro_f1": 0.7447
+ },
+ {
+  "score_thr": 0.875,
+  "poly_nms": 8.0,
+  "vote": 9.0,
+  "vote_floor": 0.7,
+  "precision": 0.8492,
+  "recall": 0.7634,
+  "f1": 0.804,
+  "group_macro_f1": 0.7458
+ },
+ {
+  "score_thr": 0.875,
+  "poly_nms": 8.0,
+  "vote": 9.0,
+  "vote_floor": 0.5,
+  "precision": 0.8487,
+  "recall": 0.763,
+  "f1": 0.8036,
+  "group_macro_f1": 0.7442
+ },
+ {
+  "score_thr": 0.9,
+  "poly_nms": 8.0,
+  "vote": 9.0,
+  "vote_floor": 0.6,
+  "precision": 0.8651,
+  "recall": 0.7478,
+  "f1": 0.8021,
+  "group_macro_f1": 0.7385
+ },
+ {
+  "score_thr": 0.8,
+  "poly_nms": 9.0,
+  "vote": 9.0,
+  "vote_floor": 0.7,
+  "precision": 0.8155,
+  "recall": 0.789,
+  "f1": 0.802,
+  "group_macro_f1": 0.7484
+ },
+ {
+  "score_thr": 0.9,
+  "poly_nms": 8.0,
+  "vote": 9.0,
+  "vote_floor": 0.5,
+  "precision": 0.8648,
+  "recall": 0.7476,
+  "f1": 0.8019,
+  "group_macro_f1": 0.739
+ },
+ {
+  "score_thr": 0.9,
+  "poly_nms": 8.0,
+  "vote": 9.0,
+  "vote_floor": 0.7,
+  "precision": 0.8648,
+  "recall": 0.7476,
+  "f1": 0.8019,
+  "group_macro_f1": 0.7396
+ },
+ {
+  "score_thr": 0.8,
+  "poly_nms": 9.0,
+  "vote": 9.0,
+  "vote_floor": 0.6,
+  "precision": 0.8153,
+  "recall": 0.7888,
+  "f1": 0.8018,
+  "group_macro_f1": 0.7472
+ },
+ {
+  "score_thr": 0.8,
+  "poly_nms": 9.0,
+  "vote": 9.0,
+  "vote_floor": 0.5,
+  "precision": 0.8153,
+  "recall": 0.7888,
+  "f1": 0.8018,
+  "group_macro_f1": 0.7475
+ },
+ {
+  "score_thr": 0.9,
+  "poly_nms": 9.0,
+  "vote": 9.0,
+  "vote_floor": 0.6,
+  "precision": 0.8716,
+  "recall": 0.7423,
+  "f1": 0.8018,
+  "group_macro_f1": 0.7377
+ },
+ {
+  "score_thr": 0.825,
+  "poly_nms": 8.0,
+  "vote": 0.0,
+  "vote_floor": 0.6,
+  "precision": 0.8196,
+  "recall": 0.7844,
+  "f1": 0.8016,
+  "group_macro_f1": 0.746
+ },
+ {
+  "score_thr": 0.9,
+  "poly_nms": 9.0,
+  "vote": 9.0,
+  "vote_floor": 0.5,
+  "precision": 0.8714,
+  "recall": 0.7421,
+  "f1": 0.8016,
+  "group_macro_f1": 0.7381
+ },
+ {
+  "score_thr": 0.8,
+  "poly_nms": 8.0,
+  "vote": 9.0,
+  "vote_floor": 0.6,
+  "precision": 0.8059,
+  "recall": 0.7967,
+  "f1": 0.8013,
+  "group_macro_f1": 0.7477
+ },
+ {
+  "score_thr": 0.875,
+  "poly_nms": 7.0,
+  "vote": 9.0,
+  "vote_floor": 0.6,
+  "precision": 0.8361,
+  "recall": 0.7692,
+  "f1": 0.8013,
+  "group_macro_f1": 0.7426
+ },
+ {
+  "score_thr": 0.9,
+  "poly_nms": 9.0,
+  "vote": 9.0,
+  "vote_floor": 0.7,
+  "precision": 0.8711,
+  "recall": 0.7419,
+  "f1": 0.8013,
+  "group_macro_f1": 0.7384
+ },
+ {
+  "score_thr": 0.85,
+  "poly_nms": 8.0,
+  "vote": 0.0,
+  "vote_floor": 0.6,
+  "precision": 0.8338,
+  "recall": 0.7711,
+  "f1": 0.8012,
+  "group_macro_f1": 0.7432
+ },
+ {
+  "score_thr": 0.8,
+  "poly_nms": 8.0,
+  "vote": 9.0,
+  "vote_floor": 0.5,
+  "precision": 0.8057,
+  "recall": 0.7965,
+  "f1": 0.8011,
+  "group_macro_f1": 0.7472
+ },
+ {
+  "score_thr": 0.8,
+  "poly_nms": 8.0,
+  "vote": 9.0,
+  "vote_floor": 0.7,
+  "precision": 0.8057,
+  "recall": 0.7965,
+  "f1": 0.8011,
+  "group_macro_f1": 0.7475
+ },
+ {
+  "score_thr": 0.875,
+  "poly_nms": 7.0,
+  "vote": 9.0,
+  "vote_floor": 0.5,
+  "precision": 0.8359,
+  "recall": 0.769,
+  "f1": 0.801,
+  "group_macro_f1": 0.7422
+ },
+ {
+  "score_thr": 0.875,
+  "poly_nms": 7.0,
+  "vote": 9.0,
+  "vote_floor": 0.7,
+  "precision": 0.8356,
+  "recall": 0.7688,
+  "f1": 0.8008,
+  "group_macro_f1": 0.7434
+ },
+ {
+  "score_thr": 0.825,
+  "poly_nms": 9.0,
+  "vote": 0.0,
+  "vote_floor": 0.6,
+  "precision": 0.8269,
+  "recall": 0.7761,
+  "f1": 0.8007,
+  "group_macro_f1": 0.7437
+ },
+ {
+  "score_thr": 0.875,
+  "poly_nms": 8.0,
+  "vote": 0.0,
+  "vote_floor": 0.6,
+  "precision": 0.8486,
+  "recall": 0.758,
+  "f1": 0.8007,
+  "group_macro_f1": 0.7406
+ },
+ {
+  "score_thr": 0.85,
+  "poly_nms": 7.0,
+  "vote": 9.0,
+  "vote_floor": 0.6,
+  "precision": 0.82,
+  "recall": 0.7819,
+  "f1": 0.8005,
+  "group_macro_f1": 0.7434
+ },
+ {
+  "score_thr": 0.9,
+  "poly_nms": 7.0,
+  "vote": 9.0,
+  "vote_floor": 0.6,
+  "precision": 0.8529,
+  "recall": 0.7538,
+  "f1": 0.8003,
+  "group_macro_f1": 0.7379
+ },
+ {
+  "score_thr": 0.9,
+  "poly_nms": 7.0,
+  "vote": 9.0,
+  "vote_floor": 0.5,
+  "precision": 0.8529,
+  "recall": 0.7538,
+  "f1": 0.8003,
+  "group_macro_f1": 0.7386
+ },
+ {
+  "score_thr": 0.85,
+  "poly_nms": 9.0,
+  "vote": 0.0,
+  "vote_floor": 0.6,
+  "precision": 0.8413,
+  "recall": 0.7628,
+  "f1": 0.8001,
+  "group_macro_f1": 0.7411
+ },
+ {
+  "score_thr": 0.825,
+  "poly_nms": 7.0,
+  "vote": 9.0,
+  "vote_floor": 0.6,
+  "precision": 0.8038,
+  "recall": 0.7963,
+  "f1": 0.8,
+  "group_macro_f1": 0.7463
+ },
+ {
+  "score_thr": 0.85,
+  "poly_nms": 7.0,
+  "vote": 9.0,
+  "vote_floor": 0.5,
+  "precision": 0.8194,
+  "recall": 0.7813,
+  "f1": 0.7999,
+  "group_macro_f1": 0.7424
+ },
+ {
+  "score_thr": 0.9,
+  "poly_nms": 7.0,
+  "vote": 9.0,
+  "vote_floor": 0.7,
+  "precision": 0.8525,
+  "recall": 0.7534,
+  "f1": 0.7999,
+  "group_macro_f1": 0.7384
+ },
+ {
+  "score_thr": 0.85,
+  "poly_nms": 7.0,
+  "vote": 9.0,
+  "vote_floor": 0.7,
+  "precision": 0.8191,
+  "recall": 0.7811,
+  "f1": 0.7997,
+  "group_macro_f1": 0.7432
+ },
+ {
+  "score_thr": 0.875,
+  "poly_nms": 9.0,
+  "vote": 0.0,
+  "vote_floor": 0.6,
+  "precision": 0.8549,
+  "recall": 0.7509,
+  "f1": 0.7995,
+  "group_macro_f1": 0.739
+ },
+ {
+  "score_thr": 0.825,
+  "poly_nms": 7.0,
+  "vote": 9.0,
+  "vote_floor": 0.5,
+  "precision": 0.8032,
+  "recall": 0.7957,
+  "f1": 0.7994,
+  "group_macro_f1": 0.7453
+ },
+ {
+  "score_thr": 0.825,
+  "poly_nms": 7.0,
+  "vote": 9.0,
+  "vote_floor": 0.7,
+  "precision": 0.8032,
+  "recall": 0.7957,
+  "f1": 0.7994,
+  "group_macro_f1": 0.7462
+ },
+ {
+  "score_thr": 0.8,
+  "poly_nms": 8.0,
+  "vote": 0.0,
+  "vote_floor": 0.6,
+  "precision": 0.8057,
+  "recall": 0.7921,
+  "f1": 0.7989,
+  "group_macro_f1": 0.7451
+ },
+ {
+  "score_thr": 0.75,
+  "poly_nms": 9.0,
+  "vote": 9.0,
+  "vote_floor": 0.6,
+  "precision": 0.7945,
+  "recall": 0.8027,
+  "f1": 0.7986,
+  "group_macro_f1": 0.7491
+ },
+ {
+  "score_thr": 0.75,
+  "poly_nms": 9.0,
+  "vote": 9.0,
+  "vote_floor": 0.5,
+  "precision": 0.7945,
+  "recall": 0.8027,
+  "f1": 0.7986,
+  "group_macro_f1": 0.7492
+ },
+ {
+  "score_thr": 0.8,
+  "poly_nms": 9.0,
+  "vote": 0.0,
+  "vote_floor": 0.6,
+  "precision": 0.8144,
+  "recall": 0.7834,
+  "f1": 0.7986,
+  "group_macro_f1": 0.7436
+ },
+ {
+  "score_thr": 0.875,
+  "poly_nms": 7.0,
+  "vote": 0.0,
+  "vote_floor": 0.6,
+  "precision": 0.8365,
+  "recall": 0.7638,
+  "f1": 0.7985,
+  "group_macro_f1": 0.7392
+ },
+ {
+  "score_thr": 0.85,
+  "poly_nms": 7.0,
+  "vote": 0.0,
+  "vote_floor": 0.6,
+  "precision": 0.8209,
+  "recall": 0.7771,
+  "f1": 0.7984,
+  "group_macro_f1": 0.741
+ },
+ {
+  "score_thr": 0.9,
+  "poly_nms": 8.0,
+  "vote": 0.0,
+  "vote_floor": 0.6,
+  "precision": 0.863,
+  "recall": 0.7428,
+  "f1": 0.7984,
+  "group_macro_f1": 0.7332
+ },
+ {
+  "score_thr": 0.75,
+  "poly_nms": 9.0,
+  "vote": 9.0,
+  "vote_floor": 0.7,
+  "precision": 0.7941,
+  "recall": 0.8023,
+  "f1": 0.7982,
+  "group_macro_f1": 0.7495
+ },
+ {
+  "score_thr": 0.825,
+  "poly_nms": 7.0,
+  "vote": 0.0,
+  "vote_floor": 0.6,
+  "precision": 0.8055,
+  "recall": 0.7909,
+  "f1": 0.7981,
+  "group_macro_f1": 0.7432
+ },
+ {
+  "score_thr": 0.9,
+  "poly_nms": 9.0,
+  "vote": 0.0,
+  "vote_floor": 0.6,
+  "precision": 0.8698,
+  "recall": 0.7363,
+  "f1": 0.7975,
+  "group_macro_f1": 0.7319
+ },
+ {
+  "score_thr": 0.75,
+  "poly_nms": 8.0,
+  "vote": 9.0,
+  "vote_floor": 0.6,
+  "precision": 0.7835,
+  "recall": 0.8111,
+  "f1": 0.7971,
+  "group_macro_f1": 0.7487
+ },
+ {
+  "score_thr": 0.9,
+  "poly_nms": 7.0,
+  "vote": 0.0,
+  "vote_floor": 0.6,
+  "precision": 0.8526,
+  "recall": 0.7482,
+  "f1": 0.797,
+  "group_macro_f1": 0.7327
+ },
+ {
+  "score_thr": 0.75,
+  "poly_nms": 8.0,
+  "vote": 9.0,
+  "vote_floor": 0.5,
+  "precision": 0.7833,
+  "recall": 0.8109,
+  "f1": 0.7968,
+  "group_macro_f1": 0.7481
+ },
+ {
+  "score_thr": 0.8,
+  "poly_nms": 7.0,
+  "vote": 9.0,
+  "vote_floor": 0.6,
+  "precision": 0.7887,
+  "recall": 0.8048,
+  "f1": 0.7967,
+  "group_macro_f1": 0.746
+ },
+ {
+  "score_thr": 0.8,
+  "poly_nms": 7.0,
+  "vote": 9.0,
+  "vote_floor": 0.5,
+  "precision": 0.7883,
+  "recall": 0.8044,
+  "f1": 0.7963,
+  "group_macro_f1": 0.7453
+ },
+ {
+  "score_thr": 0.75,
+  "poly_nms": 8.0,
+  "vote": 9.0,
+  "vote_floor": 0.7,
+  "precision": 0.7827,
+  "recall": 0.8102,
+  "f1": 0.7962,
+  "group_macro_f1": 0.7478
+ },
+ {
+  "score_thr": 0.8,
+  "poly_nms": 7.0,
+  "vote": 9.0,
+  "vote_floor": 0.7,
+  "precision": 0.7881,
+  "recall": 0.8042,
+  "f1": 0.7961,
+  "group_macro_f1": 0.7456
+ },
+ {
+  "score_thr": 0.8,
+  "poly_nms": 7.0,
+  "vote": 0.0,
+  "vote_floor": 0.6,
+  "precision": 0.7905,
+  "recall": 0.7992,
+  "f1": 0.7948,
+  "group_macro_f1": 0.7431
+ },
+ {
+  "score_thr": 0.75,
+  "poly_nms": 9.0,
+  "vote": 0.0,
+  "vote_floor": 0.6,
+  "precision": 0.7927,
+  "recall": 0.7959,
+  "f1": 0.7943,
+  "group_macro_f1": 0.7438
+ },
+ {
+  "score_thr": 0.7,
+  "poly_nms": 9.0,
+  "vote": 9.0,
+  "vote_floor": 0.6,
+  "precision": 0.7735,
+  "recall": 0.815,
+  "f1": 0.7937,
+  "group_macro_f1": 0.7465
+ },
+ {
+  "score_thr": 0.75,
+  "poly_nms": 8.0,
+  "vote": 0.0,
+  "vote_floor": 0.6,
+  "precision": 0.7827,
+  "recall": 0.8048,
+  "f1": 0.7936,
+  "group_macro_f1": 0.7447
+ },
+ {
+  "score_thr": 0.7,
+  "poly_nms": 9.0,
+  "vote": 9.0,
+  "vote_floor": 0.5,
+  "precision": 0.7733,
+  "recall": 0.8148,
+  "f1": 0.7935,
+  "group_macro_f1": 0.7465
+ },
+ {
+  "score_thr": 0.7,
+  "poly_nms": 9.0,
+  "vote": 9.0,
+  "vote_floor": 0.7,
+  "precision": 0.7727,
+  "recall": 0.8142,
+  "f1": 0.7929,
+  "group_macro_f1": 0.7471
+ },
+ {
+  "score_thr": 0.75,
+  "poly_nms": 7.0,
+  "vote": 9.0,
+  "vote_floor": 0.6,
+  "precision": 0.7642,
+  "recall": 0.819,
+  "f1": 0.7907,
+  "group_macro_f1": 0.7448
+ },
+ {
+  "score_thr": 0.7,
+  "poly_nms": 8.0,
+  "vote": 9.0,
+  "vote_floor": 0.6,
+  "precision": 0.7601,
+  "recall": 0.8232,
+  "f1": 0.7904,
+  "group_macro_f1": 0.7436
+ },
+ {
+  "score_thr": 0.7,
+  "poly_nms": 8.0,
+  "vote": 9.0,
+  "vote_floor": 0.5,
+  "precision": 0.76,
+  "recall": 0.823,
+  "f1": 0.7902,
+  "group_macro_f1": 0.743
+ },
+ {
+  "score_thr": 0.75,
+  "poly_nms": 7.0,
+  "vote": 9.0,
+  "vote_floor": 0.5,
+  "precision": 0.7637,
+  "recall": 0.8184,
+  "f1": 0.7901,
+  "group_macro_f1": 0.7439
+ },
+ {
+  "score_thr": 0.7,
+  "poly_nms": 8.0,
+  "vote": 9.0,
+  "vote_floor": 0.7,
+  "precision": 0.7594,
+  "recall": 0.8223,
+  "f1": 0.7896,
+  "group_macro_f1": 0.7431
+ },
+ {
+  "score_thr": 0.7,
+  "poly_nms": 9.0,
+  "vote": 0.0,
+  "vote_floor": 0.6,
+  "precision": 0.772,
+  "recall": 0.8077,
+  "f1": 0.7895,
+  "group_macro_f1": 0.7418
+ },
+ {
+  "score_thr": 0.75,
+  "poly_nms": 7.0,
+  "vote": 9.0,
+  "vote_floor": 0.7,
+  "precision": 0.7631,
+  "recall": 0.8177,
+  "f1": 0.7895,
+  "group_macro_f1": 0.7437
+ },
+ {
+  "score_thr": 0.75,
+  "poly_nms": 7.0,
+  "vote": 0.0,
+  "vote_floor": 0.6,
+  "precision": 0.7663,
+  "recall": 0.8127,
+  "f1": 0.7888,
+  "group_macro_f1": 0.7421
+ },
+ {
+  "score_thr": 0.7,
+  "poly_nms": 8.0,
+  "vote": 0.0,
+  "vote_floor": 0.6,
+  "precision": 0.7597,
+  "recall": 0.8167,
+  "f1": 0.7872,
+  "group_macro_f1": 0.7397
+ },
+ {
+  "score_thr": 0.7,
+  "poly_nms": 7.0,
+  "vote": 9.0,
+  "vote_floor": 0.6,
+  "precision": 0.7386,
+  "recall": 0.8315,
+  "f1": 0.7823,
+  "group_macro_f1": 0.7382
+ },
+ {
+  "score_thr": 0.7,
+  "poly_nms": 7.0,
+  "vote": 9.0,
+  "vote_floor": 0.5,
+  "precision": 0.738,
+  "recall": 0.8309,
+  "f1": 0.7817,
+  "group_macro_f1": 0.7373
+ },
+ {
+  "score_thr": 0.7,
+  "poly_nms": 7.0,
+  "vote": 9.0,
+  "vote_floor": 0.7,
+  "precision": 0.7377,
+  "recall": 0.8305,
+  "f1": 0.7813,
+  "group_macro_f1": 0.7378
+ },
+ {
+  "score_thr": 0.7,
+  "poly_nms": 7.0,
+  "vote": 0.0,
+  "vote_floor": 0.6,
+  "precision": 0.7408,
+  "recall": 0.8246,
+  "f1": 0.7805,
+  "group_macro_f1": 0.735
+ }
+]

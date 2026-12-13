@@ -161,14 +161,15 @@ def source_arm_records(
             ],
             axis=1,
         )
-        records.append(
-            {
-                "track_id": int(track_id),
-                "polyline_crop": polyline.tolist(),
-                "polyline_source": source.tolist(),
-                "identity": np.asarray(arm["identity"]).tolist(),
-            }
-        )
+        record = {
+            "track_id": int(track_id),
+            "polyline_crop": polyline.tolist(),
+            "polyline_source": source.tolist(),
+            "identity": np.asarray(arm["identity"]).tolist(),
+        }
+        if "score" in arm:  # fused arm networks: keep probability of the arm
+            record["score"] = float(arm["score"])
+        records.append(record)
     return records
 
 

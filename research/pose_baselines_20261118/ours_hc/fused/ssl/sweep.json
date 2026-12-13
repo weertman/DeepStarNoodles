@@ -1,0 +1,444 @@
+{
+ "note": "val only; harness F1 at the val-chosen operating point (tau, NMS chosen by F1@8 + F1@4 in the evalvar sweep); GFLOPs = harness complexity.py (cuda_graph off, CPU count); crops/s = harness run_predictor --bench, 160 val crops, two reps interleaved with E22 on GPU1 (RTX A6000) while it was shared with one of my trainings (H3) and another user's job at 100% utilisation, so absolute numbers are depressed; compare within the table only. Hybrid = DINOv3 ConvNeXt (LVD-1689M SSL init) + 1x1 adapters + YOLO26s SPPF/C2PSA/PAN (e012 weights) + LiteFPN + fused heads, 40 epochs, SSL recipe. Round 2 (2026-11-21 21:48-21:51): bench_r2 = E22, H4, H3 interleaved, 2 reps, GPU1 shared with two of my trainings (H6, H7) and another user's job, heavier contention than round 1, so only compare within round 2 (E22's batch-32 run hit OOM; GPU full). Round 3 (2026-11-22 04:06): bench_r3 = one rep of E22 then H6, GPU1 shared with one of my trainings (H7) and another user's job. Round 4 (2026-11-22 05:24): bench_r4 = one rep of E22 then H7, GPU1 shared with one of my trainings (H8) and another user's job. Round 4 (08:50): bench_r4_*_c1/c2 = E22 and H9 (best/) interleaved, 2 reps, GPU1 shared with one of my trainings (H10) and another user's job.",
+ "rows": [
+  {
+   "size": "reference E22 (YOLO26s trunk, stage 1)",
+   "params_m": 14.28,
+   "gflops": 52.48,
+   "f1_8": 0.8024,
+   "f1_4": 0.6084,
+   "f1_2": 0.254,
+   "f1_6": 0.74,
+   "tau": 0.25,
+   "nms": 5.0,
+   "bench": {
+    "b1": [
+     51.23,
+     54.87
+    ],
+    "b16": [
+     126.78,
+     97.35
+    ],
+    "b32": [
+     84.48,
+     85.94
+    ],
+    "b1_p50_ms": [
+     19.2,
+     19.07
+    ]
+   },
+   "status": "done",
+   "bench_r2": {
+    "b1": [
+     45.03,
+     45.23
+    ],
+    "b16": [
+     100.23,
+     74.15
+    ],
+    "b32": [
+     "OOM",
+     "OOM"
+    ],
+    "b1_p50_ms": [
+     21.54,
+     20.14
+    ]
+   }
+  },
+  {
+   "size": "tiny",
+   "trunk": "hyb_t",
+   "run": "runs/h1_t_lvd_ep40",
+   "params_m": 38.87,
+   "gflops": 76.25,
+   "f1_8": 0.7828,
+   "f1_4": 0.5862,
+   "f1_2": 0.2424,
+   "f1_6": 0.7209,
+   "tau": 0.25,
+   "nms": 5.0,
+   "dense_support_dice": 0.6376,
+   "tip_recall6": 0.7376,
+   "base_recall6": 0.746,
+   "bench": {
+    "b1": [
+     49.85,
+     54.13
+    ],
+    "b16": [
+     94.78,
+     77.36
+    ],
+    "b32": [
+     79.08,
+     74.69
+    ],
+    "b1_p50_ms": [
+     22.52,
+     22.56
+    ]
+   },
+   "status": "done"
+  },
+  {
+   "size": "small",
+   "trunk": "hyb_s",
+   "run": "runs/h4_s_lvd_ep40",
+   "params_m": 60.5,
+   "gflops": 120.43,
+   "f1_8": 0.8182,
+   "f1_4": 0.6145,
+   "status": "done",
+   "f1_2": 0.2639,
+   "f1_6": 0.7551,
+   "tau": 0.25,
+   "nms": 6.0,
+   "at_f1_8_choice": {
+    "tau": 0.24,
+    "nms": 6.0,
+    "f1_8": 0.8197,
+    "f1_4": 0.6128
+   },
+   "dense_support_dice": 0.6571,
+   "tip_recall6": 0.7645,
+   "base_recall6": 0.7716,
+   "oracle_f1_8": 0.9415,
+   "oracle_f1_4": 0.7721,
+   "bench_r2": {
+    "b1": [
+     30.58,
+     31.05
+    ],
+    "b16": [
+     61.14,
+     50.73
+    ],
+    "b32": [
+     57.78,
+     60.24
+    ],
+    "b1_p50_ms": [
+     29.09,
+     29.41
+    ]
+   }
+  },
+  {
+   "size": "base",
+   "trunk": "hyb_b",
+   "run": "runs/h2_b_lvd_ep40",
+   "params_m": 98.8,
+   "gflops": 190.54,
+   "f1_8": 0.8021,
+   "f1_4": 0.6178,
+   "f1_2": 0.255,
+   "f1_6": 0.7457,
+   "tau": 0.27,
+   "nms": 6.0,
+   "dense_support_dice": 0.6518,
+   "tip_recall6": 0.7577,
+   "base_recall6": 0.764,
+   "bench": {
+    "b1": [
+     30.51,
+     29.9
+    ],
+    "b16": [
+     68.34,
+     51.7
+    ],
+    "b32": [
+     67.87,
+     52.21
+    ],
+    "b1_p50_ms": [
+     32.75,
+     32.37
+    ]
+   },
+   "status": "done"
+  },
+  {
+   "size": "base, Hydra-backbone init (alternative init, not part of the LVD curve)",
+   "trunk": "hyb_b",
+   "run": "runs/h3_b_hydra_ep40",
+   "params_m": 98.8,
+   "gflops": 190.54,
+   "f1_8": 0.8163,
+   "f1_4": 0.6192,
+   "status": "done",
+   "f1_2": 0.2674,
+   "f1_6": 0.7594,
+   "tau": 0.29,
+   "nms": 5.0,
+   "at_f1_8_choice": {
+    "tau": 0.24,
+    "nms": 5.0,
+    "f1_8": 0.8199,
+    "f1_4": 0.6075
+   },
+   "dense_support_dice": 0.6655,
+   "tip_recall6": 0.7825,
+   "base_recall6": 0.7762,
+   "oracle_f1_8": 0.9325,
+   "oracle_f1_4": 0.7328,
+   "bench_r2": {
+    "b1": [
+     30.24,
+     25.58
+    ],
+    "b16": [
+     44.72,
+     41.33
+    ],
+    "b32": [
+     48.01,
+     38.64
+    ],
+    "b1_p50_ms": [
+     32.67,
+     36.07
+    ]
+   }
+  },
+  {
+   "size": "tiny, 640 input (H6)",
+   "trunk": "hyb_t",
+   "run": "runs/h6_t_lvd_640",
+   "params_m": 38.87,
+   "gflops": 116.4,
+   "f1_8": 0.7833,
+   "f1_4": 0.5861,
+   "status": "done (round 3): ties H1 at 512 (0.7828 / 0.5862); rejected",
+   "f1_2": 0.2495,
+   "f1_6": 0.7173,
+   "tau": 0.24,
+   "nms": 6.0,
+   "dense_support_dice": 0.6372,
+   "tip_recall6": 0.7253,
+   "base_recall6": 0.7458,
+   "oracle_f1_8": 0.9331,
+   "oracle_f1_4": 0.7163,
+   "bench_r3": {
+    "b1": [
+     33.58
+    ],
+    "b16": [
+     48.67
+    ],
+    "b32": [
+     47.5
+    ],
+    "b1_p50_ms": [
+     28.93
+    ],
+    "e22_same_slot": {
+     "b1": 42.67,
+     "b16": 110.87,
+     "b32": 75.02,
+     "b1_p50_ms": 25.89
+    }
+   }
+  },
+  {
+   "size": "base, Hydra-backbone init, 640 input (H7)",
+   "trunk": "hyb_b",
+   "run": "runs/h7_b_hydra_640",
+   "params_m": 98.8,
+   "gflops": 294.97,
+   "f1_8": 0.8204,
+   "f1_4": 0.6371,
+   "status": "done (round 4): new best single checkpoint (best/)",
+   "f1_2": 0.2761,
+   "f1_6": 0.7676,
+   "tau": 0.29,
+   "nms": 5.0,
+   "at_f1_8_choice": {
+    "tau": 0.25,
+    "nms": 6.0,
+    "f1_8": 0.8251,
+    "f1_4": 0.6274
+   },
+   "dense_support_dice": 0.6661,
+   "tip_recall6": 0.7871,
+   "base_recall6": 0.8062,
+   "oracle_f1_8": 0.9279,
+   "oracle_f1_4": 0.7284,
+   "bench_r4": {
+    "b1": [
+     24.92
+    ],
+    "b16": [
+     34.88
+    ],
+    "b32": [
+     36.93
+    ],
+    "b1_p50_ms": [
+     42.03
+    ],
+    "e22_same_slot": {
+     "b1": 57.49,
+     "b16": 88.04,
+     "b32": 92.14,
+     "b1_p50_ms": 19.06
+    }
+   }
+  },
+  {
+   "size": "small, LVD, + 16-epoch continuation at 0.3x lr (H8)",
+   "trunk": "hyb_s",
+   "run": "runs/h8_s_lvd_ft16",
+   "params_m": 60.5,
+   "gflops": 120.43,
+   "f1_8": 0.8092,
+   "f1_4": 0.6181,
+   "status": "done (round 4): rejected, -0.009 @8 / +0.004 @4 vs H4; H4 stays the Small row",
+   "f1_2": 0.2642,
+   "f1_6": 0.7552,
+   "tau": 0.26,
+   "nms": 5.0,
+   "dense_support_dice": 0.6604,
+   "tip_recall6": 0.7645,
+   "base_recall6": 0.7764,
+   "oracle_f1_8": 0.9377,
+   "oracle_f1_4": 0.7721
+  },
+  {
+   "size": "base, Hydra-backbone init, 640 input, + 16-epoch continuation at 0.3x lr (H9)",
+   "trunk": "hyb_b",
+   "run": "runs/h9_b_hydra640_ft16",
+   "params_m": 98.8,
+   "gflops": 294.97,
+   "f1_8": 0.8218,
+   "f1_4": 0.6391,
+   "status": "done (round 4): best single checkpoint (best/); ties H7 (+0.001 @8, +0.002 @4)",
+   "f1_2": 0.2786,
+   "f1_6": 0.7706,
+   "tau": 0.31,
+   "nms": 5.0,
+   "at_f1_8_choice": {
+    "tau": 0.25,
+    "nms": 6.0,
+    "f1_8": 0.8269,
+    "f1_4": 0.6248
+   },
+   "dense_support_dice": 0.6712,
+   "tip_recall6": 0.7921,
+   "base_recall6": 0.807,
+   "oracle_f1_8": 0.9273,
+   "oracle_f1_4": 0.7276,
+   "bench_r4": {
+    "b1": [
+     22.46,
+     22.58
+    ],
+    "b16": [
+     33.59,
+     33.55
+    ],
+    "b32": [
+     35.43,
+     34.35
+    ],
+    "b1_p50_ms": [
+     42.79,
+     42.83
+    ],
+    "e22_same_slots": {
+     "b1": [
+      47.41,
+      47.75
+     ],
+     "b16": [
+      75.67,
+      80.54
+     ],
+     "b32": [
+      102.78,
+      101.34
+     ],
+     "b1_p50_ms": [
+      19.87,
+      20.0
+     ]
+    }
+   }
+  },
+  {
+   "size": "small, LVD, + 16-epoch continuation at 640 input (H10)",
+   "trunk": "hyb_s",
+   "run": "runs/h10_s_lvd_ft16_640",
+   "params_m": 60.5,
+   "gflops": 185.43,
+   "f1_8": 0.8121,
+   "f1_4": 0.6174,
+   "status": "done (round 4): rejected; ties H8 at 512 (+0.003 @8, -0.001 @4); 640 does not help Small",
+   "f1_2": 0.2714,
+   "f1_6": 0.7526,
+   "tau": 0.26,
+   "nms": 5.0,
+   "dense_support_dice": 0.66,
+   "tip_recall6": 0.7712,
+   "base_recall6": 0.7794,
+   "oracle_f1_8": 0.9356,
+   "oracle_f1_4": 0.7682
+  }
+ ],
+ "curve_summary": {
+  "note": "best row per trunk size (val harness, sum-chosen point); speed = round-4 bench, compare within the round only",
+  "yolo26s_E22": {
+   "params_m": 14.28,
+   "gflops": 52.5,
+   "f1_8": 0.8024,
+   "f1_4": 0.6084,
+   "b16_crops_s_r4": [
+    75.7,
+    80.5,
+    88.0
+   ]
+  },
+  "tiny_H1": {
+   "params_m": 38.87,
+   "gflops": 76.3,
+   "f1_8": 0.7828,
+   "f1_4": 0.5862
+  },
+  "small_H4": {
+   "params_m": 60.5,
+   "gflops": 120.4,
+   "f1_8": 0.8182,
+   "f1_4": 0.6145
+  },
+  "base_lvd_H2": {
+   "params_m": 98.8,
+   "gflops": 190.5,
+   "f1_8": 0.8021,
+   "f1_4": 0.6178
+  },
+  "base_hydra_512_H3": {
+   "params_m": 98.8,
+   "gflops": 190.5,
+   "f1_8": 0.8163,
+   "f1_4": 0.6192
+  },
+  "base_hydra_640_H9_best": {
+   "params_m": 98.8,
+   "gflops": 295.0,
+   "f1_8": 0.8218,
+   "f1_4": 0.6391,
+   "at_f1_8_choice": [
+    0.8269,
+    0.6248
+   ],
+   "b16_crops_s_r4": [
+    33.6,
+    33.6
+   ]
+  }
+ }
+}

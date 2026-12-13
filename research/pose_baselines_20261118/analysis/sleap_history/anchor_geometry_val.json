@@ -1,0 +1,26 @@
+{
+ "mean20": {
+  "arms": 4801,
+  "anchor_to_own_arm_px_median": 2.31,
+  "anchor_to_own_arm_px_p90": 8.11,
+  "frac_anchor_off_own_arm_gt5px": 0.2358,
+  "frac_anchor_off_own_arm_gt10px": 0.0604,
+  "frac_anchor_nearer_another_arm": 0.0806,
+  "nearest_other_anchor_px_median": 26.28,
+  "frac_nearest_other_anchor_lt10px": 0.0431,
+  "frac_nearest_other_anchor_lt20px": 0.307,
+  "frac_nearest_other_anchor_lt8px": 0.0208
+ },
+ "n4of8": {
+  "arms": 4801,
+  "anchor_to_own_arm_px_median": 0.28,
+  "anchor_to_own_arm_px_p90": 0.43,
+  "frac_anchor_off_own_arm_gt5px": 0.0,
+  "frac_anchor_off_own_arm_gt10px": 0.0,
+  "frac_anchor_nearer_another_arm": 0.0019,
+  "nearest_other_anchor_px_median": 29.84,
+  "frac_nearest_other_anchor_lt10px": 0.0342,
+  "frac_nearest_other_anchor_lt20px": 0.2347,
+  "frac_nearest_other_anchor_lt8px": 0.0156
+ }
+}

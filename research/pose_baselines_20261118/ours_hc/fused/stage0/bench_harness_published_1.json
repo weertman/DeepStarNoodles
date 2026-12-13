@@ -1,0 +1,10 @@
+{
+ "crops": 160,
+ "load_s": 9.61,
+ "by_batch": {
+  "16": {
+   "crops_per_s": 3.42
+  }
+ },
+ "gpu": "NVIDIA RTX A6000"
+}

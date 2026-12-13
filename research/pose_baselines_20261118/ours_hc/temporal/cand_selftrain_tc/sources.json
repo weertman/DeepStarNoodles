@@ -1,0 +1,950 @@
+{
+ "note": "INTERNAL ONLY: unlabelled self-training input; never render or show. Health of these animals is not confirmed.",
+ "seed": 20261126,
+ "run_len": 40,
+ "sleepy_allowed_trial_cameras": [
+  "A/02",
+  "A/03",
+  "A/05",
+  "A/07",
+  "A/08",
+  "A/09",
+  "B/05",
+  "B/06",
+  "B/07",
+  "B/09",
+  "C/01",
+  "C/02",
+  "C/03",
+  "C/05",
+  "C/07",
+  "C/08",
+  "C/09"
+ ],
+ "sleepy_excluded_trial_cameras": {
+  "A/01": [
+   "holds labelled val crops"
+  ],
+  "A/04": [
+   "evaluation clip trial-camera",
+   "holds labelled val crops"
+  ],
+  "A/06": [
+   "holds labelled test crops"
+  ],
+  "B/01": [
+   "holds labelled test crops"
+  ],
+  "B/02": [
+   "holds labelled test crops"
+  ],
+  "B/03": [
+   "holds labelled test crops"
+  ],
+  "B/04": [
+   "evaluation clip trial-camera"
+  ],
+  "B/08": [
+   "holds labelled val crops"
+  ],
+  "C/04": [
+   "holds labelled test crops"
+  ],
+  "C/06": [
+   "evaluation clip trial-camera"
+  ]
+ },
+ "flip_excluded_animals": [
+  "i2",
+  "i3",
+  "i9"
+ ],
+ "flip_label_provenance": "no labelled crop (train/val/test index) references the cold-box flipping videos (no session or file-name match); check is by absence",
+ "banned": [
+  "C0380",
+  "C0392"
+ ],
+ "crop_pipeline": "harness/extract_clips.py (StarSeg binary, CPU, StarCropper defaults, reset per run, bilinear 512)",
+ "runs": [
+  {
+   "family": "sleepy",
+   "camera": "A",
+   "trial": 2,
+   "video": "$MEDIA/FastStorage/sleepy_stars/Basler Loop Recordings/A/recording_start-20260622T123846212/trial_02__camera-A_start-20260623T152013858_duration-600.987s_fps-1_frames-601_size-2600x2128/trial_02__camera-A_start-20260623T152013858_duration-600.987s_fps-1_frames-601_size-2600x2128.mp4",
+   "start": 228,
+   "stop": 268,
+   "dt": 1.0,
+   "train_labels": true,
+   "name": "sleepy_000"
+  },
+  {
+   "family": "sleepy",
+   "camera": "A",
+   "trial": 2,
+   "video": "$MEDIA/FastStorage/sleepy_stars/Basler Loop Recordings/A/recording_start-20260622T123846212/trial_02__camera-A_start-20260623T073946853_duration-600.999s_fps-1_frames-601_size-2600x2128/trial_02__camera-A_start-20260623T073946853_duration-600.999s_fps-1_frames-601_size-2600x2128.mp4",
+   "start": 395,
+   "stop": 435,
+   "dt": 1.0,
+   "train_labels": true,
+   "name": "sleepy_001"
+  },
+  {
+   "family": "sleepy",
+   "camera": "A",
+   "trial": 3,
+   "video": "$MEDIA/FastStorage/sleepy_stars/Basler Loop Recordings/A/recording_start-20260624T151634452/trial_03__camera-A_start-20260625T201838218_duration-600.975s_fps-1_frames-601_size-2600x2128/trial_03__camera-A_start-20260625T201838218_duration-600.975s_fps-1_frames-601_size-2600x2128.mp4",
+   "start": 312,
+   "stop": 352,
+   "dt": 1.0,
+   "train_labels": true,
+   "name": "sleepy_002"
+  },
+  {
+   "family": "sleepy",
+   "camera": "A",
+   "trial": 3,
+   "video": "$MEDIA/FastStorage/sleepy_stars/Basler Loop Recordings/A/recording_start-20260624T151634452/trial_03__camera-A_start-20260626T000851217_duration-601.083s_fps-1_frames-601_size-2600x2128/trial_03__camera-A_start-20260626T000851217_duration-601.083s_fps-1_frames-601_size-2600x2128.mp4",
+   "start": 202,
+   "stop": 242,
+   "dt": 1.0,
+   "train_labels": true,
+   "name": "sleepy_003"
+  },
+  {
+   "family": "sleepy",
+   "camera": "A",
+   "trial": 3,
+   "video": "$MEDIA/FastStorage/sleepy_stars/Basler Loop Recordings/A/recording_start-20260624T151634452/trial_03__camera-A_start-20260626T031905199_duration-600.007s_fps-1_frames-600_size-2600x2128/trial_03__camera-A_start-20260626T031905199_duration-600.007s_fps-1_frames-600_size-2600x2128.mp4",
+   "start": 254,
+   "stop": 294,
+   "dt": 1.0,
+   "train_labels": true,
+   "name": "sleepy_004"
+  },
+  {
+   "family": "sleepy",
+   "camera": "A",
+   "trial": 5,
+   "video": "$MEDIA/FastStorage/sleepy_stars/Basler Loop Recordings/A/recording_start-20260628T124359352/trial_05__camera-A_start-20260629T111532208_duration-600.985s_fps-1_frames-601_size-2600x2128/trial_05__camera-A_start-20260629T111532208_duration-600.985s_fps-1_frames-601_size-2600x2128.mp4",
+   "start": 7,
+   "stop": 47,
+   "dt": 1.0,
+   "train_labels": true,
+   "name": "sleepy_005"
+  },
+  {
+   "family": "sleepy",
+   "camera": "A",
+   "trial": 5,
+   "video": "$MEDIA/FastStorage/sleepy_stars/Basler Loop Recordings/A/recording_start-20260628T124359352/trial_05__camera-A_start-20260630T003621205_duration-600.000s_fps-1_frames-600_size-2600x2128/trial_05__camera-A_start-20260630T003621205_duration-600.000s_fps-1_frames-600_size-2600x2128.mp4",
+   "start": 371,
+   "stop": 411,
+   "dt": 1.0,
+   "train_labels": true,
+   "name": "sleepy_006"
+  },
+  {
+   "family": "sleepy",
+   "camera": "A",
+   "trial": 7,
+   "video": "$MEDIA/FastStorage/sleepy_stars/Basler Loop Recordings/A/recording_start-20260706T120556538/trial_07__camera-A_start-20260707T023655862_duration-601.007s_fps-1_frames-601_size-2600x2128/trial_07__camera-A_start-20260707T023655862_duration-601.007s_fps-1_frames-601_size-2600x2128.mp4",
+   "start": 536,
+   "stop": 576,
+   "dt": 1.0,
+   "train_labels": true,
+   "name": "sleepy_007"
+  },
+  {
+   "family": "sleepy",
+   "camera": "A",
+   "trial": 7,
+   "video": "$MEDIA/FastStorage/sleepy_stars/Basler Loop Recordings/A/recording_start-20260706T120556538/trial_07__camera-A_start-20260707T132736872_duration-600.987s_fps-1_frames-601_size-2600x2128/trial_07__camera-A_start-20260707T132736872_duration-600.987s_fps-1_frames-601_size-2600x2128.mp4",
+   "start": 428,
+   "stop": 468,
+   "dt": 1.0,
+   "train_labels": true,
+   "name": "sleepy_008"
+  },
+  {
+   "family": "sleepy",
+   "camera": "A",
+   "trial": 8,
+   "video": "$MEDIA/FastStorage/sleepy_stars/Basler Loop Recordings/A/recording_start-20260708T142417204/trial_08__camera-A_start-20260708T191434859_duration-600.993s_fps-1_frames-601_size-2600x2128/trial_08__camera-A_start-20260708T191434859_duration-600.993s_fps-1_frames-601_size-2600x2128.mp4",
+   "start": 93,
+   "stop": 133,
+   "dt": 1.0,
+   "train_labels": true,
+   "name": "sleepy_009"
+  },
+  {
+   "family": "sleepy",
+   "camera": "A",
+   "trial": 8,
+   "video": "$MEDIA/FastStorage/sleepy_stars/Basler Loop Recordings/A/recording_start-20260708T142417204/trial_08__camera-A_start-20260709T153549859_duration-600.992s_fps-1_frames-601_size-2600x2128/trial_08__camera-A_start-20260709T153549859_duration-600.992s_fps-1_frames-601_size-2600x2128.mp4",
+   "start": 29,
+   "stop": 69,
+   "dt": 1.0,
+   "train_labels": true,
+   "name": "sleepy_010"
+  },
+  {
+   "family": "sleepy",
+   "camera": "A",
+   "trial": 9,
+   "video": "$MEDIA/FastStorage/sleepy_stars/Basler Loop Recordings/A/recording_start-20260711T125334690/trial_09__camera-A_start-20260712T111502861_duration-600.006s_fps-1_frames-600_size-2600x2128/trial_09__camera-A_start-20260712T111502861_duration-600.006s_fps-1_frames-600_size-2600x2128.mp4",
+   "start": 357,
+   "stop": 397,
+   "dt": 1.0,
+   "train_labels": true,
+   "name": "sleepy_011"
+  },
+  {
+   "family": "sleepy",
+   "camera": "A",
+   "trial": 9,
+   "video": "$MEDIA/FastStorage/sleepy_stars/Basler Loop Recordings/A/recording_start-20260711T125334690/trial_09__camera-A_start-20260711T233420868_duration-600.006s_fps-1_frames-600_size-2600x2128/trial_09__camera-A_start-20260711T233420868_duration-600.006s_fps-1_frames-600_size-2600x2128.mp4",
+   "start": 119,
+   "stop": 159,
+   "dt": 1.0,
+   "train_labels": true,
+   "name": "sleepy_012"
+  },
+  {
+   "family": "sleepy",
+   "camera": "A",
+   "trial": 9,
+   "video": "$MEDIA/FastStorage/sleepy_stars/Basler Loop Recordings/A/recording_start-20260711T125334690/trial_09__camera-A_start-20260712T200534864_duration-601.000s_fps-1_frames-601_size-2600x2128/trial_09__camera-A_start-20260712T200534864_duration-601.000s_fps-1_frames-601_size-2600x2128.mp4",
+   "start": 459,
+   "stop": 499,
+   "dt": 1.0,
+   "train_labels": true,
+   "name": "sleepy_013"
+  },
+  {
+   "family": "sleepy",
+   "camera": "B",
+   "trial": 5,
+   "video": "$MEDIA/FastStorage/sleepy_stars/Basler Loop Recordings/B/recording_start-20260628T124359352/trial_05__camera-B_start-20260629T050504394_duration-600.990s_fps-1_frames-601_size-2600x2128/trial_05__camera-B_start-20260629T050504394_duration-600.990s_fps-1_frames-601_size-2600x2128.mp4",
+   "start": 112,
+   "stop": 152,
+   "dt": 1.0,
+   "train_labels": true,
+   "name": "sleepy_014"
+  },
+  {
+   "family": "sleepy",
+   "camera": "B",
+   "trial": 5,
+   "video": "$MEDIA/FastStorage/sleepy_stars/Basler Loop Recordings/B/recording_start-20260628T124359352/trial_05__camera-B_start-20260630T050640399_duration-600.985s_fps-1_frames-601_size-2600x2128/trial_05__camera-B_start-20260630T050640399_duration-600.985s_fps-1_frames-601_size-2600x2128.mp4",
+   "start": 417,
+   "stop": 457,
+   "dt": 1.0,
+   "train_labels": true,
+   "name": "sleepy_015"
+  },
+  {
+   "family": "sleepy",
+   "camera": "B",
+   "trial": 5,
+   "video": "$MEDIA/FastStorage/sleepy_stars/Basler Loop Recordings/B/recording_start-20260628T124359352/trial_05__camera-B_start-20260629T114531408_duration-600.988s_fps-1_frames-601_size-2600x2128/trial_05__camera-B_start-20260629T114531408_duration-600.988s_fps-1_frames-601_size-2600x2128.mp4",
+   "start": 101,
+   "stop": 141,
+   "dt": 1.0,
+   "train_labels": true,
+   "name": "sleepy_016"
+  },
+  {
+   "family": "sleepy",
+   "camera": "B",
+   "trial": 6,
+   "video": "$MEDIA/FastStorage/sleepy_stars/Basler Loop Recordings/B/recording_start-20260630T132104370/trial_06__camera-B_start-20260701T104228429_duration-600.990s_fps-1_frames-601_size-2600x2128/trial_06__camera-B_start-20260701T104228429_duration-600.990s_fps-1_frames-601_size-2600x2128.mp4",
+   "start": 518,
+   "stop": 558,
+   "dt": 1.0,
+   "train_labels": true,
+   "name": "sleepy_017"
+  },
+  {
+   "family": "sleepy",
+   "camera": "B",
+   "trial": 6,
+   "video": "$MEDIA/FastStorage/sleepy_stars/Basler Loop Recordings/B/recording_start-20260630T132104370/trial_06__camera-B_start-20260701T183256935_duration-600.980s_fps-1_frames-601_size-2600x2128/trial_06__camera-B_start-20260701T183256935_duration-600.980s_fps-1_frames-601_size-2600x2128.mp4",
+   "start": 131,
+   "stop": 171,
+   "dt": 1.0,
+   "train_labels": true,
+   "name": "sleepy_018"
+  },
+  {
+   "family": "sleepy",
+   "camera": "B",
+   "trial": 7,
+   "video": "$MEDIA/FastStorage/sleepy_stars/Basler Loop Recordings/B/recording_start-20260706T120556538/trial_07__camera-B_start-20260708T063853344_duration-601.004s_fps-1_frames-601_size-2600x2128/trial_07__camera-B_start-20260708T063853344_duration-601.004s_fps-1_frames-601_size-2600x2128.mp4",
+   "start": 154,
+   "stop": 194,
+   "dt": 1.0,
+   "train_labels": true,
+   "name": "sleepy_019"
+  },
+  {
+   "family": "sleepy",
+   "camera": "B",
+   "trial": 7,
+   "video": "$MEDIA/FastStorage/sleepy_stars/Basler Loop Recordings/B/recording_start-20260706T120556538/trial_07__camera-B_start-20260706T151611076_duration-600.987s_fps-1_frames-601_size-2600x2128/trial_07__camera-B_start-20260706T151611076_duration-600.987s_fps-1_frames-601_size-2600x2128.mp4",
+   "start": 153,
+   "stop": 193,
+   "dt": 1.0,
+   "train_labels": true,
+   "name": "sleepy_020"
+  },
+  {
+   "family": "sleepy",
+   "camera": "B",
+   "trial": 9,
+   "video": "$MEDIA/FastStorage/sleepy_stars/Basler Loop Recordings/B/recording_start-20260711T125334690/trial_09__camera-B_start-20260712T174525328_duration-601.016s_fps-1_frames-601_size-2600x2128/trial_09__camera-B_start-20260712T174525328_duration-601.016s_fps-1_frames-601_size-2600x2128.mp4",
+   "start": 415,
+   "stop": 455,
+   "dt": 1.0,
+   "train_labels": true,
+   "name": "sleepy_021"
+  },
+  {
+   "family": "sleepy",
+   "camera": "B",
+   "trial": 9,
+   "video": "$MEDIA/FastStorage/sleepy_stars/Basler Loop Recordings/B/recording_start-20260711T125334690/trial_09__camera-B_start-20260712T094455316_duration-600.013s_fps-1_frames-600_size-2600x2128/trial_09__camera-B_start-20260712T094455316_duration-600.013s_fps-1_frames-600_size-2600x2128.mp4",
+   "start": 137,
+   "stop": 177,
+   "dt": 1.0,
+   "train_labels": true,
+   "name": "sleepy_022"
+  },
+  {
+   "family": "sleepy",
+   "camera": "C",
+   "trial": 1,
+   "video": "$MEDIA/FastStorage/sleepy_stars/Basler Loop Recordings/C/recording_start-20260620T122629831/trial_01__camera-C_start-20260621T200827490_duration-600.997s_fps-1_frames-601_size-1920x1200/trial_01__camera-C_start-20260621T200827490_duration-600.997s_fps-1_frames-601_size-1920x1200.mp4",
+   "start": 224,
+   "stop": 264,
+   "dt": 1.0,
+   "train_labels": true,
+   "name": "sleepy_023"
+  },
+  {
+   "family": "sleepy",
+   "camera": "C",
+   "trial": 1,
+   "video": "$MEDIA/FastStorage/sleepy_stars/Basler Loop Recordings/C/recording_start-20260620T122629831/trial_01__camera-C_start-20260621T175820490_duration-600.999s_fps-1_frames-601_size-1920x1200/trial_01__camera-C_start-20260621T175820490_duration-600.999s_fps-1_frames-601_size-1920x1200.mp4",
+   "start": 483,
+   "stop": 523,
+   "dt": 1.0,
+   "train_labels": true,
+   "name": "sleepy_024"
+  },
+  {
+   "family": "sleepy",
+   "camera": "C",
+   "trial": 1,
+   "video": "$MEDIA/FastStorage/sleepy_stars/Basler Loop Recordings/C/recording_start-20260620T122629831/trial_01__camera-C_start-20260621T020722489_duration-600.999s_fps-1_frames-601_size-1920x1200/trial_01__camera-C_start-20260621T020722489_duration-600.999s_fps-1_frames-601_size-1920x1200.mp4",
+   "start": 433,
+   "stop": 473,
+   "dt": 1.0,
+   "train_labels": true,
+   "name": "sleepy_025"
+  },
+  {
+   "family": "sleepy",
+   "camera": "C",
+   "trial": 2,
+   "video": "$MEDIA/FastStorage/sleepy_stars/Basler Loop Recordings/C/recording_start-20260622T123846212/trial_02__camera-C_start-20260624T085120483_duration-601.005s_fps-1_frames-601_size-1920x1200/trial_02__camera-C_start-20260624T085120483_duration-601.005s_fps-1_frames-601_size-1920x1200.mp4",
+   "start": 76,
+   "stop": 116,
+   "dt": 1.0,
+   "train_labels": true,
+   "name": "sleepy_026"
+  },
+  {
+   "family": "sleepy",
+   "camera": "C",
+   "trial": 2,
+   "video": "$MEDIA/FastStorage/sleepy_stars/Basler Loop Recordings/C/recording_start-20260622T123846212/trial_02__camera-C_start-20260623T142015492_duration-600.009s_fps-1_frames-600_size-1920x1200/trial_02__camera-C_start-20260623T142015492_duration-600.009s_fps-1_frames-600_size-1920x1200.mp4",
+   "start": 554,
+   "stop": 594,
+   "dt": 1.0,
+   "train_labels": true,
+   "name": "sleepy_027"
+  },
+  {
+   "family": "sleepy",
+   "camera": "C",
+   "trial": 3,
+   "video": "$MEDIA/FastStorage/sleepy_stars/Basler Loop Recordings/C/recording_start-20260624T151634452/trial_03__camera-C_start-20260626T002842991_duration-601.000s_fps-1_frames-601_size-1920x1200/trial_03__camera-C_start-20260626T002842991_duration-601.000s_fps-1_frames-601_size-1920x1200.mp4",
+   "start": 322,
+   "stop": 362,
+   "dt": 1.0,
+   "train_labels": true,
+   "name": "sleepy_028"
+  },
+  {
+   "family": "sleepy",
+   "camera": "C",
+   "trial": 3,
+   "video": "$MEDIA/FastStorage/sleepy_stars/Basler Loop Recordings/C/recording_start-20260624T151634452/trial_03__camera-C_start-20260625T155807986_duration-600.005s_fps-1_frames-600_size-1920x1200/trial_03__camera-C_start-20260625T155807986_duration-600.005s_fps-1_frames-600_size-1920x1200.mp4",
+   "start": 206,
+   "stop": 246,
+   "dt": 1.0,
+   "train_labels": true,
+   "name": "sleepy_029"
+  },
+  {
+   "family": "sleepy",
+   "camera": "C",
+   "trial": 5,
+   "video": "$MEDIA/FastStorage/sleepy_stars/Basler Loop Recordings/C/recording_start-20260628T124359352/trial_05__camera-C_start-20260630T120659985_duration-600.005s_fps-1_frames-600_size-1920x1200/trial_05__camera-C_start-20260630T120659985_duration-600.005s_fps-1_frames-600_size-1920x1200.mp4",
+   "start": 303,
+   "stop": 343,
+   "dt": 1.0,
+   "train_labels": true,
+   "name": "sleepy_030"
+  },
+  {
+   "family": "sleepy",
+   "camera": "C",
+   "trial": 5,
+   "video": "$MEDIA/FastStorage/sleepy_stars/Basler Loop Recordings/C/recording_start-20260628T124359352/trial_05__camera-C_start-20260629T130529990_duration-600.000s_fps-1_frames-600_size-1920x1200/trial_05__camera-C_start-20260629T130529990_duration-600.000s_fps-1_frames-600_size-1920x1200.mp4",
+   "start": 505,
+   "stop": 545,
+   "dt": 1.0,
+   "train_labels": true,
+   "name": "sleepy_031"
+  },
+  {
+   "family": "sleepy",
+   "camera": "C",
+   "trial": 5,
+   "video": "$MEDIA/FastStorage/sleepy_stars/Basler Loop Recordings/C/recording_start-20260628T124359352/trial_05__camera-C_start-20260629T104521992_duration-600.998s_fps-1_frames-601_size-1920x1200/trial_05__camera-C_start-20260629T104521992_duration-600.998s_fps-1_frames-601_size-1920x1200.mp4",
+   "start": 342,
+   "stop": 382,
+   "dt": 1.0,
+   "train_labels": true,
+   "name": "sleepy_032"
+  },
+  {
+   "family": "sleepy",
+   "camera": "C",
+   "trial": 7,
+   "video": "$MEDIA/FastStorage/sleepy_stars/Basler Loop Recordings/C/recording_start-20260706T120556538/trial_07__camera-C_start-20260708T111845991_duration-600.000s_fps-1_frames-600_size-1920x1200/trial_07__camera-C_start-20260708T111845991_duration-600.000s_fps-1_frames-600_size-1920x1200.mp4",
+   "start": 450,
+   "stop": 490,
+   "dt": 1.0,
+   "train_labels": true,
+   "name": "sleepy_033"
+  },
+  {
+   "family": "sleepy",
+   "camera": "C",
+   "trial": 7,
+   "video": "$MEDIA/FastStorage/sleepy_stars/Basler Loop Recordings/C/recording_start-20260706T120556538/trial_07__camera-C_start-20260708T092837992_duration-601.000s_fps-1_frames-601_size-1920x1200/trial_07__camera-C_start-20260708T092837992_duration-601.000s_fps-1_frames-601_size-1920x1200.mp4",
+   "start": 312,
+   "stop": 352,
+   "dt": 1.0,
+   "train_labels": true,
+   "name": "sleepy_034"
+  },
+  {
+   "family": "sleepy",
+   "camera": "C",
+   "trial": 8,
+   "video": "$MEDIA/FastStorage/sleepy_stars/Basler Loop Recordings/C/recording_start-20260708T142417204/trial_08__camera-C_start-20260709T025504998_duration-601.001s_fps-1_frames-601_size-1920x1200/trial_08__camera-C_start-20260709T025504998_duration-601.001s_fps-1_frames-601_size-1920x1200.mp4",
+   "start": 354,
+   "stop": 394,
+   "dt": 1.0,
+   "train_labels": true,
+   "name": "sleepy_035"
+  },
+  {
+   "family": "sleepy",
+   "camera": "C",
+   "trial": 8,
+   "video": "$MEDIA/FastStorage/sleepy_stars/Basler Loop Recordings/C/recording_start-20260708T142417204/trial_08__camera-C_start-20260710T025644057_duration-600.941s_fps-1_frames-601_size-1920x1200/trial_08__camera-C_start-20260710T025644057_duration-600.941s_fps-1_frames-601_size-1920x1200.mp4",
+   "start": 309,
+   "stop": 349,
+   "dt": 1.0,
+   "train_labels": true,
+   "name": "sleepy_036"
+  },
+  {
+   "family": "sleepy",
+   "camera": "C",
+   "trial": 8,
+   "video": "$MEDIA/FastStorage/sleepy_stars/Basler Loop Recordings/C/recording_start-20260708T142417204/trial_08__camera-C_start-20260710T090705024_duration-600.005s_fps-1_frames-600_size-1920x1200/trial_08__camera-C_start-20260710T090705024_duration-600.005s_fps-1_frames-600_size-1920x1200.mp4",
+   "start": 223,
+   "stop": 263,
+   "dt": 1.0,
+   "train_labels": true,
+   "name": "sleepy_037"
+  },
+  {
+   "family": "sleepy",
+   "camera": "C",
+   "trial": 9,
+   "video": "$MEDIA/FastStorage/sleepy_stars/Basler Loop Recordings/C/recording_start-20260711T125334690/trial_09__camera-C_start-20260713T121630837_duration-173.991s_fps-1_frames-174_size-1920x1200/trial_09__camera-C_start-20260713T121630837_duration-173.991s_fps-1_frames-174_size-1920x1200.mp4",
+   "start": 82,
+   "stop": 122,
+   "dt": 1.0,
+   "train_labels": true,
+   "name": "sleepy_038"
+  },
+  {
+   "family": "sleepy",
+   "camera": "C",
+   "trial": 9,
+   "video": "$MEDIA/FastStorage/sleepy_stars/Basler Loop Recordings/C/recording_start-20260711T125334690/trial_09__camera-C_start-20260713T075613000_duration-600.990s_fps-1_frames-601_size-1920x1200/trial_09__camera-C_start-20260713T075613000_duration-600.990s_fps-1_frames-601_size-1920x1200.mp4",
+   "start": 471,
+   "stop": 511,
+   "dt": 1.0,
+   "train_labels": true,
+   "name": "sleepy_039"
+  },
+  {
+   "family": "flip",
+   "session": "R1_W1_12C",
+   "animal": "i11",
+   "video": "$HOME/Documents/DeepNoodleTracker/demos/starFlipping/R1_W1_12C/i11/0-11_12_23-14_51_47-i11.mp4",
+   "start": 640,
+   "stop": 680,
+   "dt": 0.5,
+   "fps": 2.0,
+   "name": "flip_040"
+  },
+  {
+   "family": "flip",
+   "session": "R1_W1_12C",
+   "animal": "i8",
+   "video": "$HOME/Documents/DeepNoodleTracker/demos/starFlipping/R1_W1_12C/i8/0-11_12_23-14_36_34-i8.mp4",
+   "start": 680,
+   "stop": 720,
+   "dt": 0.5,
+   "fps": 2.0,
+   "name": "flip_041"
+  },
+  {
+   "family": "flip",
+   "session": "R1_W1_12C",
+   "animal": "i8",
+   "video": "$HOME/Documents/DeepNoodleTracker/demos/starFlipping/R1_W1_12C/i8/0-11_12_23-14_36_34-i8.mp4",
+   "start": 1400,
+   "stop": 1440,
+   "dt": 0.5,
+   "fps": 2.0,
+   "name": "flip_042"
+  },
+  {
+   "family": "flip",
+   "session": "R1_W1_12C",
+   "animal": "p12",
+   "video": "$HOME/Documents/DeepNoodleTracker/demos/starFlipping/R1_W1_12C/p12/0-11_12_23-13_56_34-p12.mp4",
+   "start": 560,
+   "stop": 600,
+   "dt": 0.5,
+   "fps": 2.0,
+   "name": "flip_043"
+  },
+  {
+   "family": "flip",
+   "session": "R1_W1_12C",
+   "animal": "p6",
+   "video": "$HOME/Documents/DeepNoodleTracker/demos/starFlipping/R1_W1_12C/p6/0-11_12_23-13_11_25-p6.mp4",
+   "start": 1400,
+   "stop": 1440,
+   "dt": 0.5,
+   "fps": 2.0,
+   "name": "flip_044"
+  },
+  {
+   "family": "flip",
+   "session": "R1_W1_12C",
+   "animal": "p9",
+   "video": "$HOME/Documents/DeepNoodleTracker/demos/starFlipping/R1_W1_12C/p9/0-11_12_23-13_26_32-p9.mp4",
+   "start": 680,
+   "stop": 720,
+   "dt": 0.5,
+   "fps": 2.0,
+   "name": "flip_045"
+  },
+  {
+   "family": "flip",
+   "session": "R1_W2_14-5C",
+   "animal": "i11",
+   "video": "$HOME/Documents/DeepNoodleTracker/demos/starFlipping/R1_W2_14-5C/i11/0-11_19_23-13_49_28-i11.mp4",
+   "start": 120,
+   "stop": 160,
+   "dt": 0.5,
+   "fps": 2.0,
+   "name": "flip_046"
+  },
+  {
+   "family": "flip",
+   "session": "R1_W2_14-5C",
+   "animal": "i7",
+   "video": "$HOME/Documents/DeepNoodleTracker/demos/starFlipping/R1_W2_14-5C/i7/0-11_19_23-13_22_44-i7.mp4",
+   "start": 480,
+   "stop": 520,
+   "dt": 0.5,
+   "fps": 2.0,
+   "name": "flip_047"
+  },
+  {
+   "family": "flip",
+   "session": "R1_W2_14-5C",
+   "animal": "i8",
+   "video": "$HOME/Documents/DeepNoodleTracker/demos/starFlipping/R1_W2_14-5C/i8/0-11_19_23-13_37_10-i8.mp4",
+   "start": 120,
+   "stop": 160,
+   "dt": 0.5,
+   "fps": 2.0,
+   "name": "flip_048"
+  },
+  {
+   "family": "flip",
+   "session": "R1_W2_14-5C",
+   "animal": "p10",
+   "video": "$HOME/Documents/DeepNoodleTracker/demos/starFlipping/R1_W2_14-5C/p10/0-11_19_23-12_45_47-p10.mp4",
+   "start": 920,
+   "stop": 960,
+   "dt": 0.5,
+   "fps": 2.0,
+   "name": "flip_049"
+  },
+  {
+   "family": "flip",
+   "session": "R1_W2_14-5C",
+   "animal": "p12",
+   "video": "$HOME/Documents/DeepNoodleTracker/demos/starFlipping/R1_W2_14-5C/p12/0-11_19_23-12_58_19-p12.mp4",
+   "start": 320,
+   "stop": 360,
+   "dt": 0.5,
+   "fps": 2.0,
+   "name": "flip_050"
+  },
+  {
+   "family": "flip",
+   "session": "R1_W2_14-5C",
+   "animal": "p6",
+   "video": "$HOME/Documents/DeepNoodleTracker/demos/starFlipping/R1_W2_14-5C/p6/0-11_19_23-12_21_23-p6.mp4",
+   "start": 280,
+   "stop": 320,
+   "dt": 0.5,
+   "fps": 2.0,
+   "name": "flip_051"
+  },
+  {
+   "family": "flip",
+   "session": "R1_W2_14-5C",
+   "animal": "p9",
+   "video": "$HOME/Documents/DeepNoodleTracker/demos/starFlipping/R1_W2_14-5C/p9/0-11_19_23-12_33_38-p9.mp4",
+   "start": 840,
+   "stop": 880,
+   "dt": 0.5,
+   "fps": 2.0,
+   "name": "flip_052"
+  },
+  {
+   "family": "flip",
+   "session": "R2_W1_12C",
+   "animal": "i4",
+   "video": "$HOME/Documents/DeepNoodleTracker/demos/starFlipping/R2_W1_12C/i4/0-12_04_23-14_16_26-i4.mp4",
+   "start": 760,
+   "stop": 800,
+   "dt": 0.5,
+   "fps": 2.0,
+   "name": "flip_053"
+  },
+  {
+   "family": "flip",
+   "session": "R2_W1_12C",
+   "animal": "i6",
+   "video": "$HOME/Documents/DeepNoodleTracker/demos/starFlipping/R2_W1_12C/i6/0-12_04_23-14_29_42-i6.mp4",
+   "start": 720,
+   "stop": 760,
+   "dt": 0.5,
+   "fps": 2.0,
+   "name": "flip_054"
+  },
+  {
+   "family": "flip",
+   "session": "R2_W1_12C",
+   "animal": "p1",
+   "video": "$HOME/Documents/DeepNoodleTracker/demos/starFlipping/R2_W1_12C/p1/0-12_04_23-14_42_36-p1.mp4",
+   "start": 360,
+   "stop": 400,
+   "dt": 0.5,
+   "fps": 2.0,
+   "name": "flip_055"
+  },
+  {
+   "family": "flip",
+   "session": "R2_W1_12C",
+   "animal": "p11",
+   "video": "$HOME/Documents/DeepNoodleTracker/demos/starFlipping/R2_W1_12C/p11/0-12_04_23-15_26_52-p11.mp4",
+   "start": 400,
+   "stop": 440,
+   "dt": 0.5,
+   "fps": 2.0,
+   "name": "flip_056"
+  },
+  {
+   "family": "flip",
+   "session": "R2_W1_12C",
+   "animal": "p2",
+   "video": "$HOME/Documents/DeepNoodleTracker/demos/starFlipping/R2_W1_12C/p2/0-12_04_23-14_58_24-p2.mp4",
+   "start": 640,
+   "stop": 680,
+   "dt": 0.5,
+   "fps": 2.0,
+   "name": "flip_057"
+  },
+  {
+   "family": "flip",
+   "session": "R2_W1_12C",
+   "animal": "p8",
+   "video": "$HOME/Documents/DeepNoodleTracker/demos/starFlipping/R2_W1_12C/p8/0-12_04_23-15_12_38-p8.mp4",
+   "start": 680,
+   "stop": 720,
+   "dt": 0.5,
+   "fps": 2.0,
+   "name": "flip_058"
+  },
+  {
+   "family": "flip",
+   "session": "R2_W2_12C",
+   "animal": "i4",
+   "video": "$HOME/Documents/DeepNoodleTracker/demos/starFlipping/R2_W2_12C/i4/0-12_10_23-12_53_13-i4.mp4",
+   "start": 40,
+   "stop": 80,
+   "dt": 0.5,
+   "fps": 2.0,
+   "name": "flip_059"
+  },
+  {
+   "family": "flip",
+   "session": "R2_W2_12C",
+   "animal": "i6",
+   "video": "$HOME/Documents/DeepNoodleTracker/demos/starFlipping/R2_W2_12C/i6/0-12_10_23-13_07_10-i6.mp4",
+   "start": 120,
+   "stop": 160,
+   "dt": 0.5,
+   "fps": 2.0,
+   "name": "flip_060"
+  },
+  {
+   "family": "flip",
+   "session": "R2_W2_12C",
+   "animal": "p1",
+   "video": "$HOME/Documents/DeepNoodleTracker/demos/starFlipping/R2_W2_12C/p1/0-12_10_23-13_19_29-p1.mp4",
+   "start": 560,
+   "stop": 600,
+   "dt": 0.5,
+   "fps": 2.0,
+   "name": "flip_061"
+  },
+  {
+   "family": "flip",
+   "session": "R2_W2_12C",
+   "animal": "p11",
+   "video": "$HOME/Documents/DeepNoodleTracker/demos/starFlipping/R2_W2_12C/p11/0-12_10_23-13_58_59-p11.mp4",
+   "start": 120,
+   "stop": 160,
+   "dt": 0.5,
+   "fps": 2.0,
+   "name": "flip_062"
+  },
+  {
+   "family": "flip",
+   "session": "R2_W2_12C",
+   "animal": "p2",
+   "video": "$HOME/Documents/DeepNoodleTracker/demos/starFlipping/R2_W2_12C/p2/0-12_10_23-13_34_22-p2.mp4",
+   "start": 360,
+   "stop": 400,
+   "dt": 0.5,
+   "fps": 2.0,
+   "name": "flip_063"
+  },
+  {
+   "family": "flip",
+   "session": "R2_W2_12C",
+   "animal": "p8",
+   "video": "$HOME/Documents/DeepNoodleTracker/demos/starFlipping/R2_W2_12C/p8/0-12_10_23-13_46_42-p8.mp4",
+   "start": 760,
+   "stop": 800,
+   "dt": 0.5,
+   "fps": 2.0,
+   "name": "flip_064"
+  },
+  {
+   "family": "flip",
+   "session": "R3_W1_12C",
+   "animal": "i1",
+   "video": "$HOME/Documents/DeepNoodleTracker/demos/starFlipping/R3_W1_12C/i1/0-12_14_23-14_00_42-i1.mp4",
+   "start": 1120,
+   "stop": 1160,
+   "dt": 0.5,
+   "fps": 2.0,
+   "name": "flip_065"
+  },
+  {
+   "family": "flip",
+   "session": "R3_W1_12C",
+   "animal": "i10",
+   "video": "$HOME/Documents/DeepNoodleTracker/demos/starFlipping/R3_W1_12C/i10/0-12_14_23-14_26_30-i10.mp4",
+   "start": 400,
+   "stop": 440,
+   "dt": 0.5,
+   "fps": 2.0,
+   "name": "flip_066"
+  },
+  {
+   "family": "flip",
+   "session": "R3_W1_12C",
+   "animal": "i12",
+   "video": "$HOME/Documents/DeepNoodleTracker/demos/starFlipping/R3_W1_12C/i12/0-12_14_23-14_38_49-i12.mp4",
+   "start": 1240,
+   "stop": 1280,
+   "dt": 0.5,
+   "fps": 2.0,
+   "name": "flip_067"
+  },
+  {
+   "family": "flip",
+   "session": "R3_W1_12C",
+   "animal": "p3",
+   "video": "$HOME/Documents/DeepNoodleTracker/demos/starFlipping/R3_W1_12C/p3/0-12_14_23-13_09_30-p3.mp4",
+   "start": 400,
+   "stop": 440,
+   "dt": 0.5,
+   "fps": 2.0,
+   "name": "flip_068"
+  },
+  {
+   "family": "flip",
+   "session": "R3_W1_12C",
+   "animal": "p4",
+   "video": "$HOME/Documents/DeepNoodleTracker/demos/starFlipping/R3_W1_12C/p4/0-12_14_23-13_22_53-p4.mp4",
+   "start": 400,
+   "stop": 440,
+   "dt": 0.5,
+   "fps": 2.0,
+   "name": "flip_069"
+  },
+  {
+   "family": "flip",
+   "session": "R3_W1_12C",
+   "animal": "p5",
+   "video": "$HOME/Documents/DeepNoodleTracker/demos/starFlipping/R3_W1_12C/p5/1-12_14_23-13_34_54-p5.mp4",
+   "start": 760,
+   "stop": 800,
+   "dt": 0.5,
+   "fps": 2.0,
+   "name": "flip_070"
+  },
+  {
+   "family": "flip",
+   "session": "R3_W1_12C",
+   "animal": "p7",
+   "video": "$HOME/Documents/DeepNoodleTracker/demos/starFlipping/R3_W1_12C/p7/0-12_14_23-13_47_49-p7.mp4",
+   "start": 920,
+   "stop": 960,
+   "dt": 0.5,
+   "fps": 2.0,
+   "name": "flip_071"
+  },
+  {
+   "family": "flip",
+   "session": "R3_W2_17C",
+   "animal": "i1",
+   "video": "$HOME/Documents/DeepNoodleTracker/demos/starFlipping/R3_W2_17C/i1/0-12_20_23-13_00_13-i1.mp4",
+   "start": 760,
+   "stop": 800,
+   "dt": 0.5,
+   "fps": 2.0,
+   "name": "flip_072"
+  },
+  {
+   "family": "flip",
+   "session": "R3_W2_17C",
+   "animal": "i10",
+   "video": "$HOME/Documents/DeepNoodleTracker/demos/starFlipping/R3_W2_17C/i10/0-12_20_23-13_35_19-i10.mp4",
+   "start": 920,
+   "stop": 960,
+   "dt": 0.5,
+   "fps": 2.0,
+   "name": "flip_073"
+  },
+  {
+   "family": "flip",
+   "session": "R3_W2_17C",
+   "animal": "i12",
+   "video": "$HOME/Documents/DeepNoodleTracker/demos/starFlipping/R3_W2_17C/i12/0-12_20_23-13_47_23-i12.mp4",
+   "start": 640,
+   "stop": 680,
+   "dt": 0.5,
+   "fps": 2.0,
+   "name": "flip_074"
+  },
+  {
+   "family": "flip",
+   "session": "R3_W2_17C",
+   "animal": "i12",
+   "video": "$HOME/Documents/DeepNoodleTracker/demos/starFlipping/R3_W2_17C/i12/0-12_20_23-13_47_23-i12.mp4",
+   "start": 1240,
+   "stop": 1280,
+   "dt": 0.5,
+   "fps": 2.0,
+   "name": "flip_075"
+  },
+  {
+   "family": "flip",
+   "session": "R3_W2_17C",
+   "animal": "p3",
+   "video": "$HOME/Documents/DeepNoodleTracker/demos/starFlipping/R3_W2_17C/p3/0-12_20_23-12_11_08-p3.mp4",
+   "start": 880,
+   "stop": 920,
+   "dt": 0.5,
+   "fps": 2.0,
+   "name": "flip_076"
+  },
+  {
+   "family": "flip",
+   "session": "R3_W2_17C",
+   "animal": "p4",
+   "video": "$HOME/Documents/DeepNoodleTracker/demos/starFlipping/R3_W2_17C/p4/0-12_20_23-12_23_39-p4.mp4",
+   "start": 840,
+   "stop": 880,
+   "dt": 0.5,
+   "fps": 2.0,
+   "name": "flip_077"
+  },
+  {
+   "family": "flip",
+   "session": "R3_W2_17C",
+   "animal": "p5",
+   "video": "$HOME/Documents/DeepNoodleTracker/demos/starFlipping/R3_W2_17C/p5/0-12_20_23-12_35_44-p5.mp4",
+   "start": 880,
+   "stop": 920,
+   "dt": 0.5,
+   "fps": 2.0,
+   "name": "flip_078"
+  },
+  {
+   "family": "flip",
+   "session": "R3_W2_17C",
+   "animal": "p7",
+   "video": "$HOME/Documents/DeepNoodleTracker/demos/starFlipping/R3_W2_17C/p7/0-12_20_23-12_48_06-p7.mp4",
+   "start": 240,
+   "stop": 280,
+   "dt": 0.5,
+   "fps": 2.0,
+   "name": "flip_079"
+  }
+ ]
+}

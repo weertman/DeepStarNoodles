@@ -1,0 +1,162 @@
+{
+ "flip_i2": {
+  "arms_mean": 6.704,
+  "arms_mean_h9": 6.704,
+  "d_arms_vs_h9": 0.0,
+  "frac_fewer_than_h9": 0.0,
+  "frac_more_than_h9": 0.0,
+  "frac_at_mode": 0.836,
+  "frac_same_count_as_prev": 0.835,
+  "frac_same_count_as_prev_h9": 0.835,
+  "score_hist": [
+   8534,
+   398,
+   128,
+   19,
+   12,
+   5,
+   13,
+   32,
+   134,
+   884,
+   17
+  ],
+  "near_tau_per_frame": 0.553
+ },
+ "sleepy_t04A": {
+  "arms_mean": 10.535,
+  "arms_mean_h9": 10.535,
+  "d_arms_vs_h9": 0.0,
+  "frac_fewer_than_h9": 0.0,
+  "frac_more_than_h9": 0.0,
+  "frac_at_mode": 0.203,
+  "frac_same_count_as_prev": 0.533,
+  "frac_same_count_as_prev_h9": 0.533,
+  "score_hist": [
+   24278,
+   3900,
+   2411,
+   679,
+   501,
+   96,
+   495,
+   828,
+   2451,
+   2761,
+   0
+  ],
+  "near_tau_per_frame": 4.413
+ },
+ "flip_i3_R1W1": {
+  "arms_mean": 6.794,
+  "arms_mean_h9": 6.794,
+  "d_arms_vs_h9": 0.0,
+  "frac_fewer_than_h9": 0.0,
+  "frac_more_than_h9": 0.0,
+  "frac_at_mode": 0.806,
+  "frac_same_count_as_prev": 0.78,
+  "frac_same_count_as_prev_h9": 0.78,
+  "score_hist": [
+   8152,
+   646,
+   256,
+   36,
+   24,
+   7,
+   38,
+   64,
+   303,
+   711,
+   3
+  ],
+  "near_tau_per_frame": 1.144
+ },
+ "flip_i9_R3W1": {
+  "arms_mean": 7.594,
+  "arms_mean_h9": 7.594,
+  "d_arms_vs_h9": 0.0,
+  "frac_fewer_than_h9": 0.0,
+  "frac_more_than_h9": 0.0,
+  "frac_at_mode": 0.762,
+  "frac_same_count_as_prev": 0.761,
+  "frac_same_count_as_prev_h9": 0.761,
+  "score_hist": [
+   8077,
+   644,
+   204,
+   38,
+   27,
+   5,
+   44,
+   69,
+   202,
+   930,
+   0
+  ],
+  "near_tau_per_frame": 1.175
+ },
+ "sleepy_t04B": {
+  "arms_mean": 7.943,
+  "arms_mean_h9": 7.943,
+  "d_arms_vs_h9": 0.0,
+  "frac_fewer_than_h9": 0.0,
+  "frac_more_than_h9": 0.0,
+  "frac_at_mode": 0.453,
+  "frac_same_count_as_prev": 0.421,
+  "frac_same_count_as_prev_h9": 0.421,
+  "score_hist": [
+   21369,
+   1654,
+   5499,
+   1922,
+   1541,
+   277,
+   957,
+   1104,
+   2735,
+   1342,
+   0
+  ],
+  "near_tau_per_frame": 9.315
+ },
+ "sleepy_t06C": {
+  "arms_mean": 7.656,
+  "arms_mean_h9": 7.656,
+  "d_arms_vs_h9": 0.0,
+  "frac_fewer_than_h9": 0.0,
+  "frac_more_than_h9": 0.0,
+  "frac_at_mode": 0.199,
+  "frac_same_count_as_prev": 0.462,
+  "frac_same_count_as_prev_h9": 0.462,
+  "score_hist": [
+   24976,
+   2542,
+   3451,
+   1028,
+   727,
+   118,
+   507,
+   633,
+   1737,
+   2552,
+   65
+  ],
+  "near_tau_per_frame": 4.833
+ },
+ "pseudo": {
+  "arms_mean": 8.4,
+  "score_hist": [
+   209903,
+   26939,
+   31050,
+   7735,
+   6125,
+   1118,
+   4373,
+   5944,
+   11351,
+   22199,
+   943
+  ]
+ }
+}
